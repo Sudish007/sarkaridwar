@@ -9,7 +9,7 @@ const { items, filterable = false } = Astro.props;
     <input class="filter" id="list-filter" type="search" placeholder="Filter this list (title or organisation)" autocomplete="off" hidden />
   </>
 )}
-<ul class="feed" id="exam-list">
+<ul class="feed" id={filterable ? 'exam-list' : undefined}>
   {items.map((e) => {
     const chip = statusChip(e);
     return (

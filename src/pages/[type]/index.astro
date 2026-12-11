@@ -37,8 +37,8 @@ const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }])
     </>
   ) : (
     <div class="empty">
-      <p><strong>No verified {t.label.toLowerCase()} yet.</strong></p>
-      <p>We publish an entry only after its details are checked against the official notice. Check the <a href={href('/jobs/')}>jobs list</a> or <a href={href('/search/')}>search</a>.</p>
+      <p><strong>No {t.label.toLowerCase()} published yet.</strong></p>
+      <p>An entry appears here after its details pass our automatic checks against the official notice. Check the <a href={href('/jobs/')}>jobs list</a> or <a href={href('/search/')}>search</a>.</p>
     </div>
   )}
 </Base>

@@ -1,8 +1,13 @@
 import site from '../../config/site.json';
 
 export interface Evidence { quote: string; page?: number | null; source_url: string }
+export type Kind = 'job' | 'result' | 'admit-card' | 'answer-key' | 'syllabus' | 'admission';
 export interface Exam {
   id: string;
+  kind?: Kind;
+  summary_en?: string | null;
+  last_updated?: string | null;
+  confidence?: number | null;
   org: { name: string; short: string; official_site: string };
   title_en: string;
   title_hi?: string | null;
@@ -37,13 +42,19 @@ export const href = (p: string) => SITE.base + p;
 /** Absolute URL for the current target. p must start with '/'. */
 export const abs = (p: string) => SITE.url + p;
 export const TYPES = [
-  { slug: 'jobs', label: 'Jobs', blurb: 'Recruitment and entry-exam notifications from central bodies, each linked to the official notice.' },
-  { slug: 'admit-cards', label: 'Admit Cards', blurb: 'Admit card releases, linked to the official download page.' },
-  { slug: 'results', label: 'Results', blurb: 'Result announcements, linked to the official result notice.' },
-  { slug: 'answer-keys', label: 'Answer Keys', blurb: 'Provisional and final answer keys, linked to the official notice.' },
-  { slug: 'syllabus', label: 'Syllabus', blurb: 'Exam syllabus and scheme documents, linked to the official source.' },
-  { slug: 'admissions', label: 'Admissions', blurb: 'Admission notifications, linked to the official source.' },
+  { slug: 'jobs', kind: 'job', label: 'Jobs', blurb: 'Recruitment and entry-exam notifications from central bodies, each linked to the official notice.' },
+  { slug: 'admit-cards', kind: 'admit-card', label: 'Admit Cards', blurb: 'Admit card releases, linked to the official download page.' },
+  { slug: 'results', kind: 'result', label: 'Results', blurb: 'Result announcements, linked to the official result notice.' },
+  { slug: 'answer-keys', kind: 'answer-key', label: 'Answer Keys', blurb: 'Provisional and final answer keys, linked to the official notice.' },
+  { slug: 'syllabus', kind: 'syllabus', label: 'Syllabus', blurb: 'Exam syllabus and scheme documents, linked to the official source.' },
+  { slug: 'admissions', kind: 'admission', label: 'Admissions', blurb: 'Admission notifications, linked to the official source.' },
 ] as const;
+export type TypeEntry = (typeof TYPES)[number];
+export const KIND_BY_SLUG: Record<string, Kind> = Object.fromEntries(TYPES.map((t) => [t.slug, t.kind]));
+export const HUB_BY_KIND = Object.fromEntries(TYPES.map((t) => [t.kind, t])) as Record<Kind, TypeEntry>;
+/** Records written before the kind field existed are jobs. */
+export const kindOf = (e: Exam): Kind => e.kind ?? 'job';
+export const hubOf = (e: Exam): TypeEntry => HUB_BY_KIND[kindOf(e)];
 
 const raw = import.meta.glob('../../data/exams/*.json', { eager: true, import: 'default' }) as Record<string, Exam>;
 
@@ -52,6 +63,7 @@ function check(e: Exam, file: string) {
   for (const k of need) if (!(e as any)[k]) throw new Error(`${file}: missing ${k}`);
   if (!e.links.official_site || !(e.links.notification_pdf || e.links.official_page)) throw new Error(`${file}: official link missing`);
   if (!/^[a-z0-9-]+$/.test(e.id)) throw new Error(`${file}: bad id`);
+  if (e.kind && !TYPES.some((t) => t.kind === e.kind)) throw new Error(`${file}: bad kind ${e.kind}`);
 }
 
 /** Build date. BUILD_DATE=YYYY-MM-DD overrides for reproducible builds. */
@@ -71,7 +83,8 @@ export function daysUntil(iso: string): number {
 export type Chip = { kind: 'open' | 'soon' | 'closed' | 'released' | 'unknown'; text: string };
 export function statusChip(e: Exam): Chip {
   const end = e.dates.apply_end;
-  if (end) {
+  // An apply window only means something for jobs and admissions.
+  if (end && (kindOf(e) === 'job' || kindOf(e) === 'admission')) {
     const n = daysUntil(end);
     if (n < 0) return { kind: 'closed', text: 'Closed' };
     if (n === 0) return { kind: 'soon', text: 'Closes today' };
@@ -81,14 +94,15 @@ export function statusChip(e: Exam): Chip {
   if (e.dates.notification) return { kind: 'released', text: 'Released' };
   return { kind: 'unknown', text: 'Details pending' };
 }
-export const isOpen = (e: Exam) => !!e.dates.apply_end && daysUntil(e.dates.apply_end) >= 0;
+export const isOpen = (e: Exam) => !!e.dates.apply_end && daysUntil(e.dates.apply_end) >= 0 && (kindOf(e) === 'job' || kindOf(e) === 'admission');
 
 export const exams: Exam[] = Object.entries(raw)
   .map(([f, e]) => { check(e, f); return e; })
   .sort((a, b) => b.first_published.localeCompare(a.first_published) || a.id.localeCompare(b.id));
 
 export const examBySlug = (id: string) => exams.find((e) => e.id === id);
-export const byType = (_slug: string) => (_slug === 'jobs' ? exams : []);
+/** Records of the kind a hub slug stands for. Unknown slugs give an empty list. */
+export const byType = (slug: string) => { const k = KIND_BY_SLUG[slug]; return k ? exams.filter((e) => kindOf(e) === k) : []; };
 
 export function closingSoon(limit = 5): Exam[] {
   return exams.filter(isOpen).sort((a, b) => a.dates.apply_end!.localeCompare(b.dates.apply_end!)).slice(0, limit);

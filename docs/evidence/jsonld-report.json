@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T03:51:24.793Z",
+  "checkedAt": "2026-12-11T05:32:39.065Z",
   "pages": 19,
   "blocks": 23,
   "byType": {
@@ -11,36 +11,6 @@
     "WebSite": 1,
     "ItemList": 2
   },
-  "errorCount": 29,
-  "errors": [
-    "dist/admissions/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/admissions/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/admissions/",
-    "dist/admit-cards/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/admit-cards/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/admit-cards/",
-    "dist/answer-keys/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/answer-keys/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/answer-keys/",
-    "dist/exams/upsc-cds-exam-i-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/exams/upsc-cds-exam-i-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/jobs/",
-    "dist/exams/upsc-cds-exam-i-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/exams/upsc-cds-exam-i-2027/",
-    "dist/exams/upsc-cisf-ac-exe-ldce-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/exams/upsc-cisf-ac-exe-ldce-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/jobs/",
-    "dist/exams/upsc-cisf-ac-exe-ldce-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/exams/upsc-cisf-ac-exe-ldce-2027/",
-    "dist/exams/upsc-nda-na-exam-i-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/exams/upsc-nda-na-exam-i-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/jobs/",
-    "dist/exams/upsc-nda-na-exam-i-2027/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/exams/upsc-nda-na-exam-i-2027/",
-    "dist/index.html: ItemList entry 0 invalid",
-    "dist/index.html: ItemList entry 1 invalid",
-    "dist/index.html: ItemList entry 2 invalid",
-    "dist/jobs/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/jobs/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/jobs/",
-    "dist/jobs/index.html: ItemList entry 0 invalid",
-    "dist/jobs/index.html: ItemList entry 1 invalid",
-    "dist/jobs/index.html: ItemList entry 2 invalid",
-    "dist/org/upsc/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/org/upsc/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/org/upsc/",
-    "dist/results/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/results/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/results/",
-    "dist/syllabus/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/",
-    "dist/syllabus/index.html: breadcrumb item not absolute site URL: https://sarkaridwar.com/syllabus/"
-  ]
+  "errorCount": 0,
+  "errors": []
 }

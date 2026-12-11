@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { href, exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, type Exam } from '../../lib/data';
+import { href, exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, kindOf, hubOf, type Exam } from '../../lib/data';
 import { answerBlock, faq } from '../../lib/answer';
 import { examGraph } from '../../lib/jsonld';
 
@@ -10,6 +10,10 @@ export function getStaticPaths() {
 }
 const { e } = Astro.props as { e: Exam };
 const chip = statusChip(e);
+const kind = kindOf(e);
+const isJob = kind === 'job';
+const hub = hubOf(e);
+const autoPublished = e.review.status === 'auto-published';
 const answer = answerBlock(e);
 const questions = faq(e);
 const path = `/exams/${e.id}/`;
@@ -30,7 +34,9 @@ const steps: { label: string; date: string | null | undefined; key: string }[] =
   { label: 'Admit card', date: D.admit_card, key: 'dates.admit_card' },
   { label: 'Result', date: D.result, key: 'dates.result' },
 ];
-const nextIdx = steps.findIndex((s) => s.date && daysUntil(s.date) >= 0);
+// Jobs keep every step (with "Not announced"). Other kinds list only the dates the record has.
+const shownSteps = isJob ? steps : steps.filter((s) => s.date);
+const nextIdx = shownSteps.findIndex((s) => s.date && daysUntil(s.date) >= 0);
 
 const fmtAge = () => {
   const a = e.age;
@@ -51,19 +57,32 @@ rows.push({ th: 'Application fee', td: e.fee.length ? e.fee.map((f) => `Rs. ${f.
 rows.push({ th: 'Age limit', td: fmtAge() || 'See posts below or the notification', key: ageKey, note: e.age.relaxation_note });
 rows.push({ th: 'Total vacancies', td: e.total_vacancies != null ? String(e.total_vacancies) : 'Not stated in the notification', key: e.total_vacancies != null ? 'total_vacancies' : null });
 const stagesRow = e.selection_stages.length ? e.selection_stages : null;
+const keyRows = isJob ? rows : rows
+  .filter((r) => !/^(Not stated|See posts below)/.test(r.td))
+  .map((r) => (r.key === 'dates.exam' ? { ...r, note: null } : r));
+const officialLabel = isJob ? 'Official notification (PDF)' : e.links.notification_pdf ? 'Official notice (PDF)' : 'Official notice page';
+const whatToDo: Record<string, string> = {
+  result: 'Open the official result notice from the button at the top of this page and follow the steps it gives to check your result. You may need your roll number or registration number.',
+  'admit-card': 'Open the official admit card page from the button at the top of this page and sign in with the details the notice asks for. Check the exam date, time and centre on the card.',
+  'answer-key': 'Open the official answer key notice from the button at the top of this page. The notice states how and by when objections can be raised, if at all.',
+  syllabus: 'Open the official document from the button at the top of this page. It is the full syllabus or scheme; we do not copy it.',
+  admission: 'Open the official notification from the button at the top of this page and read the eligibility and process before you apply.',
+};
 const ld = examGraph(e);
 ---
 <Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href('/jobs/')}>Jobs</a> / {e.org.short}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href(`/${hub.slug}/`)}>{hub.label}</a> / {e.org.short}</nav>
   <article>
     <h1>{e.title_en}</h1>
     <p class="meta">
       <span class={`chip ${chip.kind}`}>{chip.text}</span>
       <span class="verified">Last verified: <time datetime={isoDate(e.last_verified)}>{fmtDate(e.last_verified)}</time></span>
+      {e.last_updated && <span class="verified">Last updated: <time datetime={isoDate(e.last_updated)}>{fmtDate(e.last_updated)}</time></span>}
     </p>
+    {autoPublished && <p class="notice">Auto-published from the official notice, not yet editor reviewed. Check the official source before you act on it.</p>}
     <p class="meta">Published by {e.org.name}. Status is calculated when this page is built ({fmtDate(buildDate.toISOString())}); always confirm on the official site.</p>
     <div class="actions">
-      <a class="btn" href={e.links.notification_pdf ?? e.links.official_page} rel="noopener" target="_blank">Official notification (PDF)</a>
+      <a class="btn" href={e.links.notification_pdf ?? e.links.official_page} rel="noopener" target="_blank">{officialLabel}</a>
       {e.links.apply && <a class="btn secondary" href={e.links.apply} rel="noopener" target="_blank">Apply on official portal</a>}
       {e.links.official_page && <a class="btn secondary" href={e.links.official_page} rel="noopener" target="_blank">Official page</a>}
     </div>
@@ -72,9 +91,12 @@ const ld = examGraph(e);
 
     {e.partial && <p class="notice">Details have not been fully extracted yet. See the official notice for the full information.</p>}
 
+    {e.summary_en && <><h2>Summary</h2><p>{e.summary_en}</p></>}
+
+    {shownSteps.length > 0 && <>
     <h2>Timeline</h2>
     <ol class="timeline">
-      {steps.map((s, i) => (
+      {shownSteps.map((s, i) => (
         <li class={s.date && daysUntil(s.date) < 0 ? 'done' : i === nextIdx ? 'next' : ''}>
           <b>{s.label}</b>
           {s.date ? <time datetime={s.date}>{fmtDate(s.date)}</time> : <span class="meta">Not announced</span>}
@@ -82,14 +104,16 @@ const ld = examGraph(e);
         </li>
       ))}
     </ol>
+    </>}
 
     <AdSlot id="after-timeline" />
 
+    {(keyRows.length > 0 || stagesRow) && <>
     <h2>Key facts</h2>
     <table class="stack">
       <caption>Key facts for {e.title_en}, from the official notification</caption>
       <tbody>
-        {rows.map((r) => (
+        {keyRows.map((r) => (
           <tr>
             <th scope="row">{r.th}</th>
             <td>
@@ -107,6 +131,14 @@ const ld = examGraph(e);
         )}
       </tbody>
     </table>
+    </>}
+
+    {!isJob && (
+      <>
+        <h2>What to do</h2>
+        <p>{whatToDo[kind]} We do not host official documents, take applications or ask for fees.</p>
+      </>
+    )}
 
     {e.posts.length > 0 && (
       <>
@@ -150,7 +182,7 @@ const ld = examGraph(e);
       </>
     )}
 
-    {e.links.apply && (
+    {e.links.apply && (isJob || kind === 'admission') && (
       <>
         <h2>How to apply</h2>
         <p>The notification directs candidates to apply online at the official portal ({new URL(e.links.apply).hostname}). Use the button at the top of this page. We do not take applications and do not ask for fees.</p>
@@ -192,7 +224,7 @@ const ld = examGraph(e);
       </div>
     ))}
 
-    <p class="meta">Review status: {e.review.status === 'approved' ? 'checked by an editor' : 'checked by an automated comparison with the source text; editor review pending'}. Extraction: {e.review.extractor}.</p>
+    <p class="meta">Review status: {e.review.status === 'approved' ? 'checked by an editor' : autoPublished ? 'auto-published after automatic checks against the source text; not yet editor reviewed' : 'checked by an automated comparison with the source text; editor review pending'}. Extraction: {e.review.extractor}.</p>
     <p class="meta"><b>Disclaimer:</b> {`SarkariDwar`} is not a government website. Information is summarised from the official notification and can change. Confirm on the official source before applying.</p>
   </article>
 </Base>

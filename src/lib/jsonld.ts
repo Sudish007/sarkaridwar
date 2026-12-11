@@ -1,4 +1,4 @@
-import { SITE, abs, isOpen, isoDate, type Exam } from './data';
+import { SITE, abs, hubOf, isOpen, isoDate, kindOf, type Exam } from './data';
 import { answerBlock, faq } from './answer';
 
 
@@ -32,9 +32,9 @@ export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
 });
 
-/** JobPosting only while the application window is open and an apply link exists (design.md section 8). */
+/** JobPosting only for job records while the application window is open and an apply link exists (design.md section 8). */
 export function jobPostingLd(e: Exam) {
-  if (!isOpen(e) || !e.links.apply || !e.dates.notification || e.partial) return null;
+  if (kindOf(e) !== 'job' || !isOpen(e) || !e.links.apply || !e.dates.notification || e.partial) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
@@ -79,6 +79,6 @@ export const itemListLd = (name: string, items: { name: string; path: string }[]
 });
 
 export function examGraph(e: Exam) {
-  const crumbs = breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Jobs', path: '/jobs/' }, { name: e.title_en, path: `/exams/${e.id}/` }]);
+  const crumbs = breadcrumbLd([{ name: 'Home', path: '/' }, { name: hubOf(e).label, path: `/${hubOf(e).slug}/` }, { name: e.title_en, path: `/exams/${e.id}/` }]);
   return [jobPostingLd(e), articleLd(e), crumbs, faqLd(e)].filter(Boolean);
 }

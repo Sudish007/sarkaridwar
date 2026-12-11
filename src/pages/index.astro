@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import ExamList from '../components/ExamList.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { href, exams, closingSoon, collections, statusChip, fmtDate, TYPES, SITE, daysUntil } from '../lib/data';
+import { href, exams, closingSoon, collections, statusChip, fmtDate, TYPES, byType } from '../lib/data';
 import { organizationLd, websiteLd, itemListLd } from '../lib/jsonld';
 
 const soon = closingSoon(5);
 const latest = exams.slice(0, 20);
+const perKind = TYPES.map((t) => ({ t, list: byType(t.slug).slice(0, 5) })).filter((k) => k.list.length > 0);
 const orgs = collections('org', 3);
 const quals = collections('qualification', 3);
 const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', latest.map((e) => ({ name: e.title_en, path: `/exams/${e.id}/` })))];
@@ -31,11 +32,14 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', la
     </section>
   )}
 
-  <section aria-labelledby="latest">
-    <h2 id="latest">Latest updates</h2>
-    {latest.length ? <ExamList items={latest} /> : <p class="empty">No verified notifications are published yet.</p>}
-    <p><a href={href('/jobs/')}>See all jobs</a></p>
-  </section>
+  {perKind.length === 0 && <p class="empty">No notifications are published yet.</p>}
+  {perKind.map(({ t, list }) => (
+    <section aria-labelledby={`latest-${t.slug}`}>
+      <h2 id={`latest-${t.slug}`}>Latest {t.label.toLowerCase()}</h2>
+      <ExamList items={list} />
+      <p><a href={href(`/${t.slug}/`)}>See all {t.label.toLowerCase()}</a></p>
+    </section>
+  ))}
 
   <AdSlot id="home-mid" />
 
