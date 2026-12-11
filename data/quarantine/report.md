@@ -72,4 +72,4 @@
 - `uksssc-result-3rd-list-advt-61-uksssc-2024`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261130943692816.pdf
 - `uksssc-result-advt-26-uksssc-2020`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf
 - `uksssc-result-advt-55-255195837f`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf
-- `uksssc-result-advt-74-recommadation-list`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf
+- `uksssc-result-advt-74-recommadation-list`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf
