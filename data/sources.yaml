@@ -257,7 +257,8 @@ sources:
     org: {name: Central Board of Secondary Education, short: CBSE, official_site: https://www.cbse.gov.in}
     level: central
   - id: apsc
-    enabled: true
+    enabled: false
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; auto-publish run 48734172644 and probe run 48735223517). Works from India; re-probe later.
     tos: {verdict: allowed, note: "APSC disclaimer page says content is maintained by APSC and may not be current; no clause forbids automated access. robots.txt is absent (404)."}
     link_pattern: '(?i)apsc\.nic\.in/.*\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|rules|syllab|question|sample'
@@ -265,3 +266,122 @@ sources:
     list_url: https://apsc.nic.in/
     org: {name: Assam Public Service Commission, short: APSC, official_site: https://apsc.nic.in}
     level: state
+  - id: icmr
+    enabled: true
+    tos: {verdict: allowed, note: "ICMR terms and copyright policy: material may be reproduced free of charge if accurate and the source is acknowledged. No clause forbids automated access. robots.txt allows the list URL."}
+    link_pattern: 'icmr\.gov\.in/post/'
+    exclude_pattern: '(?i)tender|annual-report|calendar|bulletin|compendium|newsletter|brochure|proposal|expression-of-interest|-eoi-|conclave|training|-event-'
+    adapter: notice-table
+    list_url: https://www.icmr.gov.in/
+    org: {name: Indian Council of Medical Research, short: ICMR, official_site: https://www.icmr.gov.in}
+    level: central
+  - id: gpsc
+    enabled: false
+    reason: Network unreachable from the Actions runner (probe run 48735223517).
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://gpsc.gujarat.gov.in/
+    org: {name: Gujarat Public Service Commission, short: GPSC, official_site: https://gpsc.gujarat.gov.in}
+    level: state
+  - id: tnpsc
+    enabled: false
+    reason: "Reachable, but the notification list is stale; the newest dated notification is from 2024 (probe run 48737222307, 454 links, mostly static documents)."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.tnpsc.gov.in/English/Notification.aspx
+    org: {name: Tamil Nadu Public Service Commission, short: TNPSC, official_site: https://www.tnpsc.gov.in}
+    level: state
+  - id: sci-recruitment
+    enabled: false
+    reason: Answers 403 to the SarkariDwarBot user agent from the Actions runner (probe run 48735223517). Not worked around.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.sci.gov.in/recruitments/
+    org: {name: Supreme Court of India, short: SCI, official_site: https://www.sci.gov.in}
+    level: central
+  - id: bpsc-nic
+    enabled: false
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; probe run 48735223517).
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.bpsc.bih.nic.in/
+    org: {name: Bihar Public Service Commission, short: BPSC, official_site: https://www.bpsc.bih.nic.in}
+    level: state
+  - id: kvs
+    enabled: false
+    reason: Host does not resolve from the Actions runner (DNS error; probe run 48735223517).
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.kvsangathan.nic.in/en/recruitment/
+    org: {name: Kendriya Vidyalaya Sangathan, short: KVS, official_site: https://www.kvsangathan.nic.in}
+    level: central
+  - id: nvs
+    enabled: false
+    reason: Network unreachable from the Actions runner (probe run 48735223517).
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://navodaya.gov.in/nvs/en/Recruitment/Notification-Vacancies/
+    org: {name: Navodaya Vidyalaya Samiti, short: NVS, official_site: https://navodaya.gov.in}
+    level: central
+  - id: epfo
+    enabled: false
+    reason: Answers 403 to the SarkariDwarBot user agent from the Actions runner (probe run 48735223517). Not worked around.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.epfindia.gov.in/site_en/Recruitments.php
+    org: {name: Employees Provident Fund Organisation, short: EPFO, official_site: https://www.epfindia.gov.in}
+    level: central
+  - id: esic
+    enabled: false
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; probe run 48735223517).
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.esic.gov.in/recruitments
+    org: {name: Employees State Insurance Corporation, short: ESIC, official_site: https://www.esic.gov.in}
+    level: central
+  - id: jkssb
+    enabled: false
+    reason: TLS validation fails from the Actions runner (unable to get local issuer certificate); verify is never disabled.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://jkssb.nic.in/
+    org: {name: Jammu and Kashmir Services Selection Board, short: JKSSB, official_site: https://jkssb.nic.in}
+    level: state
+  - id: jkpsc
+    enabled: false
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; probe run 48735223517).
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.jkpsc.nic.in/
+    org: {name: Jammu and Kashmir Public Service Commission, short: JKPSC, official_site: https://www.jkpsc.nic.in}
+    level: state
+  - id: ncert
+    enabled: false
+    reason: TLS validation fails from the Actions runner (unable to get local issuer certificate); verify is never disabled.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ncert.nic.in/vacancies.php
+    org: {name: National Council of Educational Research and Training, short: NCERT, official_site: https://ncert.nic.in}
+    level: central

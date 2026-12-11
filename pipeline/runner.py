@@ -5,6 +5,7 @@ import json
 import logging
 import re
 from datetime import date, datetime, timezone
+from html import unescape
 from pathlib import Path
 
 import yaml
@@ -174,8 +175,9 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
     if not tree_title:
         t = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
         tree_title = re.sub(r"\s+", " ", t.group(1)).strip() if t else url
+    tree_title = unescape(tree_title)
     text = parse.html_to_text(html)
-    pdfs = parse.find_pdf_links(html, url)
+    pdfs = parse.content_pdf_links(html, url)
     hi = [p for p in pdfs if re.search(r"hindi|hin", p.rsplit("/", 1)[-1], re.I)]
     en = [p for p in pdfs if p not in hi]
     en.sort(key=lambda p: 0 if re.search(r"notif|notice|advt", p.rsplit("/", 1)[-1], re.I) else 1)
