@@ -174,6 +174,7 @@ def quarantine(store: Store, entry: dict, reasons: list[str], sc: float, now: da
         "page_sha256": page_sha,
         "transient": transient,
         "abandoned": transient and attempts >= pcfg["quarantine"]["max_attempts"],
+        "extractor_version": entry.get("extractor_version", 1),
     }
     store.write_json(f"{QUAR_DIR}/{rec['id']}.json", q)
     return q

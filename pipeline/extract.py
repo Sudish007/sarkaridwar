@@ -201,11 +201,19 @@ def generic_extract(b: SourceBundle) -> dict:
         for key, label in LABELS.items():
             if key in out["dates"]:
                 continue
-            m = re.search(rf"{label}\s*[:\-\u2013]?\s*(?:is\s+|on\s+)?({DATE_RE})", flat, re.I)
+            # a line break between label and date is allowed only after an explicit ':' or '-' (PDF tables put
+            # unrelated cells on the next line, e.g. "As per Admit Card\n30.11.2026" is a PST date)
+            m = re.search(rf"{label}[ \t]*(?:[:\-\u2013][ \t]*\n?[ \t]*)?(?:is\s+|on\s+)?({DATE_RE})", flat, re.I)
             d = parse_date(m.group(1)) if m else None
             if m and d:
                 out["dates"][key] = d.isoformat()
                 note(f"dates.{key}", m.group(0))
+        if "notification" not in out["dates"]:  # signature-block "Dated: 20.11.2026" is the notice's own date
+            m = re.search(rf"(?im)^[^\n]{{0,40}}?\b(Dated?\s*:\s*({DATE_RE}))", flat)
+            d = parse_date(m.group(2)) if m else None
+            if m and d:
+                out["dates"]["notification"] = d.isoformat()
+                note("dates.notification", m.group(1))
         if "total_vacancies" not in out:
             hits = [m for m in re.finditer(r"(\d[\d,]*)\s+(?:vacanc(?:y|ies)|posts?)\b|\b(?:vacanc(?:y|ies)|posts?)\s*[:\-]\s*(\d[\d,]*)", flat, re.I)]
             vals = {int((m.group(1) or m.group(2)).replace(",", "")) for m in hits}

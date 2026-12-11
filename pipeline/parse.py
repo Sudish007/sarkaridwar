@@ -47,6 +47,16 @@ class NeedsOCR(Exception):
     """PDF has no text layer. v1 does not OCR (design.md D6)."""
 
 
+_STOP = re.compile(r"\b(?:the|of|and|to|for|in|is|be|will|are|with|by|on|has|have|that|this|from|as|at)\b", re.I)
+
+
+def readable(text: str, min_words: int = 15, min_devanagari: int = 100) -> bool:
+    """True when extracted PDF text is real English or Unicode Hindi. Legacy-font PDFs (Kruti Dev and the like)
+    have a text layer that is ASCII gibberish; it holds no facts a reader or a quote check can use."""
+    return (len(_STOP.findall(text)) >= min_words
+            or len(re.findall(r"[\u0900-\u097F]", text)) >= min_devanagari)
+
+
 def pdf_to_pages(data: bytes) -> list[str]:
     import pdfplumber
     pages = []

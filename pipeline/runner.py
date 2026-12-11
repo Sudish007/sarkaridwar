@@ -118,12 +118,54 @@ class Unchanged(Exception):
     """The page content is the same as when the item was quarantined; nothing to redo."""
 
 
+# Bump when extraction changes so items quarantined by an older extractor are tried again.
+EXTRACTOR_VERSION = 2
+
+
+def clean_item_title(t: str) -> str:
+    """List-row link text -> notice title: drop upload-date tails, '| 2026-11-20' suffixes and 'New' badges."""
+    t = re.sub(r"\s+", " ", t or "").strip()
+    t = re.sub(r"(?i)(release|notice)(regarding)", r"\1 \2", t)
+    for _ in range(2):
+        t = re.sub(r"(?i)[\s|,(\-]*\buploaded\s*date\b\s*[:\-]*\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\)?\s*$", "", t)
+        t = re.sub(r"\s*\|\s*\d{4}-\d{2}-\d{2}\s*$", "", t)
+        t = re.sub(r"\s*\(\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\s*\)\s*$", "", t)
+        t = re.sub(r"(?i)\s+new$", "", t)
+        t = re.sub(r"\s*(?:हेतु|के लिए)?\s*क्लिक\s*करें\s*$", "", t)  # "click here" tails on Hindi rows
+    return t.strip(" -|,:")
+
+
+def _is_pdf(page) -> bool:
+    return "pdf" in (page.content_type or "").lower() or page.content[:5] == b"%PDF-"
+
+
+def _pdf_bundle(url: str, page, src: dict, item_title: str, summary: dict, notes: list[str]) -> ex.SourceBundle:
+    """The candidate itself is a PDF (list pages that link notices straight to PDFs). The list-row link text is
+    the title; the PDF text is the source every quote is checked against."""
+    title = clean_item_title(item_title) or url
+    b = ex.SourceBundle(source_id=src["id"], page_url=url, title=title, page_text=title, page_sha256=page.sha256,
+                        pdf_url=url, pdf_sha256=page.sha256)
+    try:
+        b.pdf_pages = parse.pdf_to_pages(page.content)
+    except parse.NeedsOCR:
+        b.needs_ocr = True
+        notes.append("PDF has no text layer (needs_ocr); queued for manual entry.")
+        summary["needs_ocr"] += 1
+    except Exception as e:  # damaged PDF: keep the link, no text
+        notes.append(f"PDF could not be read: {str(e)[:120]}")
+    return b
+
+
 def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_llm: bool, summary: dict, *,
                       model: str | None = None, unchanged_sha: str | None = None, item_title: str = "",
                       today: date | None = None):
     page = fetcher.get(url)
     if unchanged_sha and page.sha256 == unchanged_sha:
         raise Unchanged(url)
+    if _is_pdf(page):
+        notes: list[str] = []
+        b = _pdf_bundle(url, page, src, item_title, summary, notes)
+        return _finish(b, url, src, cfg, use_llm, summary, notes, [url], page.sha256, model, item_title, today)
     html = page.content.decode("utf-8", "replace")
     tree_title = ""
     m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
@@ -156,6 +198,11 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
         except (fx.Blocked, RuntimeError, httpx.HTTPError) as e:
             notes.append(f"PDF fetch failed, link dropped: {e}")
             b.pdf_url = None
+    return _finish(b, url, src, cfg, use_llm, summary, notes, fetched, page.sha256, model, item_title, today)
+
+
+def _finish(b: ex.SourceBundle, url: str, src: dict, cfg: dict, use_llm: bool, summary: dict, notes: list[str],
+            fetched: list[str], page_sha256: str, model: str | None, item_title: str, today: date | None):
     extracted, extractor = None, "rules-fallback"
     if use_llm:
         try:
@@ -186,8 +233,8 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
     problems2 = validate_exam(Exam.model_validate(rec), b.text) if _schema_ok(rec) else problems
     return {"candidate": {"source_id": src["id"], "url": url, "found_at": datetime.now(timezone.utc).isoformat()},
             "record": rec, "validation": problems2, "flags": flags, "notes": notes, "fetched": fetched,
-            "page_sha256": page.sha256, "kind_source": kind_source,
-            "has_pdf_text": bool(b.pdf_pages),
+            "page_sha256": page_sha256, "kind_source": kind_source, "extractor_version": EXTRACTOR_VERSION,
+            "has_pdf_text": bool(b.pdf_pages) and parse.readable("\n".join(b.pdf_pages)),
             "summary_original": bool(extracted.get("summary_en")) and rec["summary_en"] == extracted["summary_en"].strip()}, b.text
 
 
@@ -274,7 +321,8 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
                     summary["deferred"] += len(new) - n  # not marked seen: a later run picks them up
                     break
                 q = quar_by_url.get(item.url)
-                skip_sha = q["page_sha256"] if q and (q["abandoned"] or not q["transient"]) else None
+                skip_sha = (q["page_sha256"] if q and (q["abandoned"] or not q["transient"])
+                            and q.get("extractor_version", 1) == EXTRACTOR_VERSION else None)
                 summary["candidates"] += 1
                 try:
                     entry, text = process_candidate(item.url, src, fetcher, cfg, use_llm and not summary["budget_exhausted"],
@@ -298,6 +346,10 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
                     summary["failed"].append({"url": item.url, "error": str(e)[:200]})
                     continue
                 rec = entry["record"]
+                if q and q["id"] != rec["id"]:  # same URL, new id (better title): drop the stale entry
+                    store.delete(f"{ap.QUAR_DIR}/{q['id']}.json")
+                    quar.pop(q["id"], None)
+                    q = None
                 if verdict == "publish":
                     outcome = ap.publish_auto(store, rec, sc, now)
                     key = {"new": "published", "updated": "updated", "unchanged": "unchanged",

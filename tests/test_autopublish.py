@@ -309,3 +309,114 @@ def test_kill_switch_exits_zero_and_runs_nothing(monkeypatch, capsys):
 
 def test_gate_check_passes_on_repo_data(capsys):
     assert cli.gate_check() == 0
+
+
+# ------------------------------------------------- candidates that are PDFs (live fix)
+PDF_SRC = {"id": "pdfsrc", "enabled": True, "adapter": "notice-table", "list_url": "https://rec.example.gov.in/",
+           "link_pattern": r"\.pdf$",
+           "org": {"name": "Example Recruitment Board", "short": "ERB", "official_site": "https://rec.example.gov.in"}}
+PDF_TEXT = ("EXAMPLE RECRUITMENT BOARD\nPUBLIC NOTICE\nThis is for the information of the candidates that the "
+            "written examination for the posts of Clerk will be held as per the schedule given below. "
+            "All candidates are advised to download the admit card from the website of the Board and to "
+            "reach the centre on time. The list of shortlisted candidates is attached with this notice and "
+            "it is available on the website.\nDated: 01.12.2026 Place\n")
+
+
+class PdfFetcher(FakeFetcher):
+    def get(self, url, etag=None):
+        self.calls.append(url)
+        if url.endswith(".pdf"):
+            body = self.pages[url].encode()
+            return fx.Fetched(url, 200, body, "application/pdf", None, hashlib.sha256(body).hexdigest())
+        return super().get(url, etag)
+
+
+def pdf_site(rows: dict[str, str], text: str = PDF_TEXT) -> PdfFetcher:
+    links = "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in rows.items())
+    pages = {u: text for u in rows}
+    pages[PDF_SRC["list_url"]] = f"<html><body><ul>{links}</ul></body></html>"
+    return PdfFetcher(pages)
+
+
+@pytest.fixture
+def pdf_text(monkeypatch):
+    from pipeline import parse
+    monkeypatch.setattr(parse, "pdf_to_pages", lambda data: [data.decode()])
+
+
+def test_pdf_candidate_uses_link_text_as_title_and_publishes(tmp_path, pdf_text, monkeypatch):
+    from pipeline import validate
+    monkeypatch.setattr(validate, "host_allowed", lambda u, allow=None: True)
+    monkeypatch.setattr(gates, "host_allowed", lambda u, allow=None: True)
+    u = "https://rec.example.gov.in/data/Notice.pdf"
+    f = pdf_site({u: "Notice regarding written examination for the posts of Clerk Uploaded date:-01-12-2026 New"})
+    s = runner.run(root=tmp_path, fetcher=f, sources_list=[PDF_SRC], now=NOW, no_llm=True)
+    assert s["published"] == 1, s
+    rec = json.loads(next((tmp_path / "data" / "exams").glob("*.json")).read_text(encoding="utf-8"))
+    assert rec["title_en"] == "Notice regarding written examination for the posts of Clerk"
+    assert rec["links"]["notification_pdf"] == u and rec["dates"]["notification"] == "2026-12-01"
+    assert rec["confidence"] >= 0.6
+
+
+def test_pdf_without_link_text_or_readable_text_is_quarantined(tmp_path, monkeypatch):
+    from pipeline import parse, validate
+    monkeypatch.setattr(validate, "host_allowed", lambda u, allow=None: True)
+    monkeypatch.setattr(gates, "host_allowed", lambda u, allow=None: True)
+    monkeypatch.setattr(parse, "pdf_to_pages", lambda data: [data.decode()])
+    kruti = ">kj[k.M yksd lsok vk;ksx ldqZyj jksM] jk¡ph&834001 izsl foKfIr " * 10
+    f = pdf_site({"https://rec.example.gov.in/data/a.pdf": "Press Release regarding Forest Range Officer Advt.No.04/2024"},
+                 text=kruti)
+    s = runner.run(root=tmp_path, fetcher=f, sources_list=[PDF_SRC], now=NOW, no_llm=True)
+    assert (s["published"], s["quarantined"]) == (0, 1)
+    assert not parse.readable(kruti) and parse.readable(PDF_TEXT)
+    rec = {"title_en": "https://rec.example.gov.in/data/Notice.pdf", "dates": {}, "evidence": {}, "links": {}}
+    kw = dict(today=TODAY, classified=True, kind_known=True, urls_ok=True, url_reasons=[], has_pdf_text=True,
+              summary_ok=True, cfg=PCFG)
+    v, reasons, _ = gates.decide(rec, [], [], **kw)
+    assert v == "quarantine" and any("URL or file name" in r for r in reasons)
+    assert gates.title_is_link("Notice.pdf") and not gates.title_is_link("Notice regarding Clerk exam")
+
+
+def test_item_quarantined_by_older_extractor_is_retried(tmp_path, pdf_text, monkeypatch):
+    from pipeline import validate
+    monkeypatch.setattr(validate, "host_allowed", lambda u, allow=None: True)
+    monkeypatch.setattr(gates, "host_allowed", lambda u, allow=None: True)
+    u = "https://rec.example.gov.in/data/Notice.pdf"
+    f = pdf_site({u: "Notice regarding written examination for the posts of Clerk"})
+    body = PDF_TEXT.encode()
+    q = tmp_path / "data" / "quarantine"
+    q.mkdir(parents=True)
+    old = {"id": "erb-https-old", "source": "pdfsrc", "url": u, "title": u, "kind": "job", "score": 0.5,
+           "reasons": ["score: 0.50 is below the threshold 0.60"], "attempts": 1, "first_seen": "2026-12-09T00:00:00Z",
+           "last_attempt": "2026-12-09T00:00:00Z", "page_sha256": hashlib.sha256(body).hexdigest(),
+           "transient": False, "abandoned": False}
+    (q / "erb-https-old.json").write_text(json.dumps(old), encoding="utf-8")
+    s = runner.run(root=tmp_path, fetcher=f, sources_list=[PDF_SRC], now=NOW, no_llm=True)
+    assert s["published"] == 1 and s["quarantine_unchanged"] == 0
+    assert not (q / "erb-https-old.json").exists()
+
+
+@pytest.mark.parametrize("raw,clean", [
+    ("Press Release regarding X Advt.No.01/2026 Uploaded date:-09-07-2026", "Press Release regarding X Advt.No.01/2026"),
+    ("Press releaseregarding Y uploaded date :14-07-2026", "Press release regarding Y"),
+    ("Regarding exemption in PST on medical ground | 2026-11-20", "Regarding exemption in PST on medical ground"),
+    ("Notice regarding Z Advt.No.-01/2026 (29-07-2026)", "Notice regarding Z Advt.No.-01/2026"),
+    ("पदनाम-स्केलर के विज्ञापन हेतु क्लिक करें New", "पदनाम-स्केलर के विज्ञापन"),
+])
+def test_clean_item_title(raw, clean):
+    assert runner.clean_item_title(raw) == clean
+
+
+@pytest.mark.parametrize("title,kind", [
+    ("पदनाम-स्केलर के पदों की सीधी भर्ती के विज्ञापन", "job"),
+    ("सहायक कृषि अधिकारी की उत्तरकुंजी(Answer Keys)", "answer-key"),
+    ("पदनाम-कंप्यूटर प्रोग्रामर(Advt-74)की चयन संस्तुति", "result"),
+    ("Declaration of waiting list for the post of Primary Teacher", "result"),
+])
+def test_classify_hindi_and_lists(title, kind):
+    assert classify.classify_kind(title) == kind
+
+
+def test_label_does_not_jump_a_table_line_break():
+    b = ex.SourceBundle("fake", "https://rec.example.gov.in/notice/1", "T", "Venue As per\nAdmit Card\n30.11.2026 Forest Guard")
+    assert "admit_card" not in ex.generic_extract(b)["dates"]

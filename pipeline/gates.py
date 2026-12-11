@@ -4,6 +4,7 @@ Everything here is deterministic. The LLM never scores its own output.
 """
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Callable
 
@@ -87,6 +88,12 @@ def score(rec: dict, flags: list[str], *, classified: bool, urls_ok: bool, has_p
     return round(max(0.0, min(1.0, s)), 2)
 
 
+def title_is_link(title: str) -> bool:
+    """'https://x/Notice.pdf' or 'Notice.pdf' is not a title a reader can use."""
+    t = title.strip()
+    return bool(re.match(r"(?i)^(?:https?://|www\.)", t) or re.fullmatch(r"(?i)\S+\.(?:pdf|html?|aspx?|php|docx?|jpe?g|png)", t))
+
+
 def decide(rec: dict, problems: list[str], flags: list[str], *, today: date, classified: bool, kind_known: bool,
            urls_ok: bool, url_reasons: list[str], has_pdf_text: bool, summary_ok: bool,
            cfg: dict) -> tuple[str, list[str], float]:
@@ -95,6 +102,8 @@ def decide(rec: dict, problems: list[str], flags: list[str], *, today: date, cla
     reasons += url_reasons
     if len(rec.get("title_en") or "") < cfg.get("min_title_chars", 12):
         reasons.append("title: shorter than the minimum length")
+    if title_is_link(rec.get("title_en") or ""):
+        reasons.append("title: is a URL or file name, not a notice title")
     if not kind_known:
         reasons.append("kind: unknown, no keyword matched the title and the source has no default kind")
     win = cfg.get("date_window_years", {})

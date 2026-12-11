@@ -7,13 +7,14 @@ import re
 KINDS = ("job", "result", "admit-card", "answer-key", "syllabus", "admission")
 
 _RULES: list[tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in [
-    ("admit-card", r"admit\s*card|hall\s*ticket|call\s*letter|e-?admit|city\s*intimation"),
-    ("answer-key", r"answer\s*key|answer\s*sheet|response\s*sheet"),
-    ("result", r"\bresults?\b|merit\s*list|cut-?\s*off|score\s*card|scorecard|final\s*selection|selected\s*candidates"),
-    ("syllabus", r"syllabus|exam(?:ination)?\s*pattern|scheme\s*of\s*(?:the\s*)?examination"),
+    ("admit-card", r"admit\s*card|hall\s*ticket|call\s*letter|e-?admit|city\s*intimation|प्रवेश\s*पत्र"),
+    ("answer-key", r"answer\s*key|answer\s*sheet|response\s*sheet|उत्तर\s*कुंजी"),
+    ("result", r"\bresults?\b|merit\s*list|cut-?\s*off|score\s*card|scorecard|final\s*selection|selected\s*candidates"
+               r"|waiting\s*list|marks\s+of\s+(?:the\s+)?candidates|परिणाम|चयन\s*संस्तुति|प्रतीक्षा\s*सूची"),
+    ("syllabus", r"syllabus|exam(?:ination)?\s*pattern|scheme\s*of\s*(?:the\s*)?examination|पाठ्यक्रम"),
     ("admission", r"\badmissions?\b|counsell?ing|\bentrance\b"),
     ("job", r"recruitment|vacanc|\bposts?\b|advertisement|\badvt\b|apply\s*online|online\s*application|walk-?in"
-            r"|engagement|apprentice|\bexamination\b|\bnotification\b|\bjobs?\b"),
+            r"|engagement|apprentice|\bexamination\b|\bnotification\b|\bjobs?\b|विज्ञापन|विज्ञप्ति|भर्ती|रिक्त"),
 ]]
 
 _TAGS: list[tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in [
