@@ -1,6 +1,6 @@
 # Quarantine report
 
-33 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+34 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -37,6 +37,7 @@
 | `uksssc-result-advt-26-uksssc-2020` | uksssc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T07:00:45Z |
 | `uksssc-result-advt-55-255195837f` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-result-advt-74-recommadation-list` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T07:00:45Z |
+| `uksssc-result-advt-74-recommadation-list-06069db0` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:43:55Z |
 
 ## Links
 
@@ -73,3 +74,4 @@
 - `uksssc-result-advt-26-uksssc-2020`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf
 - `uksssc-result-advt-55-255195837f`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf
 - `uksssc-result-advt-74-recommadation-list`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf
+- `uksssc-result-advt-74-recommadation-list-06069db0`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf
