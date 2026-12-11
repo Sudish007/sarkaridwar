@@ -37,6 +37,7 @@ jobs:
           AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY not set: rule-based extractor only"; fi
+          set -o pipefail
           python -m pipeline run | tee run-summary.json
       - name: Run summary
         if: always()
