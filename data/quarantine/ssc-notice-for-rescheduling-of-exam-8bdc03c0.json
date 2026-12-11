@@ -1,0 +1,18 @@
+{
+  "id": "ssc-notice-for-rescheduling-of-exam-8bdc03c0",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_21082025.pdf",
+  "title": "Notice for Rescheduling of Exam परीक्षा के पुनर्निर्धारण हेतु सूचना",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "26fc23a6139a19682f7b8b7ccb763f186c1c8f8e11a116d53e4cc73558260120",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

@@ -1,0 +1,74 @@
+{
+  "id": "ssc-constable-gd-in-central-armed-police-forces-capfs-and-ssf-0a306a79",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 केंद्रीय सशस्त्र पुलिस बलों (सीएपीएफ) और एसएसएफ में कांस्टेबल (जीडी) और असम राइफल्स में राइफलमैन (जीडी) परीक्षा, 2026",
+  "kind": "job",
+  "level": "central",
+  "state": "Assam",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 केंद्रीय सशस्त्र पुलिस बलों (सीएपीएफ) और एसएसएफ में कांस्टेबल (जीडी) और असम राइफल्स में राइफलमैन (जीडी) परीक्षा, 2026. Total vacancies: 3.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "total_vacancies": 3,
+  "posts": [],
+  "dates": {},
+  "fee": [
+    {
+      "category": "Application fee (see the notice for categories)",
+      "amount_inr": 100
+    }
+  ],
+  "caveats": [],
+  "age": {
+    "min": 18,
+    "max": 23
+  },
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {
+    "total_vacancies": {
+      "quote": "3 Vacancies",
+      "page": 2,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf"
+    },
+    "fee.0": {
+      "quote": "Fee payable: ₹100",
+      "page": 10,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf"
+    },
+    "age.min": {
+      "quote": "18-23 years",
+      "page": 3,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf"
+    },
+    "age.max": {
+      "quote": "18-23 years",
+      "page": 3,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:02:31Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "0d849077c59287161f27a215c432d7757561f0b4889f03e3fb9dd2a556abae50"
+  }
+}

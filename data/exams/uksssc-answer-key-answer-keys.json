@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-answer-key-answer-keys",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम- प्रोजेक्टनिष्ट / कनिष्ठ कैमरामैन, फोटोग्राफर ,शोध अधिकारी ,कलाकार, मानचित्रकार व विधि सहायक के पदों की लिखित प्रतियोगी परीक्षा की औपबंधिक उत्तरकुंजी(Answer Keys)",
+  "kind": "answer-key",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a answer key notice: पदनाम- प्रोजेक्टनिष्ट / कनिष्ठ कैमरामैन, फोटोग्राफर ,शोध अधिकारी ,कलाकार, मानचित्रकार व विधि सहायक के पदों की लिखित प्रतियोगी परीक्षा की औपबंधिक उत्तरकुंजी(Answer Keys).",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-10-18"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/20261018191260937.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/20261018191260937.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "18 Oct, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/20261018191260937.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:02:04Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "838afb4606ca9266f3841e9b307b9e523bc5b6184ef759c8b8404e884bddbf70"
+  }
+}

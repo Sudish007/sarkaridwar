@@ -1,0 +1,43 @@
+{
+  "id": "ssc-important-notice-rescheduling-of-pet-pst-dates-of-some-ca-aa09181e",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Important Notice - Rescheduling of PET/PST dates of some candidates of SSC Constable (GD) Examination, 2026, in case of clash with SI in DP and CAPFs Exam, 2026 (Paper-I) and SI in DP and CAPFs Exam, 2025 (Paper-II)",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Important Notice - Rescheduling of PET/PST dates of some candidates of SSC Constable (GD) Examination, 2026, in case of clash with SI in DP and CAPFs Exam, 2026 (Paper-I) and SI in DP and CAPFs Exam, 2025 (Paper-II).",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/noticectgd_17112026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/noticectgd_17112026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:57:04Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "c46d12f3afd413011f31c76f7530028daae4f073508fbe812e3fd264b8348edd"
+  }
+}

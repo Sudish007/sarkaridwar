@@ -1,0 +1,45 @@
+{
+  "id": "ssc-self-slot-selection-by-the-candidates-for-junior-engineer-c1c9139d",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Self-Slot Selection by the candidates for Junior Engineer (Civil, Mechanical and Electrical) Examination, 2025 (Paper-I) and Sub-Inspector in Delhi Police and Central Armed Police Forces Examination, 2025 (Paper-I) – reg जूनियर इंजीनियर (सिविल, मैकेनिकल और इलेक्ट्रिकल) परीक्षा, 2025 (पेपर-I) और दिल्ली पुलिस और केंद्रीय सशस्त्र पुलिस बल परीक्षा, 2025 (पेपर-I) में सब-इंस्पेक्टर के लिए उम्मीदवारों द्वारा स्व-स्लॉट चयन - reg",
+  "kind": "job",
+  "level": "central",
+  "state": "Delhi",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Self-Slot Selection by the candidates for Junior Engineer (Civil, Mechanical and Electrical) Examination, 2025 (Paper-I) and Sub-Inspector in Delhi Police and Central Armed Police Forces Examination, 2025 (Paper-I) – reg जूनियर इंजीनियर (सिविल, मैकेनिकल और इलेक्ट्रिकल) परीक्षा, 2025 (पेपर-I) और दिल्ली पुलिस और केंद्रीय सशस्त्र पुलिस बल परीक्षा, 2025 (पेपर-I) में सब-इंस्पेक्टर",
+  "qualification_tags": [
+    "btech",
+    "engineering"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Self_Slot_Notice_07112025.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Self_Slot_Notice_07112025.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:04:47Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "e38ed25df0efa68937fb7a4c1fe40f7af3c7c2c32607040c1aabe3be57ba6609"
+  }
+}

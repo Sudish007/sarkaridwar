@@ -1,0 +1,53 @@
+{
+  "id": "ssc-important-notice-re-schedule-of-examination",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Important Notice - Re-schedule of Examination",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Important Notice - Re-schedule of Examination. Admit card date is 17 April 2026.",
+  "qualification_tags": [
+    "10th",
+    "12th",
+    "btech"
+  ],
+  "posts": [],
+  "dates": {
+    "admit_card": "2026-04-17"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice-Re-schedule%20of%20Examination_10042026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice-Re-schedule%20of%20Examination_10042026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {
+    "dates.admit_card": {
+      "quote": "Admit Card is 17th April , 2026",
+      "page": 1,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important%20Notice-Re-schedule%20of%20Examination_10042026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:00:08Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "4524c4a50457db7841d1b7613fd7ed0b9cf1c38eaea3e7a1c9f71cfc9fd8a853"
+  }
+}

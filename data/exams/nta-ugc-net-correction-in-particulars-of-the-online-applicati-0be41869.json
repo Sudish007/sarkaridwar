@@ -1,0 +1,43 @@
+{
+  "id": "nta-ugc-net-correction-in-particulars-of-the-online-applicati-0be41869",
+  "org": {
+    "name": "National Testing Agency UGC NET",
+    "short": "NTA UGC NET",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "title_en": "Correction in particulars of the Online Application Form for UGC – NET June 2025.",
+  "kind": "job",
+  "level": "central",
+  "dept": "university",
+  "summary_en": "National Testing Agency UGC NET has published a recruitment notice: Correction in particulars of the Online Application Form for UGC – NET June 2025..",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
+    "official_page": "https://ugcnet.nta.ac.in/images/public-notice-for-correction-in-particulars-in-ugc-net-june-2025.pdf",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:00:53Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "0e74882bab259d7f33803dbe8990f803e9d3773ae837f2bc36e8d9a3b938ad46"
+  }
+}

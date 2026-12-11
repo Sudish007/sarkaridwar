@@ -1,0 +1,49 @@
+{
+  "id": "jpsc-press-release-regarding-combined-civil-services-main-examination",
+  "org": {
+    "name": "Jharkhand Public Service Commission",
+    "short": "JPSC",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "title_en": "Press Release regarding Combined Civil Services Main Examination",
+  "kind": "job",
+  "level": "state",
+  "state": "Jharkhand",
+  "dept": "state-psc",
+  "summary_en": "Jharkhand Public Service Commission has published a recruitment notice: Press Release regarding Combined Civil Services Main Examination.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-07-09"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+    "official_page": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "09-07-2026",
+      "source_url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:56:49Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "9111f7f275c107eca8717f7b9a0616a36b8d5cb38137f90562cacc0c876c07ee"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "nta-ugc-net-admit-card-release-of-admit-card-for-ugc-net-june-3532f796",
+  "org": {
+    "name": "National Testing Agency UGC NET",
+    "short": "NTA UGC NET",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "title_en": "Release of Admit Card for UGC – NET June 2025 – reg.",
+  "kind": "admit-card",
+  "level": "central",
+  "dept": "university",
+  "summary_en": "National Testing Agency UGC NET has published a admit card notice: Release of Admit Card for UGC – NET June 2025 – reg..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+    "official_page": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202526-june-2025.pdf",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:59:48Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "7caa9328423b3586acb581a40dd1375630020a1f233e67db53dc509b8f9d50f9"
+  }
+}

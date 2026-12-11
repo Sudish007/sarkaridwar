@@ -1,0 +1,44 @@
+{
+  "id": "ssc-important-notice-schedule-of-examination",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Important Notice - Schedule of Examination महत्वपूर्ण सूचना - परीक्षा कार्यक्रम",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Important Notice - Schedule of Examination महत्वपूर्ण सूचना - परीक्षा कार्यक्रम.",
+  "qualification_tags": [
+    "12th",
+    "graduate"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important_notice_03092025.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important_notice_03092025.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:06:35Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "c25c985d3f5b4f9594304218631be22fc9cfd0849f21f9ed3dfb3ebdb9ed2456"
+  }
+}

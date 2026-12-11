@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-advt-no-70-uksssc-2025",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम-स्नातक स्तरीय(Advt. No.70/UKSSSC/2025(सहायक समीक्षा अधिकारी व वैयत्तिक सहायक)के टंकण व आशुलेखन परीक्षा की औपबंधिक श्रेष्ठता",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: पदनाम-स्नातक स्तरीय(Advt. No.70/UKSSSC/2025(सहायक समीक्षा अधिकारी व वैयत्तिक सहायक)के टंकण व आशुलेखन परीक्षा की औपबंधिक श्रेष्ठता.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-10-28"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610281814230036.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610281814230036.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "28 Oct, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610281814230036.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:18Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "a961842ccb72454fcbb31e5faec5a3649ed387a6aaf720f09aef1ebda466b53b"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "csbc-bihar-important-notice-regarding-cancellation-of-candida-34c75b09",
+  "source": "csbc-bihar",
+  "url": "https://csbc.bihar.gov.in/Advt/Notice-02-2026-Cancellation-18-08-2026.pdf",
+  "title": "Important Notice: Regarding Cancellation of Candidature of Candidates Involved in Impersonation and Unfair means.",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "01a0b0bef0f937f628152c40dfde804ba0f9b7a6851c3d9a484e57428e9c8a4b",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

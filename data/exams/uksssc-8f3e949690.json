@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-8f3e949690",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "उत्तराखण्ड के विभिन्न विभागों के अंतर्गत वर्दीधारी सिपाही के विज्ञापन में आयु(पदनाम-वन आरक्षी/स्पेशल टाइगर गॉर्डस)से सम्बंधित संशोधन",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: उत्तराखण्ड के विभिन्न विभागों के अंतर्गत वर्दीधारी सिपाही के विज्ञापन में आयु(पदनाम-वन आरक्षी/स्पेशल टाइगर गॉर्डस)से सम्बंधित संशोधन.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-04"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "04 Dec, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:58:05Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "739cf66073f14b12471569d478a44347352b77fa4b9934f644b589346c40cfc3"
+  }
+}

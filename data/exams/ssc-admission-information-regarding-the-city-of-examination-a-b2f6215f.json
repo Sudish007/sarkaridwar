@@ -1,0 +1,44 @@
+{
+  "id": "ssc-admission-information-regarding-the-city-of-examination-a-b2f6215f",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Information regarding the City of Examination, Admission Certificate and Scribe Entry Pass for the candidates of Combined Higher Secondary (10+2) Level Examination, 2025 (Tier-II)",
+  "kind": "admission",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a admission notice: Information regarding the City of Examination, Admission Certificate and Scribe Entry Pass for the candidates of Combined Higher Secondary (10+2) Level Examination, 2025 (Tier-II).",
+  "qualification_tags": [
+    "12th",
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_01042026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_01042026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:00:28Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "fd8905563c16238918c3c1af16da37d85ef41c2ae20fda4b412547d2159a9a10"
+  }
+}

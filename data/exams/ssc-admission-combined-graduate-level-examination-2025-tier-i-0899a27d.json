@@ -1,0 +1,44 @@
+{
+  "id": "ssc-admission-combined-graduate-level-examination-2025-tier-i-0899a27d",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Combined Graduate Level Examination, 2025 (Tier-I) – Information regarding City of Examination & Admission Certificate संयुक्त स्नातक स्तरीय परीक्षा, 2025 (टियर-I) – परीक्षा शहर और प्रवेश प्रमाणपत्र के संबंध में जानकारी",
+  "kind": "admission",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a admission notice: Combined Graduate Level Examination, 2025 (Tier-I) – Information regarding City of Examination & Admission Certificate संयुक्त स्नातक स्तरीय परीक्षा, 2025 (टियर-I) – परीक्षा शहर और प्रवेश प्रमाणपत्र के संबंध में जानकारी.",
+  "qualification_tags": [
+    "12th",
+    "graduate"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_08092025_2.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_08092025_2.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:06:18Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "7bec6debe5486798f208c35ed21cf93beb017fecbce097b2cf11033e1ce39150"
+  }
+}

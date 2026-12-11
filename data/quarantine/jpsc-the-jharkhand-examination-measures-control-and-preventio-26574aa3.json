@@ -4,16 +4,16 @@
   "url": "https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf",
   "title": "The Jharkhand Examination (Measures Control and Prevention of Unfair Means in Recruitment) Act, 2023(Jharkhand Act, 15,2023)",
   "kind": "job",
-  "score": 0.5,
+  "score": 0.65,
   "reasons": [
-    "date: list date 2023-11-29 is older than 2025",
-    "score: 0.50 is below the threshold 0.60"
+    "date: dates.notification 2023-11-29 is outside 2025..2029",
+    "date: list date 2023-11-29 is older than 2025"
   ],
-  "attempts": 2,
+  "attempts": 3,
   "first_seen": "2026-12-11T06:47:45Z",
-  "last_attempt": "2026-12-11T09:33:51Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
   "page_sha256": "f90e017342f57d8231bad31bd1c5e23d8d7197617177ec491fc4874bfc71eaed",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 3
+  "extractor_version": 4
 }

@@ -1,0 +1,80 @@
+{
+  "id": "ssc-notice-for-phase-xiv-2026-selection-posts",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Notice for Phase-XIV/2026/Selection Posts",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Notice for Phase-XIV/2026/Selection Posts. Last date to apply is 4 May 2026. Total vacancies: 5.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "total_vacancies": 5,
+  "posts": [],
+  "dates": {
+    "apply_end": "2026-05-04"
+  },
+  "fee": [
+    {
+      "category": "Application fee (see the notice for categories)",
+      "amount_inr": 100
+    }
+  ],
+  "caveats": [],
+  "age": {
+    "min": 18,
+    "max": 25
+  },
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {
+    "dates.apply_end": {
+      "quote": "Last date for submission of online applications is 04.05.2026",
+      "page": 13,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf"
+    },
+    "total_vacancies": {
+      "quote": "05 vacancies",
+      "page": 24,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf"
+    },
+    "fee.0": {
+      "quote": "Fee payable is Rs. 100",
+      "page": 14,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf"
+    },
+    "age.min": {
+      "quote": "18-25 years",
+      "page": 5,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf"
+    },
+    "age.max": {
+      "quote": "18-25 years",
+      "page": 5,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_RHQ_2026_phase_xiv.pdf"
+    }
+  },
+  "status": "closed",
+  "first_published": "2026-12-11T11:59:47Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "a0adf611d4f34b37286b91f36ebf5b45064b68d96129f6151f05b9c961781414"
+  }
+}

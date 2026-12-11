@@ -1,0 +1,52 @@
+{
+  "id": "ssc-important-notice-regarding-re-opening-of-window-for-submi-aab2d577",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Important Notice regarding re-opening of window for submission of online application form for Combined Graduate Level Examination, 2026",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Important Notice regarding re-opening of window for submission of online application form for Combined Graduate Level Examination, 2026.",
+  "qualification_tags": [
+    "graduate",
+    "btech"
+  ],
+  "posts": [],
+  "dates": {
+    "notification": "2026-06-23"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGLE_Reopen_23062026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGLE_Reopen_23062026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 23.06.2026",
+      "page": 1,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CGLE_Reopen_23062026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:57:54Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "6a9f0cd5b4ecd3f027835567ab6a9a2a35a4b2446997b6ce4382d8bd6fcba563"
+  }
+}

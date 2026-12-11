@@ -1,0 +1,43 @@
+{
+  "id": "ssc-answer-key-combined-graduate-level-examination-2025-tier-5ad46232",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Combined Graduate Level Examination, 2025 (Tier-I): Uploading of Marks and Final Answer Key(s) along with Candidates’ Response Sheet(s) संयुक्त स्नातक स्तरीय परीक्षा, 2025 (प्रथम चरण): उम्मीदवारों की प्रतिक्रिया पत्रक(पत्रकों) के साथ अंक और अंतिम उत्तर कुंजी(कुंजियों) को अपलोड करना",
+  "kind": "answer-key",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a answer key notice: Combined Graduate Level Examination, 2025 (Tier-I): Uploading of Marks and Final Answer Key(s) along with Candidates’ Response Sheet(s) संयुक्त स्नातक स्तरीय परीक्षा, 2025 (प्रथम चरण): उम्मीदवारों की प्रतिक्रिया पत्रक(पत्रकों) के साथ अंक और अंतिम उत्तर कुंजी(कुंजियों) को अपलोड करना.",
+  "qualification_tags": [
+    "graduate"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Answer_key_09012025.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Answer_key_09012025.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:02:06Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "68faf1378d98d33959f5d715cf930bcd6f533e0806b12b73b6bf27eafdaf3ef1"
+  }
+}

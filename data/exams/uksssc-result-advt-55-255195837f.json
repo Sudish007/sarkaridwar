@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-result-advt-55-255195837f",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम-अनुदेशक(विद्युतकार)(ADVT.-55 मा० उच्च न्यायालय के आदेश क्रम में) की चयन संस्तुति",
+  "kind": "result",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a result notice: पदनाम-अनुदेशक(विद्युतकार)(ADVT.-55 मा० उच्च न्यायालय के आदेश क्रम में) की चयन संस्तुति.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-11-04"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "04 Nov, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:13Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "bf8f305c0de6fbc2a3c5d21b662608cdaf5df9f44cf6391e19c3e6723fd17a6f"
+  }
+}

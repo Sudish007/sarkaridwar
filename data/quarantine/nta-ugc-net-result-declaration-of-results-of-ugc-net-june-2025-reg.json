@@ -1,0 +1,18 @@
+{
+  "id": "nta-ugc-net-result-declaration-of-results-of-ugc-net-june-2025-reg",
+  "source": "nta-ugcnet",
+  "url": "https://ugcnet.nta.ac.in/images/press_release_ugc_net_june_2025.pdf",
+  "title": "Declaration of results of UGC NET June 2025 -reg.",
+  "kind": "result",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "42c10de086c18426b5dc75328200a3c3a98f8720253f9f4893222411fbab2ee6",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

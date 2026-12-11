@@ -1,0 +1,54 @@
+{
+  "id": "ssc-important-notice-resumption-of-own-scribe-facility-for-pw-32fc9884",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "IMPORTANT NOTICE : Resumption of \"Own Scribe\" facility for PwBD candidates with additional conditions महत्वपूर्ण सूचना: दिव्यांग उम्मीदवारों के लिए अतिरिक्त शर्तों के साथ \"स्वयं स्क्राइब\" सुविधा की बहाली",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: IMPORTANT NOTICE : Resumption of \"Own Scribe\" facility for PwBD candidates with additional conditions महत्वपूर्ण सूचना: दिव्यांग उम्मीदवारों के लिए अतिरिक्त शर्तों के साथ \"स्वयं स्क्राइब\" सुविधा की बहाली.",
+  "qualification_tags": [
+    "10th",
+    "12th",
+    "graduate",
+    "btech"
+  ],
+  "posts": [],
+  "dates": {
+    "notification": "2025-11-04"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_04112025.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_04112025.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Date: 04.11.2025",
+      "page": 2,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_04112025.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:05:42Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "76c655b55a7036dfbef7c99958c8a0ad2d2f014e49a64a3234bafcd7f874ce3a"
+  }
+}

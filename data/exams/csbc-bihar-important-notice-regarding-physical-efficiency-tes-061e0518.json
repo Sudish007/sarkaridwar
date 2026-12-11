@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-important-notice-regarding-physical-efficiency-tes-061e0518",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Important Notice: Regarding Physical Efficiency Test (PET) and Document Verification, for the Post of Constable in Bihar Police.",
+  "kind": "job",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a recruitment notice: Important Notice: Regarding Physical Efficiency Test (PET) and Document Verification, for the Post of Constable in Bihar Police..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2025-11-18"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Notice - 18-11-2025-PET.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Notice - 18-11-2025-PET.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "18-11-2025",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Notice - 18-11-2025-PET.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:06:41Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "e5664125287d8a3d51f1298dcdc163c3e0c288cecdf6ed78b3bf2f37414322d3"
+  }
+}

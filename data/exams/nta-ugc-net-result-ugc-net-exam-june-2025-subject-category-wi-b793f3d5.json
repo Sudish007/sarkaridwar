@@ -1,0 +1,41 @@
+{
+  "id": "nta-ugc-net-result-ugc-net-exam-june-2025-subject-category-wi-b793f3d5",
+  "org": {
+    "name": "National Testing Agency UGC NET",
+    "short": "NTA UGC NET",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "title_en": "UGC NET EXAM JUNE 2025 SUBJECT/CATEGORY WISE CUTOFF MARKS.",
+  "kind": "result",
+  "level": "central",
+  "dept": "university",
+  "summary_en": "National Testing Agency UGC NET has published a result notice: UGC NET EXAM JUNE 2025 SUBJECT/CATEGORY WISE CUTOFF MARKS..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+    "official_page": "https://ugcnet.nta.ac.in/images/ugc_net_exam_june_2025_subjectcategory_wise_cutoff_marks.pdf",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:58:22Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "cbafb2a70ab37363d0633ed78bb90c879378bae448091e3c9df5a6ed56ac41f4"
+  }
+}

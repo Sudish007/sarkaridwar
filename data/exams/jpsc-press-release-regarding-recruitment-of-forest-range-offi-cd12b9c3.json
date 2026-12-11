@@ -1,0 +1,49 @@
+{
+  "id": "jpsc-press-release-regarding-recruitment-of-forest-range-offi-cd12b9c3",
+  "org": {
+    "name": "Jharkhand Public Service Commission",
+    "short": "JPSC",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "title_en": "Press release regarding Recruitment of Forest Range Officer and Assistant Conservator of Forest (Advt.No.-04/2024 and 03/2024) Dtd.10-08-2026",
+  "kind": "job",
+  "level": "state",
+  "state": "Jharkhand",
+  "dept": "state-psc",
+  "summary_en": "Jharkhand Public Service Commission has published a recruitment notice: Press release regarding Recruitment of Forest Range Officer and Assistant Conservator of Forest (Advt.No.-04/2024 and 03/2024) Dtd.10-08-2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-08-10"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
+    "official_page": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "10-08-2026",
+      "source_url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:59:24Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "cac06b326b7c2033b2fce6af689a1dcff67d36a42a1bd8d8f416a9173b013555"
+  }
+}

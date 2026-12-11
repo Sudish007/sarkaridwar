@@ -1,0 +1,52 @@
+{
+  "id": "nta-ugc-net-answer-key-display-of-provisional-answer-key-s-an-c354f75e",
+  "org": {
+    "name": "National Testing Agency UGC NET",
+    "short": "NTA UGC NET",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "title_en": "Display of Provisional Answer Key(s) and Question Paper with Recorded Responses for inviting Challenges to the Provisional Answer Key(s) of UGC - NET June 2025 Examination.",
+  "kind": "answer-key",
+  "level": "central",
+  "dept": "university",
+  "summary_en": "National Testing Agency UGC NET has published a answer key notice: Display of Provisional Answer Key(s) and Question Paper with Recorded Responses for inviting Challenges to the Provisional Answer Key(s) of UGC - NET June 2025 Examination..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [
+    {
+      "category": "Application fee (see the notice for categories)",
+      "amount_inr": 200
+    }
+  ],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf",
+    "official_page": "https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf",
+    "official_site": "https://ugcnet.nta.ac.in"
+  },
+  "evidence": {
+    "fee.0": {
+      "quote": "fee of ₹200",
+      "page": 1,
+      "source_url": "https://ugcnet.nta.ac.in/images/public_noticeanswer_key_challengeugc_net_june_2025.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:58:45Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "75218429477c15b1000ee1d2ca5dad384756190b5d79706504c3b15842bbc80a"
+  }
+}
