@@ -1,0 +1,42 @@
+﻿name: probe
+# Manual only. Tries every source in data/sources.yaml (enabled or not) from the Actions runner with the honest bot
+# User-Agent and honours robots.txt. The result is what the scheduled job would see; a laptop result is not evidence.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Probe only this source id (empty = all)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Probe sources
+        run: python -m pipeline probe ${{ inputs.source != '' && format('--source {0}', inputs.source) || '' }} | tee probe.log
+      - name: Step summary
+        if: always()
+        run: |
+          echo "## Probe results" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat probe.log >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-report
+          path: |
+            data/state/probe-report.json
+            docs/sources.md
+            probe.log
+          if-no-files-found: warn

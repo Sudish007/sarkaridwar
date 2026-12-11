@@ -1,4 +1,4 @@
-"""CLI: python -m pipeline <run|gate-check|report|intake|amend|publish|check|status|verify>"""
+"""CLI: python -m pipeline <run|gate-check|report|probe|intake|amend|publish|check|status|verify>"""
 from __future__ import annotations
 
 import argparse
@@ -71,6 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check")
     sub.add_parser("gate-check", help="safety check before committing data: schema, non-empty, nothing removed vs origin/main")
     sub.add_parser("report", help="markdown summary of the last run and the quarantine, for $GITHUB_STEP_SUMMARY")
+    pr = sub.add_parser("probe", help="try every source in data/sources.yaml, write data/state/probe-report.json and docs/sources.md")
+    pr.add_argument("--source")
+    pr.add_argument("--delay", type=float, default=3.0)
     sub.add_parser("status")
     v = sub.add_parser("verify", help="re-fetch sources of published exams and report changed hashes")
     v.add_argument("--delay", type=float, default=3.0)
@@ -122,6 +125,12 @@ def main(argv: list[str] | None = None) -> int:
         return gate_check()
     if args.cmd == "report":
         print(report_md())
+        return 0
+    if args.cmd == "probe":
+        from . import probe
+        res = probe.run_probe(args.source, args.delay)
+        if not args.source:
+            probe.write_report(res)
         return 0
     if args.cmd == "status":
         cfg = budget.load_config()

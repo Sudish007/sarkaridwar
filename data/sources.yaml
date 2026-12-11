@@ -1,4 +1,4 @@
-# Source registry (design.md section 5). Adapters: "listing" (list page -> detail pages -> PDFs, none enabled right now) and "manual" (entered by hand).
+# Source registry (design.md section 5). Adapters: "listing" (list page -> detail pages), "notice-table" (rows of anchor + date), "rss", and "manual" (entered by hand).
 # Every automated fetch uses the honest SarkariDwarBot User-Agent and honours robots.txt (decision D11).
 # Only sources marked enabled: true are fetched. Disabled entries say why, so nobody assumes they run.
 sources:
@@ -18,27 +18,206 @@ sources:
       "National Defence Academy and Naval Academy": nda-na
       "Combined Defence Services": cds
       "Examination": exam
-  - id: ssc-home
+  - id: ssc-notices
     enabled: false
-    reason: Home page has no stable notice list; needs its own adapter (not built in v1).
-    adapter: listing
+    reason: candidate, not probed yet
+    adapter: notice-table
     list_url: https://ssc.gov.in/
     org: {name: Staff Selection Commission, short: SSC, official_site: https://ssc.gov.in}
-  - id: ibps-recruitment
+    level: central
+  - id: ibps-home
     enabled: false
-    reason: Notices sit behind ibpsreg.ibps.in registration pages; needs its own adapter (not built in v1).
-    adapter: listing
+    reason: candidate, not probed yet
+    adapter: notice-table
     list_url: https://www.ibps.in/
     org: {name: Institute of Banking Personnel Selection, short: IBPS, official_site: https://www.ibps.in}
+    level: central
   - id: rrb-cdg
     enabled: false
-    reason: Chandigarh RRB site failed TLS validation from the build machine (needs_proxy or manual entry, D6).
-    adapter: listing
+    reason: candidate, not probed yet
+    adapter: notice-table
     list_url: https://www.rrbcdg.gov.in/
-    org: {name: Railway Recruitment Board, short: RRB, official_site: https://www.rrbcdg.gov.in}
+    org: {name: Railway Recruitment Board Chandigarh, short: RRB Chandigarh, official_site: https://www.rrbcdg.gov.in}
+    level: central
+  - id: rrb-ald
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.rrbald.gov.in/
+    org: {name: Railway Recruitment Board Prayagraj, short: RRB Prayagraj, official_site: https://www.rrbald.gov.in}
+    level: central
+  - id: rrb-patna
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.rrbpatna.gov.in/
+    org: {name: Railway Recruitment Board Patna, short: RRB Patna, official_site: https://www.rrbpatna.gov.in}
+    level: central
+  - id: rrb-ranchi
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.rrbranchi.gov.in/
+    org: {name: Railway Recruitment Board Ranchi, short: RRB Ranchi, official_site: https://www.rrbranchi.gov.in}
+    level: central
+  - id: rrb-bbn
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.rrbbnc.gov.in/
+    org: {name: Railway Recruitment Board Bhubaneswar, short: RRB Bhubaneswar, official_site: https://www.rrbbnc.gov.in}
+    level: central
+  - id: indianrailways
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://indianrailways.gov.in/
+    org: {name: Indian Railways, short: Indian Railways, official_site: https://indianrailways.gov.in}
+    level: central
+  - id: bpsc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.bpsc.bihar.gov.in/
+    org: {name: Bihar Public Service Commission, short: BPSC, official_site: https://www.bpsc.bihar.gov.in}
+    level: state
+  - id: uppsc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://uppsc.up.nic.in/
+    org: {name: Uttar Pradesh Public Service Commission, short: UPPSC, official_site: https://uppsc.up.nic.in}
+    level: state
+  - id: mppsc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://mppsc.mp.gov.in/
+    org: {name: Madhya Pradesh Public Service Commission, short: MPPSC, official_site: https://mppsc.mp.gov.in}
+    level: state
+  - id: rpsc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://rpsc.rajasthan.gov.in/
+    org: {name: Rajasthan Public Service Commission, short: RPSC, official_site: https://rpsc.rajasthan.gov.in}
+    level: state
+  - id: jssc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.jssc.nic.in/
+    org: {name: Jharkhand Staff Selection Commission, short: JSSC, official_site: https://www.jssc.nic.in}
+    level: state
+  - id: jpsc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.jpsc.gov.in/
+    org: {name: Jharkhand Public Service Commission, short: JPSC, official_site: https://www.jpsc.gov.in}
+    level: state
+  - id: bssc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://bssc.bihar.gov.in/
+    org: {name: Bihar Staff Selection Commission, short: BSSC, official_site: https://bssc.bihar.gov.in}
+    level: state
+  - id: hssc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.hssc.gov.in/
+    org: {name: Haryana Staff Selection Commission, short: HSSC, official_site: https://www.hssc.gov.in}
+    level: state
+  - id: uksssc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://sssc.uk.gov.in/recruitment-notification/
+    org: {name: Uttarakhand Subordinate Service Selection Commission, short: UKSSSC, official_site: https://sssc.uk.gov.in}
+    level: state
+  - id: cgpsc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://psc.cg.gov.in/
+    org: {name: Chhattisgarh Public Service Commission, short: CGPSC, official_site: https://psc.cg.gov.in}
+    level: state
   - id: nta-home
     enabled: false
-    reason: Large JS-heavy page; needs its own adapter (not built in v1).
-    adapter: listing
+    reason: candidate, not probed yet
+    adapter: notice-table
     list_url: https://nta.ac.in/
     org: {name: National Testing Agency, short: NTA, official_site: https://nta.ac.in}
+    level: central
+  - id: employment-news
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.employmentnews.gov.in/
+    org: {name: Employment News, short: Employment News, official_site: https://www.employmentnews.gov.in}
+    level: central
+  - id: drdo
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.drdo.gov.in/
+    org: {name: Defence Research and Development Organisation, short: DRDO, official_site: https://www.drdo.gov.in}
+    level: autonomous
+  - id: drdo-rac
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://rac.gov.in/
+    org: {name: DRDO Recruitment and Assessment Centre, short: DRDO RAC, official_site: https://rac.gov.in}
+    level: autonomous
+  - id: isro-careers
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.isro.gov.in/Careers.html
+    org: {name: Indian Space Research Organisation, short: ISRO, official_site: https://www.isro.gov.in}
+    level: autonomous
+  - id: sbi-careers
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://sbi.co.in/web/careers/current-openings
+    org: {name: State Bank of India, short: SBI, official_site: https://sbi.co.in}
+    level: central
+  - id: india-post
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.indiapost.gov.in/
+    org: {name: India Post, short: India Post, official_site: https://www.indiapost.gov.in}
+    level: central
+  - id: indian-army
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://joinindianarmy.nic.in/
+    org: {name: Indian Army, short: Indian Army, official_site: https://joinindianarmy.nic.in}
+    level: central
+  - id: ugc
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.ugc.gov.in/
+    org: {name: University Grants Commission, short: UGC, official_site: https://www.ugc.gov.in}
+    level: central
+  - id: aicte
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.aicte-india.org/
+    org: {name: All India Council for Technical Education, short: AICTE, official_site: https://www.aicte-india.org}
+    level: central
+  - id: cbse
+    enabled: false
+    reason: candidate, not probed yet
+    adapter: notice-table
+    list_url: https://www.cbse.gov.in/
+    org: {name: Central Board of Secondary Education, short: CBSE, official_site: https://www.cbse.gov.in}
+    level: central
