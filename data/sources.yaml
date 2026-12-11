@@ -395,7 +395,7 @@ sources:
     level: central
   - id: ssc-sr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection refused); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -406,7 +406,7 @@ sources:
     dept: ssc
   - id: ssc-kkr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (TLS certificate not trusted); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -416,19 +416,18 @@ sources:
     level: central
     dept: ssc
   - id: ssc-er
-    enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
-    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
-    link_pattern: '(?i)\.pdf(\?|$)'
-    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    enabled: true
+    tos: {verdict: allowed, note: "No terms page is linked from sscer.org and robots.txt is absent (404). The rows link to the Commission notice board PDFs on ssc.gov.in, whose robots.txt allows the bot. Nothing forbids automated reading. Runner probe 48776218046: 40 notice PDFs."}
+    link_pattern: '(?i)ssc\.gov\.in/api/attachment/.*NoticeBoards/.*\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|sample|proforma|advisory'
     adapter: notice-table
     list_url: https://sscer.org/
-    org: {name: "Staff Selection Commission Eastern Region", short: "SSC ER", official_site: "https://sscer.org"}
+    org: {name: "Staff Selection Commission", short: "SSC", official_site: "https://ssc.gov.in"}
     level: central
     dept: ssc
   - id: ssc-wr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 40 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -439,7 +438,7 @@ sources:
     dept: ssc
   - id: ssc-nwr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots disallows SarkariDwarBot. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: robots.txt disallows SarkariDwarBot."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -450,7 +449,7 @@ sources:
     dept: ssc
   - id: ssc-mpr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (TLS certificate does not match the host); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -461,7 +460,7 @@ sources:
     dept: ssc
   - id: rrb-ahmedabad
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -472,7 +471,7 @@ sources:
     dept: railway
   - id: rrb-ajmer
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -483,7 +482,7 @@ sources:
     dept: railway
   - id: rrb-bhopal
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -3] Temporary failure in name resolution)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -494,7 +493,7 @@ sources:
     dept: railway
   - id: rrb-bilaspur
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -505,7 +504,7 @@ sources:
     dept: railway
   - id: rrb-chennai
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -516,7 +515,7 @@ sources:
     dept: railway
   - id: rrb-gorakhpur
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -527,7 +526,7 @@ sources:
     dept: railway
   - id: rrb-guwahati
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -538,7 +537,7 @@ sources:
     dept: railway
   - id: rrb-kolkata
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -549,7 +548,7 @@ sources:
     dept: railway
   - id: rrb-mumbai
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -560,7 +559,7 @@ sources:
     dept: railway
   - id: rrb-muzaffarpur
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -571,7 +570,7 @@ sources:
     dept: railway
   - id: rrb-secunderabad
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -582,7 +581,7 @@ sources:
     dept: railway
   - id: rrb-trivandrum
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -5] No address associated with hostname)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -593,7 +592,7 @@ sources:
     dept: railway
   - id: rrb-jammu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -604,7 +603,7 @@ sources:
     dept: railway
   - id: rrb-malda
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -615,7 +614,7 @@ sources:
     dept: railway
   - id: rrc-nr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from rrcnr.org (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -626,7 +625,7 @@ sources:
     dept: railway
   - id: rrc-cr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 1 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed ()."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -637,7 +636,7 @@ sources:
     dept: railway
   - id: rrc-wr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 40 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -648,7 +647,7 @@ sources:
     dept: railway
   - id: rrc-ser
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -659,7 +658,7 @@ sources:
     dept: railway
   - id: rrc-ecr
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -670,7 +669,7 @@ sources:
     dept: railway
   - id: rrc-pryj
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from rrcpryj.org (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -681,7 +680,7 @@ sources:
     dept: railway
   - id: sbi-careers-legacy
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (HTTP 404). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (HTTP 404)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -692,7 +691,7 @@ sources:
     dept: bank
   - id: rbi-opportunities
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -703,7 +702,7 @@ sources:
     dept: bank
   - id: nabard-careers
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -713,11 +712,10 @@ sources:
     level: bank
     dept: bank
   - id: nta-ugcnet
-    enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 14 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
-    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
-    link_pattern: '(?i)\.pdf(\?|$)'
-    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    enabled: true
+    tos: {verdict: allowed, note: "No terms or disclaimer page is linked from ugcnet.nta.ac.in and robots.txt is absent (404). Nothing forbids automated reading. Runner probe 48776218046: 14 public-notice PDFs on the same host."}
+    link_pattern: '(?i)/images/.*\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|bulletin|brochure'
     adapter: notice-table
     list_url: https://ugcnet.nta.ac.in/
     org: {name: "National Testing Agency UGC NET", short: "NTA UGC NET", official_site: "https://ugcnet.nta.ac.in"}
@@ -725,7 +723,7 @@ sources:
     dept: university
   - id: nta-neet
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from neet.nta.nic.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -736,7 +734,7 @@ sources:
     dept: university
   - id: nta-cuet
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 12 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 12 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -747,7 +745,7 @@ sources:
     dept: university
   - id: nta-jeemain
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from jeemain.nta.nic.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -758,7 +756,7 @@ sources:
     dept: university
   - id: nios
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -769,7 +767,7 @@ sources:
     dept: board
   - id: cisce
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from cisce.org (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -780,7 +778,7 @@ sources:
     dept: board
   - id: ncs-portal
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 3 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 3 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -791,7 +789,7 @@ sources:
     dept: other
   - id: dopt-recruitment
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -802,7 +800,7 @@ sources:
     dept: other
   - id: upsssc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -814,8 +812,8 @@ sources:
     state: Uttar Pradesh
   - id: uppbpb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 5 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
-    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    reason: "Runner probe 48776218046: 5 notice rows, but the site terms forbid using any robot, spider or automatic device to access the service. Not enabled."
+    tos: {verdict: forbidden, note: "Terms and Conditions page (uppbpb.gov.in/Home/Terms_Conditions) says not to use any robot, spider or other automatic device to access the service."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
     adapter: notice-table
@@ -826,7 +824,7 @@ sources:
     state: Uttar Pradesh
   - id: upmsp
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 40 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -838,7 +836,7 @@ sources:
     state: Uttar Pradesh
   - id: up-scholarship
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -850,7 +848,7 @@ sources:
     state: Uttar Pradesh
   - id: uphesc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection reset. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection reset); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -862,7 +860,7 @@ sources:
     state: Uttar Pradesh
   - id: ccsu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -874,7 +872,7 @@ sources:
     state: Uttar Pradesh
   - id: allduniv
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 36 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 36 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -886,7 +884,7 @@ sources:
     state: Uttar Pradesh
   - id: bhu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -897,11 +895,10 @@ sources:
     dept: university
     state: Uttar Pradesh
   - id: csbc-bihar
-    enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
-    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
-    link_pattern: '(?i)\.pdf(\?|$)'
-    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    enabled: true
+    tos: {verdict: allowed, note: "No terms or disclaimer page is linked from csbc.bihar.gov.in and robots.txt is absent (404). Nothing forbids automated reading. Runner probe 48776218046: 40 notice rows, all on the CSBC host."}
+    link_pattern: '(?i)/Advt/.*\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|syllabus|fake'
     adapter: notice-table
     list_url: https://csbc.bihar.gov.in/
     org: {name: "Central Selection Board of Constable Bihar", short: "CSBC Bihar", official_site: "https://csbc.bihar.gov.in"}
@@ -910,7 +907,7 @@ sources:
     state: Bihar
   - id: bseb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection reset. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection reset); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -922,7 +919,7 @@ sources:
     state: Bihar
   - id: bihar-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -934,7 +931,7 @@ sources:
     state: Bihar
   - id: btsc-bihar
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -946,7 +943,7 @@ sources:
     state: Bihar
   - id: bihar-pms
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -958,7 +955,7 @@ sources:
     state: Bihar
   - id: patna-univ
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (TLS certificate does not match the host); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -970,7 +967,7 @@ sources:
     state: Bihar
   - id: lnmu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from www.lnmu.ac.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -982,7 +979,7 @@ sources:
     state: Bihar
   - id: mpesb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -994,7 +991,7 @@ sources:
     state: Madhya Pradesh
   - id: mp-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1006,7 +1003,7 @@ sources:
     state: Madhya Pradesh
   - id: mpbse
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (TLS certificate not trusted); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1018,7 +1015,7 @@ sources:
     state: Madhya Pradesh
   - id: mp-scholarship
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -5] No address associated with hostname)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1030,7 +1027,7 @@ sources:
     state: Madhya Pradesh
   - id: rssb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1042,7 +1039,7 @@ sources:
     state: Rajasthan
   - id: rajasthan-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1054,7 +1051,7 @@ sources:
     state: Rajasthan
   - id: rbse
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1066,7 +1063,7 @@ sources:
     state: Rajasthan
   - id: uniraj
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection reset); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1078,7 +1075,7 @@ sources:
     state: Rajasthan
   - id: jssc-gov
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (host does not resolve); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1090,7 +1087,7 @@ sources:
     state: Jharkhand
   - id: jac
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1102,7 +1099,7 @@ sources:
     state: Jharkhand
   - id: jharkhand-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1114,7 +1111,7 @@ sources:
     state: Jharkhand
   - id: hpsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 22 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1126,7 +1123,7 @@ sources:
     state: Haryana
   - id: haryana-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 1 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection refused); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1138,7 +1135,7 @@ sources:
     state: Haryana
   - id: bseh
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1150,7 +1147,7 @@ sources:
     state: Haryana
   - id: mdu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1162,7 +1159,7 @@ sources:
     state: Haryana
   - id: ukpsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -3] Temporary failure in name resolution)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1174,7 +1171,7 @@ sources:
     state: Uttarakhand
   - id: uk-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1186,7 +1183,7 @@ sources:
     state: Uttarakhand
   - id: ubse
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed ()."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1198,7 +1195,7 @@ sources:
     state: Uttarakhand
   - id: dsssb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1210,7 +1207,7 @@ sources:
     state: Delhi
   - id: delhi-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed ()."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1222,7 +1219,7 @@ sources:
     state: Delhi
   - id: du
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 14 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 14 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1234,7 +1231,7 @@ sources:
     state: Delhi
   - id: edudel
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1246,7 +1243,7 @@ sources:
     state: Delhi
   - id: ppsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1258,7 +1255,7 @@ sources:
     state: Punjab
   - id: psssb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1270,7 +1267,7 @@ sources:
     state: Punjab
   - id: punjab-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1282,7 +1279,7 @@ sources:
     state: Punjab
   - id: pseb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from www.pseb.ac.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 40 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1294,7 +1291,7 @@ sources:
     state: Punjab
   - id: gsssb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (network unreachable); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1306,7 +1303,7 @@ sources:
     state: Gujarat
   - id: ojas-gujarat
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 15 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (network unreachable); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1318,7 +1315,7 @@ sources:
     state: Gujarat
   - id: gseb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1330,7 +1327,7 @@ sources:
     state: Gujarat
   - id: mpsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1342,7 +1339,7 @@ sources:
     state: Maharashtra
   - id: maha-police
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 40 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1354,7 +1351,7 @@ sources:
     state: Maharashtra
   - id: mahahsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1366,7 +1363,7 @@ sources:
     state: Maharashtra
   - id: opsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1378,7 +1375,7 @@ sources:
     state: Odisha
   - id: ossc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1390,7 +1387,7 @@ sources:
     state: Odisha
   - id: kpsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: malformed HTTP headers. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (illegal header line: bytearray(b'X-XSS-Protection : 1; mode=block'))."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1402,7 +1399,7 @@ sources:
     state: Karnataka
   - id: keralapsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 4 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 4 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1414,7 +1411,7 @@ sources:
     state: Kerala
   - id: wbpsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1426,7 +1423,7 @@ sources:
     state: West Bengal
   - id: wbssc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1438,7 +1435,7 @@ sources:
     state: West Bengal
   - id: tspsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (host does not resolve); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1450,7 +1447,7 @@ sources:
     state: Telangana
   - id: appsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -3] Temporary failure in name resolution)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1462,7 +1459,7 @@ sources:
     state: Andhra Pradesh
   - id: hppsc
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (server needs unsafe TLS renegotiation); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1474,7 +1471,7 @@ sources:
     state: Himachal Pradesh
   - id: hpsssb
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from hpsssb.hp.gov.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1486,7 +1483,7 @@ sources:
     state: Himachal Pradesh
   - id: cg-vyapam
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1498,7 +1495,7 @@ sources:
     state: Chhattisgarh
   - id: joinindiannavy
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1509,7 +1506,7 @@ sources:
     dept: defence
   - id: crpf
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 6 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1520,7 +1517,7 @@ sources:
     dept: defence
   - id: bsf-rectt
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 1 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1531,7 +1528,7 @@ sources:
     dept: defence
   - id: cisf-rectt
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1542,7 +1539,7 @@ sources:
     dept: defence
   - id: itbp-rectt
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1553,7 +1550,7 @@ sources:
     dept: defence
   - id: ssb-rectt
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -5] No address associated with hostname)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1564,7 +1561,7 @@ sources:
     dept: defence
   - id: assam-rifles
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1575,7 +1572,7 @@ sources:
     dept: defence
   - id: indiapost-gds
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 40 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1586,7 +1583,7 @@ sources:
     dept: postal
   - id: dop-gov
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 16 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 16 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1597,7 +1594,7 @@ sources:
     dept: postal
   - id: wcd-central
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner ([Errno -5] No address associated with hostname)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1608,7 +1605,7 @@ sources:
     dept: other
   - id: wcd-bihar
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (host does not resolve); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1620,7 +1617,7 @@ sources:
     state: Bihar
   - id: wcd-up
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (host does not resolve); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1632,7 +1629,7 @@ sources:
     state: Uttar Pradesh
   - id: nsp
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed ()."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1643,7 +1640,7 @@ sources:
     dept: other
   - id: minority-affairs
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1654,7 +1651,7 @@ sources:
     dept: other
   - id: pmkisan
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (TLS certificate not trusted); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1665,7 +1662,7 @@ sources:
     dept: other
   - id: myscheme
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 0-2 items parsed (zero notice rows parsed)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1676,7 +1673,7 @@ sources:
     dept: other
   - id: pmindia
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from www.pmindia.gov.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: answers 403 to the bot user agent; not worked around."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1687,7 +1684,7 @@ sources:
     dept: other
   - id: ignou
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 3 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 3 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1698,7 +1695,7 @@ sources:
     dept: university
   - id: jnu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 29 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: 29 items parsed, but the rows are site navigation, forms or documents rather than dated notices."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -1709,7 +1706,7 @@ sources:
     dept: university
   - id: aktu
     enabled: false
-    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 16 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    reason: "Actions runner probe 48776218046: unreachable from the runner (connection timed out); treated as disallowed, no workaround."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
