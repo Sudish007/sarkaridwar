@@ -6,13 +6,14 @@
   "kind": "job",
   "score": 0.5,
   "reasons": [
+    "date: list date 2023-11-29 is older than 2025",
     "score: 0.50 is below the threshold 0.60"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": "2026-12-11T06:47:45Z",
-  "last_attempt": "2026-12-11T06:47:45Z",
+  "last_attempt": "2026-12-11T09:33:51Z",
   "page_sha256": "f90e017342f57d8231bad31bd1c5e23d8d7197617177ec491fc4874bfc71eaed",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 2
+  "extractor_version": 3
 }

@@ -1,5 +1,5 @@
 {
-  "id": "uksssc",
+  "id": "uksssc-0f841ec720",
   "source": "uksssc",
   "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
   "title": "संवाद(पदनाम-स्केलर के शारीरिक माप जोख एवं दक्षता परीक्षा केंद्र के परिवर्तन से सम्बंधित(हरिद्वार व नैनीताल जनपद के शारीरिक दक्षता केंद्र से सम्बंधित))",
@@ -9,10 +9,10 @@
     "score: 0.40 is below the threshold 0.60"
   ],
   "attempts": 1,
-  "first_seen": "2026-12-11T07:00:45Z",
-  "last_attempt": "2026-12-11T09:26:35Z",
+  "first_seen": "2026-12-11T09:33:51Z",
+  "last_attempt": "2026-12-11T09:33:51Z",
   "page_sha256": "d3ec81dd181c6532d07a38af6739692f075383ad744edc363485a41d7c5247fb",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 2
+  "extractor_version": 3
 }

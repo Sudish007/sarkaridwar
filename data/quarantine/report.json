@@ -1,5 +1,5 @@
 {
-  "count": 26,
+  "count": 33,
   "items": [
     {
       "id": "hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e",
@@ -11,16 +11,16 @@
       "reasons": [
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "c4e6009dfc12f5d8260f8b38f801e2f4c761549f24c4b98e10ea8251de092eac",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
-      "id": "icmr",
+      "id": "icmr-e665e08cac",
       "source": "icmr",
       "url": "https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa",
       "title": "आईसीएमआर राजभाषा संदर्शिका",
@@ -30,12 +30,12 @@
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T09:26:35Z",
-      "page_sha256": "201990295969b60e5d1d91b1d4d6b17d5d383f62b10a420d1ca7b73530c50f49",
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "65f4f0c09292c5e0cf803de2fbdff2d936aa8a37f4d43d477693543b9059f21a",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe",
@@ -49,11 +49,11 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T09:26:35Z",
-      "page_sha256": "172ab94c226523c1222761791a6937be2b19181149e90e5d42ad50095c281f8b",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "7becd5edc6cd1abe612d5689e6ce3cdebd520f15b065cc7d46a4bd05c87800e4",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "icmr-public-notice-for-inviting-suggestions-on-rct-on-stem-ce-975a3644",
@@ -67,11 +67,11 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T09:26:35Z",
-      "page_sha256": "0a5af2011c154607d7c987b04d950c7a42eafef1d4b394239989d0902c91dad7",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "18dcf12cb86674ff796682db73228d495cf6b67c30183b237f025c3920800980",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32",
@@ -85,11 +85,11 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T09:26:35Z",
-      "page_sha256": "b24b8f68e95f836bbed84a2f403bc83a50596cfaa5849a4c3cd4c92e30940f06",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "6f7011bcd69996f7baacbd198272253dad62be35d9ac719b46d6673e1fe2106c",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-notice-regarding-recruitment-of-jharkhand-combined-civil-8ff2c8aa",
@@ -101,13 +101,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "0eee4a4f2945256659d665858478620e85b834808f4d5d25949326b9248cd9e0",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-assistant-conservator-of-forest-43de4834",
@@ -119,13 +119,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "44e2c28af52e9355132c9b2359dda3ad990a6388fcd8f7f7e60134ff0eec875b",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-combined-civil-services-main-exa-c6661042",
@@ -137,13 +137,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "971c192760aa328ffab47814b5a7641788c53ab157e63b439959b8a2c5ea9c09",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-combined-civil-services-main-examination",
@@ -155,13 +155,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "9111f7f275c107eca8717f7b9a0616a36b8d5cb38137f90562cacc0c876c07ee",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-email-id-for-general-queries-rec-46f7cd2e",
@@ -173,13 +173,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "ed6209f2ea9adb072062293bccd7a1fca7e54b0fcb68d8b0c5e25bf1325730c7",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-forest-range-officer-advt-no-04-2024",
@@ -191,13 +191,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "f20e378fdc33c5c9778c3e9b60e0a8188e60e2012438fc056ee10100b1136c58",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-recruitment-of-civil-judge-junio-709dda74",
@@ -209,13 +209,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "7e1156e51db1faf85eff752087750119da483b522cb7c14a6742cd9635d800fe",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-press-release-regarding-recruitment-of-forest-range-offi-cd12b9c3",
@@ -227,13 +227,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "cac06b326b7c2033b2fce6af689a1dcff67d36a42a1bd8d8f416a9173b013555",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3",
@@ -243,18 +243,19 @@
       "kind": "job",
       "score": 0.5,
       "reasons": [
+        "date: list date 2023-11-29 is older than 2025",
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T06:47:45Z",
-      "last_attempt": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "f90e017342f57d8231bad31bd1c5e23d8d7197617177ec491fc4874bfc71eaed",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
-      "id": "uksssc",
+      "id": "uksssc-0f841ec720",
       "source": "uksssc",
       "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
       "title": "संवाद(पदनाम-स्केलर के शारीरिक माप जोख एवं दक्षता परीक्षा केंद्र के परिवर्तन से सम्बंधित(हरिद्वार व नैनीताल जनपद के शारीरिक दक्षता केंद्र से सम्बंधित))",
@@ -264,15 +265,105 @@
         "score: 0.40 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T09:26:35Z",
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "d3ec81dd181c6532d07a38af6739692f075383ad744edc363485a41d7c5247fb",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
-      "id": "uksssc-advt-79",
+      "id": "uksssc-125f334e7a",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+      "title": "उत्तराखण्ड के विभिन्न विभागों के अंतर्गत वर्दीधारी उपनिरीक्षक के रिक्त पदों के विज्ञापन",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "908fc3525846124f698febc54653a0ce92f3a9102b189d1bd76148d1a6a327b2",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-31e86b9d90",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf",
+      "title": "संवाद(पदनाम-स्केलर के शारीरिक माप जोख एवं दक्षता परीक्षा से सम्बंधित)",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "9e9fe55f0cf4ed8dd58e6af782e59be51b01970b5d1f40f7f5aa472066df66dc",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-7f2b89a797",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf",
+      "title": "उत्तराखण्ड के विभिन्न विभागों के पदनाम-प्रारूपकार/सर्वेयर/मानचित्रकार व अन्य के रिक्त पदों के विज्ञापन",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "cba84a9033b0b5a5a41742c20988c32c917bd4e47ed5054fbb01a8bbb5b8e4ae",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-832c0dfd65",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+      "title": "उत्तराखण्ड के विभिन्न विभागों में पदनाम-सहायक समीक्षा अधिकारी/सहायक समाज कल्याण अधिकारी/राजस्व उप निरीक्षक व अन्य(स्नातक स्तरीय अर्हता)के रिक्त पदों के विज्ञापन",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "2f4d83685a441459d2bc5bc2aab26859480e2ca5de1867a68e881cf4a02fdeab",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-8f3e949690",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
+      "title": "उत्तराखण्ड के विभिन्न विभागों के अंतर्गत वर्दीधारी सिपाही के विज्ञापन में आयु(पदनाम-वन आरक्षी/स्पेशल टाइगर गॉर्डस)से सम्बंधित संशोधन",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "739cf66073f14b12471569d478a44347352b77fa4b9934f644b589346c40cfc3",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-advt-79-064a88b632",
       "source": "uksssc",
       "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203979874631.pdf",
       "title": "पदनाम-लेखाकार/सहायक लेखाकार/कार्यालय सहायक तृतीय(लेखा)/कैशियर कम सहायक लेखाकार(Advt-79) की लिखित परीक्षा की तिथि हेतु विज्ञप्ति",
@@ -282,15 +373,15 @@
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "6f1ae7bc6efb21a9b4e35cdfe7f1119ce6a691c1933f5cb4b0274ea4f83c598c",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
-      "id": "uksssc-advt-81",
+      "id": "uksssc-advt-81-5deea5bb43",
       "source": "uksssc",
       "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204964131684.pdf",
       "title": "उत्तराखण्ड के विभिन्न विभागों के पदनाम-वैयत्तिक सहायक(Advt-81)से सम्बंधित संशोधन",
@@ -300,12 +391,12 @@
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "1283bc4a3e57c735b4d4e75004078ddd11ddb158ed113bced5c4474d83fb7719",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "uksssc-advt-no-70-uksssc-2025",
@@ -317,31 +408,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "a961842ccb72454fcbb31e5faec5a3649ed387a6aaf720f09aef1ebda466b53b",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
-    },
-    {
-      "id": "uksssc-answer-key",
-      "source": "uksssc",
-      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611051440070328.pdf",
-      "title": "पदनाम-पशुधन प्रसार अधिकारी/सर्वेक्षक/लाइनमैन/मनोवैज्ञानिक/प्रशिक्षक अनुदेशक/पर्यटक अधिकारी की उत्तरकुंजी",
-      "kind": "answer-key",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
-      "page_sha256": "c5d6661f9ff606f1bf093c367865be6c69c7ccd03ec2b34a957ffff002a78b4e",
-      "transient": false,
-      "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "uksssc-answer-key-1-3-answer-keys",
@@ -353,13 +426,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "0ecbced0cd62e87b7f63fe22b36ba8fc1fa4aabb345b7271a06376483255afe3",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "uksssc-answer-key-answer-keys",
@@ -371,13 +444,49 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "838afb4606ca9266f3841e9b307b9e523bc5b6184ef759c8b8404e884bddbf70",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-answer-key-b26aff2ac4",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611051440070328.pdf",
+      "title": "पदनाम-पशुधन प्रसार अधिकारी/सर्वेक्षक/लाइनमैन/मनोवैज्ञानिक/प्रशिक्षक अनुदेशक/पर्यटक अधिकारी की उत्तरकुंजी",
+      "kind": "answer-key",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "c5d6661f9ff606f1bf093c367865be6c69c7ccd03ec2b34a957ffff002a78b4e",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-da56f47805",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117782938234.pdf",
+      "title": "संवाद(लिखित परीक्षा व विज्ञापन से सम्बंधित)",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "a38143edd9e3ffec4ee6e4603f415e721307419de50828face135fac31a342fc",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
     },
     {
       "id": "uksssc-driver-advt-75",
@@ -389,13 +498,31 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "221045e9d821029e26eb79157510c0bebd9427324c6369eb4e3310a1b73a0420",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-e5cf1d69a4",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf",
+      "title": "पदनाम-स्केलर(वन विकास निगम) के पदों की सीधी भर्ती के विज्ञापन",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "cbf47df048a285ac4d02444c8e8a1788c8ec2ca339e6b006c71dc751163c30ce",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
     },
     {
       "id": "uksssc-result-3rd-list-advt-61-uksssc-2024",
@@ -407,13 +534,13 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "b3432b98fba3e89553186b03dd9f0e8099152389b6c6f63aa64fa520e92c9aaf",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "uksssc-result-advt-26-uksssc-2020",
@@ -425,16 +552,16 @@
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
-      "attempts": 1,
+      "attempts": 2,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "9d759d0b91201d9d63cec84d1b5eca8abd8d68d2ffac002e129094324dd42e7a",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
-      "id": "uksssc-result-advt-55",
+      "id": "uksssc-result-advt-55-255195837f",
       "source": "uksssc",
       "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf",
       "title": "पदनाम-अनुदेशक(विद्युतकार)(ADVT.-55 मा० उच्च न्यायालय के आदेश क्रम में) की चयन संस्तुति",
@@ -444,18 +571,18 @@
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:00:45Z",
+      "first_seen": "2026-12-11T09:33:51Z",
+      "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "bf8f305c0de6fbc2a3c5d21b662608cdaf5df9f44cf6391e19c3e6723fd17a6f",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     },
     {
       "id": "uksssc-result-advt-74-recommadation-list",
       "source": "uksssc",
-      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf",
-      "title": "पदनाम-साहसिक खेल अधिकारी (Advt-74)की चयन संस्तुति(Recommadation List) की सूची",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf",
+      "title": "पदनाम-कंप्यूटर प्रोग्रामर(Advt-74)की चयन संस्तुति(Recommadation List) की सूची",
       "kind": "result",
       "score": 0.5,
       "reasons": [
@@ -463,11 +590,11 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T09:26:35Z",
-      "page_sha256": "8594d9835742b12504d71876001c1b0b4d79b0c8ed944f201d86d285b41275d9",
+      "last_attempt": "2026-12-11T09:33:51Z",
+      "page_sha256": "daddcecb97dce9ebf5a07093b9e034d2ab1593ccc46e66ede250aa767c945bb6",
       "transient": false,
       "abandoned": false,
-      "extractor_version": 2
+      "extractor_version": 3
     }
   ]
 }

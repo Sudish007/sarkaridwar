@@ -1,5 +1,5 @@
 {
-  "id": "uksssc-answer-key",
+  "id": "uksssc-answer-key-b26aff2ac4",
   "source": "uksssc",
   "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611051440070328.pdf",
   "title": "पदनाम-पशुधन प्रसार अधिकारी/सर्वेक्षक/लाइनमैन/मनोवैज्ञानिक/प्रशिक्षक अनुदेशक/पर्यटक अधिकारी की उत्तरकुंजी",
@@ -9,10 +9,10 @@
     "score: 0.50 is below the threshold 0.60"
   ],
   "attempts": 1,
-  "first_seen": "2026-12-11T07:00:45Z",
-  "last_attempt": "2026-12-11T07:00:45Z",
+  "first_seen": "2026-12-11T09:33:51Z",
+  "last_attempt": "2026-12-11T09:33:51Z",
   "page_sha256": "c5d6661f9ff606f1bf093c367865be6c69c7ccd03ec2b34a957ffff002a78b4e",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 2
+  "extractor_version": 3
 }

@@ -1,0 +1,18 @@
+{
+  "id": "uksssc-832c0dfd65",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+  "title": "उत्तराखण्ड के विभिन्न विभागों में पदनाम-सहायक समीक्षा अधिकारी/सहायक समाज कल्याण अधिकारी/राजस्व उप निरीक्षक व अन्य(स्नातक स्तरीय अर्हता)के रिक्त पदों के विज्ञापन",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T09:33:51Z",
+  "last_attempt": "2026-12-11T09:33:51Z",
+  "page_sha256": "2f4d83685a441459d2bc5bc2aab26859480e2ca5de1867a68e881cf4a02fdeab",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 3
+}

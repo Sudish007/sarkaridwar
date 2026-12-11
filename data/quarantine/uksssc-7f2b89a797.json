@@ -1,0 +1,18 @@
+{
+  "id": "uksssc-7f2b89a797",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf",
+  "title": "उत्तराखण्ड के विभिन्न विभागों के पदनाम-प्रारूपकार/सर्वेयर/मानचित्रकार व अन्य के रिक्त पदों के विज्ञापन",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T09:33:51Z",
+  "last_attempt": "2026-12-11T09:33:51Z",
+  "page_sha256": "cba84a9033b0b5a5a41742c20988c32c917bd4e47ed5054fbb01a8bbb5b8e4ae",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 3
+}

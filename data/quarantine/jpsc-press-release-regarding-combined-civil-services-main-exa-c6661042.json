@@ -8,11 +8,11 @@
   "reasons": [
     "score: 0.50 is below the threshold 0.60"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": "2026-12-11T06:47:45Z",
-  "last_attempt": "2026-12-11T06:47:45Z",
+  "last_attempt": "2026-12-11T09:33:51Z",
   "page_sha256": "971c192760aa328ffab47814b5a7641788c53ab157e63b439959b8a2c5ea9c09",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 2
+  "extractor_version": 3
 }
