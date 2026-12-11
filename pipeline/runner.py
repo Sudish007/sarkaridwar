@@ -287,6 +287,15 @@ def _list_date(text: str) -> date | None:
         return ex.parse_date(text.replace(",", " ")) if text else None
 
 
+def _id_taken(rid: str, url: str, index: dict[str, str], quar: dict[str, dict]) -> bool:
+    """True when `rid` already belongs to a different notice URL (published or quarantined)."""
+    q = quar.get(rid)
+    if q and q["url"] != url:
+        return True
+    urls = {u for u, i in index.items() if i == rid}
+    return bool(urls) and url not in urls
+
+
 def _known_urls(store: ap.Store, index: dict[str, str]) -> set[str]:
     known = set(index)
     for n in store.names(ap.EXAMS_DIR):
@@ -372,6 +381,8 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
                     summary["failed"].append({"url": item.url, "error": str(e)[:200]})
                     continue
                 rec = entry["record"]
+                if _id_taken(rec["id"], item.url, index, quar):  # another notice slugs the same: keep both
+                    rec["id"] = f"{rec['id'][:61].strip('-')}-{hashlib.sha1(item.url.encode()).hexdigest()[:8]}"
                 if q and q["id"] != rec["id"]:  # same URL, new id (better title): drop the stale entry
                     store.delete(f"{ap.QUAR_DIR}/{q['id']}.json")
                     quar.pop(q["id"], None)
