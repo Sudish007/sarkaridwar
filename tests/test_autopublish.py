@@ -480,3 +480,13 @@ def test_second_run_with_nonce_pages_writes_nothing(tmp_path):
     h1 = tree_hash(tmp_path)
     s2 = go(tmp_path, f, now=NOW.replace(minute=30))
     assert tree_hash(tmp_path) == h1 and s2["quarantine_unchanged"] == 1
+
+def test_same_title_different_urls_keep_separate_ids_and_rerun_is_identical(tmp_path):
+    f = site(notice(1, "Recruitment of Clerk Grade Two", "No dates are written here."),
+             notice(2, "Recruitment of Clerk Grade Two", "Other notice, still no dates."))
+    go(tmp_path, f)
+    q = sorted(p.name for p in (tmp_path / "data" / "quarantine").glob("erb-*.json"))
+    assert len(q) == 2
+    h1 = tree_hash(tmp_path)
+    s2 = go(tmp_path, f, now=NOW.replace(minute=30))
+    assert tree_hash(tmp_path) == h1 and s2["quarantine_unchanged"] == 2
