@@ -1,0 +1,18 @@
+{
+  "id": "uksssc-admit-card-1-admit-card",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612111233926644.pdf",
+  "title": "मा० उच्च न्यायालय नैनीताल,उत्तराखण्ड के अंतर्गत पदनाम-कनिष्ठ सहायक/आशुलिपिक ग्रेड-1(सिविल न्यायालय/कुटुंब न्यायालय) के प्रवेश पत्र(Admit Card) से सम्बंधित विज्ञप्ति",
+  "kind": "admit-card",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T23:40:05Z",
+  "last_attempt": "2026-12-11T23:40:05Z",
+  "page_sha256": "381192e4559a48ed695086f429d93524d631dd4d924dab2ffd4d8e362f3aa93e",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 3
+}

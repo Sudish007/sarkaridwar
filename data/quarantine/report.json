@@ -1,5 +1,5 @@
 {
-  "count": 34,
+  "count": 36,
   "items": [
     {
       "id": "hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e",
@@ -255,6 +255,24 @@
       "extractor_version": 3
     },
     {
+      "id": "uksssc-0892fc02a5",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf",
+      "title": "पदनाम-कनिष्ठ कैमरामैन/प्रोजक्शनिस्ट/शोध अधिकारी/फोटोग्राफर/कलाकार/मानचित्रकार/विधि सहायक/लाइनमैन/मनोवैज्ञानिक/प्रशिक्षक/पर्यटक अधिकारी के अभिलेख सन्निरीक्षा औपबंधिक श्रेष्ठता सूची",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T23:40:05Z",
+      "last_attempt": "2026-12-11T23:40:05Z",
+      "page_sha256": "de3d6959ba92574368bd6edf12dc92be3b17071813983fe9f2e675eec6d3d171",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
       "id": "uksssc-0f841ec720",
       "source": "uksssc",
       "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
@@ -358,6 +376,24 @@
       "first_seen": "2026-12-11T09:33:51Z",
       "last_attempt": "2026-12-11T09:33:51Z",
       "page_sha256": "739cf66073f14b12471569d478a44347352b77fa4b9934f644b589346c40cfc3",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 3
+    },
+    {
+      "id": "uksssc-admit-card-1-admit-card",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612111233926644.pdf",
+      "title": "मा० उच्च न्यायालय नैनीताल,उत्तराखण्ड के अंतर्गत पदनाम-कनिष्ठ सहायक/आशुलिपिक ग्रेड-1(सिविल न्यायालय/कुटुंब न्यायालय) के प्रवेश पत्र(Admit Card) से सम्बंधित विज्ञप्ति",
+      "kind": "admit-card",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T23:40:05Z",
+      "last_attempt": "2026-12-11T23:40:05Z",
+      "page_sha256": "381192e4559a48ed695086f429d93524d631dd4d924dab2ffd4d8e362f3aa93e",
       "transient": false,
       "abandoned": false,
       "extractor_version": 3

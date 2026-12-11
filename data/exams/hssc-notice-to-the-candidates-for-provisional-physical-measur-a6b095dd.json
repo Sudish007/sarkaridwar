@@ -1,0 +1,48 @@
+{
+  "id": "hssc-notice-to-the-candidates-for-provisional-physical-measur-a6b095dd",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "NOTICE TO THE CANDIDATES FOR PROVISIONAL PHYSICAL MEASUREMENT TEST (PMT) FOR THE POST OF FOREST GUARD AGAINST ADVERTISEMENT NO. 04/2026 OF FOREST DEPARTMENT",
+  "kind": "job",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: NOTICE TO THE CANDIDATES FOR PROVISIONAL PHYSICAL MEASUREMENT TEST (PMT) FOR THE POST OF FOREST GUARD AGAINST ADVERTISEMENT NO. 04/2026 OF FOREST DEPARTMENT.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-11"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-65909ded0025/result",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-65909ded0025/result",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 11.12.2026",
+      "page": 37,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-65909ded0025/result"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T23:40:56Z",
+  "last_verified": "2026-12-11T23:40:05Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T23:40:05Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "1043f52955eca37f497f5c1030c6881d8b64d02bc54816ede6043931059b836c"
+  }
+}

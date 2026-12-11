@@ -1,6 +1,6 @@
 # Quarantine report
 
-34 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+36 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -18,12 +18,14 @@
 | `jpsc-press-release-regarding-recruitment-of-civil-judge-junio-709dda74` | jpsc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T06:47:45Z |
 | `jpsc-press-release-regarding-recruitment-of-forest-range-offi-cd12b9c3` | jpsc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T06:47:45Z |
 | `jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3` | jpsc | 0.50 | 2 | no | date: list date 2023-11-29 is older than 2025; score: 0.50 is below the threshold 0.60 | 2026-12-11T06:47:45Z |
+| `uksssc-0892fc02a5` | uksssc | 0.25 | 1 | no | score: 0.25 is below the threshold 0.60 | 2026-12-11T23:40:05Z |
 | `uksssc-0f841ec720` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-125f334e7a` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-31e86b9d90` | uksssc | 0.25 | 1 | no | score: 0.25 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-7f2b89a797` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-832c0dfd65` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-8f3e949690` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
+| `uksssc-admit-card-1-admit-card` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T23:40:05Z |
 | `uksssc-advt-79-064a88b632` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-advt-81-5deea5bb43` | uksssc | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-advt-no-70-uksssc-2025` | uksssc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T07:00:45Z |
@@ -55,12 +57,14 @@
 - `jpsc-press-release-regarding-recruitment-of-civil-judge-junio-709dda74`: https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf
 - `jpsc-press-release-regarding-recruitment-of-forest-range-offi-cd12b9c3`: https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf
 - `jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3`: https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf
+- `uksssc-0892fc02a5`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf
 - `uksssc-0f841ec720`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf
 - `uksssc-125f334e7a`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf
 - `uksssc-31e86b9d90`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf
 - `uksssc-7f2b89a797`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf
 - `uksssc-832c0dfd65`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf
 - `uksssc-8f3e949690`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf
+- `uksssc-admit-card-1-admit-card`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612111233926644.pdf
 - `uksssc-advt-79-064a88b632`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203979874631.pdf
 - `uksssc-advt-81-5deea5bb43`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204964131684.pdf
 - `uksssc-advt-no-70-uksssc-2025`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610281814230036.pdf
