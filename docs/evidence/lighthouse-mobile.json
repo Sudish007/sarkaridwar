@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-11T05:40:08.080Z",
+  "ranAt": "2026-12-11T05:48:28.991Z",
   "base": "http://127.0.0.1:4321/sarkaridwar",
   "formFactor": "mobile",
   "budget": {
@@ -12,16 +12,15 @@
     {
       "page": "/",
       "noindexByDesign": true,
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 760,
+      "LCP_ms": 758,
       "CLS": 0,
-      "TBT_ms": 112,
-      "FCP_ms": 671,
+      "TBT_ms": 21,
+      "FCP_ms": 676,
       "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
@@ -32,10 +31,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 757,
+      "LCP_ms": 758,
       "CLS": 0,
-      "TBT_ms": 6,
-      "FCP_ms": 676,
+      "TBT_ms": 4,
+      "FCP_ms": 659,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
@@ -47,12 +46,11 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 758,
+      "LCP_ms": 757,
       "CLS": 0,
-      "TBT_ms": 64,
+      "TBT_ms": 0,
       "FCP_ms": 651,
       "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
@@ -65,8 +63,8 @@
       "bestPractices": 100,
       "LCP_ms": 756,
       "CLS": 0,
-      "TBT_ms": 3,
-      "FCP_ms": 750,
+      "TBT_ms": 0,
+      "FCP_ms": 701,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
@@ -80,9 +78,10 @@
       "bestPractices": 100,
       "LCP_ms": 757,
       "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 728,
+      "TBT_ms": 42,
+      "FCP_ms": 696,
       "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
@@ -93,10 +92,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 756,
+      "LCP_ms": 762,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 733,
+      "FCP_ms": 762,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
@@ -108,7 +107,7 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1209,
+      "LCP_ms": 1059,
       "CLS": 0.01,
       "TBT_ms": 0,
       "FCP_ms": 1059,
@@ -124,10 +123,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 756,
+      "LCP_ms": 755,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 651,
+      "FCP_ms": 677,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]

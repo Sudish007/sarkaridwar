@@ -60,3 +60,6 @@ The revert runs `deploy.yml`. If a revert would delete every record, `deploy.yml
 6. To switch a source off, set `enabled: false` and write the reason in `reason:`.
 
 Never disable TLS verification, change the user agent or add a proxy to get past a block. A blocked site stays blocked and is listed in `docs/sources.md` with the reason; UPSC items are entered by hand with `python -m pipeline intake`.
+
+## Accepted risk: no live end-to-end run yet
+`auto-publish.yml` has not yet completed a scheduled run that publishes items from 3 or more sources. The probe on the Actions runner (`docs/sources.md`) and the local test suite, gate-check, build and JSON-LD checks cover each stage, but the full commit-and-deploy path has only been exercised by the pieces. After merging, run `gh workflow run auto-publish.yml` once, read the step summary and `data/quarantine/report.md`, and keep `AUTO_PUBLISH` ready to set to `false` until the first run looks right.

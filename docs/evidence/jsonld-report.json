@@ -1,10 +1,9 @@
 {
-  "checkedAt": "2026-12-11T05:38:43.709Z",
+  "checkedAt": "2026-12-11T05:46:54.865Z",
   "pages": 19,
-  "blocks": 23,
+  "blocks": 20,
   "byType": {
     "BreadcrumbList": 10,
-    "JobPosting": 3,
     "Article": 3,
     "FAQPage": 3,
     "Organization": 1,
