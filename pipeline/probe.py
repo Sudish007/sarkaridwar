@@ -74,12 +74,21 @@ def passes(r: dict, src: dict) -> tuple[bool, str]:
 def run_probe(only: str | None = None, delay: float = 3.0, srcs: list[dict] | None = None, fetcher=None) -> list[dict]:
     from .runner import load_sources
     srcs = srcs if srcs is not None else load_sources()
-    fetcher = fetcher or fx.Fetcher(delay=delay)
+    own = fetcher is None  # real run: one fetcher per source and 8 workers, hosts are all different (a dead host costs ~40 s)
+    shared = fetcher or fx.Fetcher(delay=delay)
+    todo = [s for s in srcs if not only or s["id"] == only]
+
+    def one(s):
+        return probe_source(s, fx.Fetcher(delay=delay) if own else shared, list_all=bool(only))
+
+    if own and len(todo) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as pool:
+            results = list(pool.map(one, todo))
+    else:
+        results = [one(s) for s in todo]
     out = []
-    for s in srcs:
-        if only and s["id"] != only:
-            continue
-        res = probe_source(s, fetcher, list_all=bool(only))
+    for s, res in zip(todo, results):
         ok, why = passes(res, s) if res["adapter"] != "manual" else (False, "manual")
         res["machine_pass"] = ok
         res["machine_note"] = why
