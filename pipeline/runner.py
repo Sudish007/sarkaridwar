@@ -308,6 +308,10 @@ def _gate(entry: dict, fetcher, pcfg: dict, today: date) -> tuple[str, list[str]
                                         classified=entry["kind_source"] == "title", kind_known=entry["kind_source"] is not None,
                                         urls_ok=not url_reasons, url_reasons=url_reasons, has_pdf_text=entry["has_pdf_text"],
                                         summary_ok=entry["summary_original"], cfg=pcfg)
+    if rec.get("kind") == "job" and classify.is_candidate_list(
+            rec.get("title_en", ""), (rec["links"].get("notification_pdf") or "").rsplit("/", 1)[-1]):
+        reasons = sorted(set(reasons) | {"kind: document is a list of candidates, not a recruitment notice"})
+        verdict = "quarantine"
     listed = _list_date(entry.get("list_date", ""))
     back = pcfg.get("date_window_years", {}).get("back", 1)
     if listed and listed.year < today.year - back:  # an old notice still linked from the list page is not news

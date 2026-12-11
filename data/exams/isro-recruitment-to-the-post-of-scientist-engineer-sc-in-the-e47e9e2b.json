@@ -9,7 +9,9 @@
   "kind": "job",
   "level": "autonomous",
   "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the post of Scientist/Engineer 'SC' in the disciplines of Electronics, Mechanical and Computer Science Home / Careers. Last date to apply is 16 June 2025.",
-  "qualification_tags": [],
+  "qualification_tags": [
+    "engineering"
+  ],
   "posts": [],
   "dates": {
     "apply_end": "2025-06-16"

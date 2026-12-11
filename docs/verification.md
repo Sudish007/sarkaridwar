@@ -172,3 +172,22 @@ SEO 63 comes from one failing audit, `is-crawlable`: the github.io host serves `
 - Screenshots: docs/screens, home / listing (/jobs/) / filter (/find/?state=...) / detail at 375, 768, 1280; no horizontal scroll at 375, no text under 14px.
 - Lighthouse mobile (local preview, docs/evidence/lighthouse-mobile.json): /, /jobs/, /find/, /jobs/bihar/, /documents/, one detail page: performance 100, accessibility 100, best practices 100, SEO 63 (noindex on github.io by design), CLS 0, LCP under 1 s.
 - Home HTML 71 KB, 150 links. Home shows only boxes with data; Admissions, Syllabus, Scholarships, Yojana, Railway, Bank and Teaching are hidden until records exist (none published yet).
+
+## Review round 1 fixes (ui-review.json)
+
+| Finding | Fix | Evidence |
+|---|---|---|
+| Year read as vacancy count (ISRO) | `_vacancy_ok` rejects 1990-2100 in both extractors; bad value and its evidence removed from the record | `test_year_is_never_a_vacancy_count` |
+| Misfiled 10th/12th boxes | Tags come from the title; the notice body is read only for recruitment notices; `B.E` no longer matches the word "be"; 39 records re-tagged | `test_qualification_only_when_the_text_states_it` |
+| Answer Keys mix | Could not reproduce: all 5 records in the box are answer keys (3 UKSSSC "uttarkunji", NTA provisional key, SSC final key). Kind rules unchanged | data listing |
+| Duplicates across boxes | Facet boxes skip any item already shown above; boxes under 4 items are hidden | homepage build: 5 boxes with >= 5 items |
+| Weak titles | `shortTitle` drops "Important Notice:" lead-ins, "Home / Careers" and portal text, caps at 90 characters; used in tiles, boxes, strips, lists and the find index | home screenshot |
+| Candidate list published as job | `is_candidate_list` quarantines such jobs in the gate; the ISRO shortlist record is refiled as a result with a visible correction (published records cannot be deleted, gate-check blocks it); 3 CSBC invalid-application lists refiled as results | `test_candidate_list_documents_are_not_jobs` |
+| Notices filed under jobs | `isRecruit` keeps schedules, press releases, corrections and candidate notices out of Latest Jobs, tiles, /find/ and landing pages (69 job records, 38 recruitment). State landing pages now need 3 recruitment records and none qualifies yet; /jobs/psu/ and /jobs/engineering/ exist | build |
+| Find rows without colour or badges | Rows take the department colour and New / closing badges | filter-1280 screenshot |
+| Volume and concentration | Not changed here. Enabling a source needs a probe on the Actions runner (docs/sources.md). Published count stays 118 (117 after refiling is unchanged; none deleted) | docs/counts.md |
+
+Results after the fixes: pytest 106 passed, gate-check ok (118 records), build ok, JSON-LD 0 errors, contrast OK, filter test 11 PASS, screenshots 12 files plus dark home, Lighthouse mobile (base /sarkaridwar, 6 pages): perf 97-100, accessibility 100, best practices 100, SEO 63 (github.io noindex), CLS 0.
+
+## Open-point decisions
+Search stays Pagefind for free text; `/find/` filters use `jobs-index.json`. Homepage boxes hold 15 items. WhatsApp/Telegram buttons come from `config/site.json` `channels` and stay hidden until set.

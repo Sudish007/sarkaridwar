@@ -10,9 +10,9 @@
   "level": "state",
   "state": "Bihar",
   "dept": "police",
-  "summary_en": "Central Selection Board of Constable Bihar has published a result notice: Results: Written Examination Results for Shortlisting of Candidates for PET for the Post of Constable (Operator) in Bihar Police.. Total vacancies: 2026.",
+  "summary_en": "Central Selection Board of Constable Bihar has published a result notice: Results: Written Examination Results for Shortlisting of Candidates for PET for the Post of Constable (Operator) in Bihar Police..",
   "qualification_tags": [],
-  "total_vacancies": 2026,
+  "total_vacancies": null,
   "posts": [],
   "dates": {
     "notification": "2026-08-18"
@@ -27,11 +27,6 @@
     "official_site": "https://csbc.bihar.gov.in"
   },
   "evidence": {
-    "total_vacancies": {
-      "quote": "2026 Post",
-      "page": 5,
-      "source_url": "https://csbc.bihar.gov.in/Advt/Results-02-2026-PET-18-08-2026.pdf"
-    },
     "dates.notification": {
       "quote": "18-08-2026",
       "source_url": "https://csbc.bihar.gov.in/Advt/Results-02-2026-PET-18-08-2026.pdf"

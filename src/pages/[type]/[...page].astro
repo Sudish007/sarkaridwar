@@ -4,7 +4,7 @@ import ExamList from '../../components/ExamList.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import KindIcon from '../../components/KindIcon.astro';
 import { KINDS } from '../../lib/kinds';
-import { href, abs, TYPES, byType, closingSoon, fmtDate, statusChip } from '../../lib/data';
+import { href, abs, TYPES, byType, closingSoon, fmtDate, statusChip, isRecruit, shortTitle } from '../../lib/data';
 import { landings, FACETS } from '../../lib/facets';
 import { breadcrumbLd, itemListLd } from '../../lib/jsonld';
 
@@ -21,7 +21,7 @@ const noindex = total === 0;
 const title = n > 1 ? `${t.label}, page ${n}` : t.label;
 const isJobs = t.slug === 'jobs';
 const soon = isJobs ? closingSoon(6) : [];
-const latest = isJobs ? byType('jobs').slice(0, 6) : [];
+const latest = isJobs ? byType('jobs').filter(isRecruit).slice(0, 6) : [];
 const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }]),
   ...(items.length ? [itemListLd(t.label, items.map((e: any) => ({ name: e.title_en, path: `/exams/${e.id}/` })))] : [])];
 ---
@@ -44,11 +44,11 @@ const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }])
         <div class="strips">
           {soon.length > 0 && (
             <section aria-labelledby="closing"><h2 id="closing">Closing soon</h2>
-              <ul class="strip">{soon.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p></li>)}</ul>
+              <ul class="strip">{soon.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{shortTitle(e.title_en)}</a><p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p></li>)}</ul>
             </section>
           )}
           <section aria-labelledby="latest"><h2 id="latest">Latest</h2>
-            <ul class="strip">{latest.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta">{e.org.short}</p></li>)}</ul>
+            <ul class="strip">{latest.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{shortTitle(e.title_en)}</a><p class="meta">{e.org.short}</p></li>)}</ul>
           </section>
         </div>
       )}

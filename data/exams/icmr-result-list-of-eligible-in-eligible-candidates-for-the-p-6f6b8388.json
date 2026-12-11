@@ -9,7 +9,9 @@
   "kind": "result",
   "level": "central",
   "summary_en": "Indian Council of Medical Research has published a result notice: List of Eligible & In-Eligible Candidates for the post of Principal (Nursing College) advertised vide Advt. No. ICMR/Rectt/BMHRC/Principal/02/2026-RPCell at at ICMR-Bhopal Memorial Hospital and Research Centre (BMHRC),Bhopal.",
-  "qualification_tags": [],
+  "qualification_tags": [
+    "medical"
+  ],
   "posts": [],
   "dates": {},
   "fee": [],

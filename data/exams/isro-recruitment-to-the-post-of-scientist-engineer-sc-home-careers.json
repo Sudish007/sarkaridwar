@@ -9,7 +9,9 @@
   "kind": "job",
   "level": "autonomous",
   "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the post of Scientist / Engineer 'SC' Home / Careers.",
-  "qualification_tags": [],
+  "qualification_tags": [
+    "engineering"
+  ],
   "posts": [],
   "dates": {},
   "fee": [],

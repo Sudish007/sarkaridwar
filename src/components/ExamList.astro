@@ -1,5 +1,5 @@
 ---
-import { href, statusChip, fmtDate, isoDate, kindOf, type Exam } from '../lib/data';
+import { href, statusChip, fmtDate, isoDate, kindOf, shortTitle, type Exam } from '../lib/data';
 import { KINDS } from '../lib/kinds';
 import KindIcon from './KindIcon.astro';
 import Badge from './Badge.astro';
@@ -20,7 +20,7 @@ const { items, filterable = false } = Astro.props;
     const bd = badge(e);
     return (
       <li class={KINDS[k].cls} data-text={`${e.title_en} ${e.org.name} ${e.org.short}`.toLowerCase()}>
-        <a class="title" href={href(`/exams/${e.id}/`)}>{e.title_en}</a>
+        <a class="title" href={href(`/exams/${e.id}/`)}>{shortTitle(e.title_en)}</a>
         <div class="row">
           <span class="kchip"><KindIcon kind={k} />{KINDS[k].singular}</span>
           <span>{e.org.short}</span>

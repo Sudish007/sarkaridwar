@@ -149,8 +149,9 @@ def fallback_extract(b: SourceBundle) -> dict:
                 if blk:
                     tail = re.search(r"\bTotal\s+((?:\d+\s+)*\d+)\b(?!\s*marks)", blk.group(0), re.I)
                     nums = tail.group(1).split()
-                    out["total_vacancies"] = int(nums[-1])
-                    note("total_vacancies", "Total " + tail.group(1))
+                    if _vacancy_ok(int(nums[-1])):
+                        out["total_vacancies"] = int(nums[-1])
+                        note("total_vacancies", "Total " + tail.group(1))
         if not out["age"]:
             both = set(re.findall(rf"born not earlier than ({DATE_RE})\s+and not later than ({DATE_RE})", flat, re.I))
             single = set(re.findall(rf"born not earlier than ({DATE_RE})", flat, re.I))
@@ -172,6 +173,9 @@ def fallback_extract(b: SourceBundle) -> dict:
     return out
 
 
+def _vacancy_ok(n: int) -> bool:
+    """A vacancy count is positive, below ten million and not a calendar year (1990-2100)."""
+    return 0 < n < 10_000_000 and not 1990 <= n <= 2100
 # ------------------------------------------------------- generic rules (any site)
 _W = r"(?:(?!fee|payment)[A-Za-z]+\s*){0,6}"
 LABELS = {
@@ -228,7 +232,7 @@ def generic_extract(b: SourceBundle) -> dict:
                 r"|\b(?:total|no\.?\s+of)\s+(?:no\.?\s+of\s+)?(?:vacanc(?:y|ies)|posts?)\s*[:\-]?\s*(\d{1,3}(?:,\d{3})+|\d+)\b",
                 flat, re.I)]
             vals = {int((m.group(1) or m.group(2) or m.group(3)).replace(",", "")) for m in hits}
-            if len(vals) == 1 and 0 < next(iter(vals)) < 10_000_000:
+            if len(vals) == 1 and _vacancy_ok(next(iter(vals))):
                 out["total_vacancies"] = next(iter(vals))
                 note("total_vacancies", hits[0].group(0))
         if not out["fee"]:
@@ -394,14 +398,9 @@ def choose_summary(llm_summary: str | None, source_text: str, rec: dict, max_wor
 
 
 def _qual_tags(kind: str, title: str, b: SourceBundle) -> list[str]:
-    """Tags from the title; for jobs and admissions also from the first 4000 characters of the notice text."""
-    text = title
-    if kind in ("job", "admission"):
-        body = "\n".join(b.pdf_pages) or b.page_text
-        text = f"{title}\n{body[:4000]}"
-    return classify.qualification_tags(text)
-
-
+    """Tags from the title; the notice text is read only for recruitment notices (see classify.qual_tags_for)."""
+    body = ("\n".join(b.pdf_pages) or b.page_text) if kind == "job" else ""
+    return classify.qual_tags_for(kind, title, body)
 def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, today: date | None = None,
                  kind: str | None = None) -> dict:
     today = today or datetime.now(timezone.utc).date()

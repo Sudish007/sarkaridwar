@@ -1,5 +1,5 @@
-// Facets (qualification, department, state), homepage boxes, hot picks and badges. All derived from data/exams and data/guides.
-import { exams, guides, kindOf, isOpen, daysUntil, buildDate, DAY, closingSoon, type Exam, type Kind } from './data';
+﻿// Facets (qualification, department, state), homepage boxes, hot picks and badges. All derived from data/exams and data/guides.
+import { exams, guides, kindOf, isOpen, isRecruit, shortTitle, daysUntil, buildDate, DAY, closingSoon, type Exam, type Kind } from './data';
 
 export const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -24,8 +24,8 @@ export const DEPTS: Dept[] = [
 export const qualsOf = (e: Exam): string[] => QUALS.filter((q) => q.tags.some((t) => e.qualification_tags.includes(t))).map((q) => q.key);
 export const stateSlug = (e: Exam) => (e.state ? slugify(e.state) : '');
 
-export const jobs = exams.filter((e) => kindOf(e) === 'job');
-export const findable = exams.filter((e) => kindOf(e) === 'job' || kindOf(e) === 'admission');
+export const jobs = exams.filter(isRecruit);
+export const findable = exams.filter((e) => isRecruit(e) || kindOf(e) === 'admission');
 /** States present in the data, sorted by name. */
 export const STATES = [...new Set(findable.map((e) => e.state).filter((s): s is string => !!s))].sort().map((name) => ({ name, slug: slugify(name) }));
 
@@ -56,10 +56,11 @@ export function badge(e: Exam): BadgeInfo | null {
 // ---- homepage boxes ----
 export type BoxItem = { title: string; path: string; org: string; badge: BadgeInfo | null };
 export type BoxDef = { id: string; label: string; cat: string; more: string; items: BoxItem[] };
-const asItem = (e: Exam): BoxItem => ({ title: e.title_en, path: `/exams/${e.id}/`, org: e.org.short, badge: badge(e) });
+const asItem = (e: Exam): BoxItem => ({ title: shortTitle(e.title_en), path: `/exams/${e.id}/`, org: e.org.short, badge: badge(e) });
 const ofKind = (k: Kind) => exams.filter((e) => kindOf(e) === k);
 const moreFor = (slug: string, find: string) => landingPath(slug) ?? `/find/?${find}`;
 
+export const MIN_BOX = 4;
 export function boxes(n = 15): BoxDef[] {
   const J = jobs;
   const defs: { id: string; label: string; cat: string; more: string; list: Exam[] }[] = [
@@ -81,9 +82,19 @@ export function boxes(n = 15): BoxDef[] {
     { id: 'teaching', label: 'Teaching Jobs', cat: 'admission', more: moreFor('teaching', 'dept=teaching'), list: J.filter((e) => e.dept === 'teaching') },
     { id: 'state', label: 'State-wise Jobs', cat: 'docs', more: '/find/', list: J.filter((e) => !!e.state) },
   ];
-  const out: BoxDef[] = defs.map((d) => ({ id: d.id, label: d.label, cat: d.cat, more: d.more, items: d.list.slice(0, n).map(asItem) }));
+  // Kind boxes (jobs, results, ...) show their own kind. Facet boxes (10th pass, Railway, State-wise ...) skip anything an
+  // earlier box already shows, so one notice appears once on the page.
+  const shown = new Set<string>();
+  const KIND_BOXES = new Set(['jobs', 'results', 'admit', 'keys', 'admission', 'syllabus', 'scholarship', 'yojana']);
+  const out: BoxDef[] = defs.map((d) => {
+    const list = KIND_BOXES.has(d.id) ? d.list : d.list.filter((e) => !shown.has(e.id));
+    const picked = list.slice(0, n);
+    picked.forEach((e) => shown.add(e.id));
+    return { id: d.id, label: d.label, cat: d.cat, more: d.more, items: picked.map(asItem) };
+  });
   if (guides.length) out.push({ id: 'documents', label: 'Documents and Certificates', cat: 'docs', more: '/documents/', items: guides.slice(0, n).map((g) => ({ title: g.title_en, path: `/guides/${g.id}/`, org: 'Guide', badge: null })) });
-  return out.filter((b) => b.items.length > 0);
+  // A box with fewer than MIN_BOX items would leave an empty column, so it stays hidden until the pipeline fills it.
+  return out.filter((b) => b.items.length >= MIN_BOX);
 }
 
 // ---- hot picks for the tile grid ----

@@ -202,3 +202,25 @@ def test_admission_certificate_is_an_admit_card():
     assert classify.classify_kind('Information regarding City of Examination, Admission Certificate for CGL') == 'admit-card'
     assert classify.classify_kind('B.Ed Admission 2026') == 'admission'
 
+def _bundle(text: str, title: str = "Recruitment 2026") -> ex.SourceBundle:
+    return ex.SourceBundle("fake", "https://rec.example.gov.in/notice/1", title, text)
+def test_year_is_never_a_vacancy_count():
+    out = ex.generic_extract(_bundle("Technician posts shortlist for 2026 POST code PC001\nSkill test on 18-11-2026"))
+    assert "total_vacancies" not in out
+    assert ex._vacancy_ok(120) and not ex._vacancy_ok(2026) and not ex._vacancy_ok(0)
+    real = ex.generic_extract(_bundle("Total Vacancy: 120 posts will be filled."))
+    assert real["total_vacancies"] == 120
+def test_qualification_only_when_the_text_states_it():
+    # a schedule or extension notice never gets tags from body text such as "10th" or "10+2" mentioned in passing
+    body = "Candidates who passed 10th or 12th may see the earlier notice. Be present on the day."
+    assert classify.qual_tags_for("job", "Extension of last date for UGC NET", body) == []
+    assert classify.qual_tags_for("job", "Important Notice - Re-schedule of Examination", body) == []
+    assert classify.qual_tags_for("admit-card", "Admit card for Constable", body) == []
+    assert classify.qual_tags_for("job", "Recruitment of Clerk 2026", "Educational qualification: 12th pass") == ["12th"]
+    assert classify.qual_tags_for("job", "Combined Graduate Level Examination 2025") == ["graduate"]
+    assert "btech" not in classify.qualification_tags("Candidates must be present at the centre")
+    assert "btech" in classify.qualification_tags("B.E. or B.Tech in any branch")
+def test_candidate_list_documents_are_not_jobs(tmp_path):
+    assert classify.is_candidate_list("Recruitment to the posts of Technician", "PC001_List_of_Candidates_Shortlisted_for_Skill_Test.pdf")
+    assert classify.is_candidate_list("Important Notice: List of Invalid Applications with Reason of Rejection")
+    assert not classify.is_candidate_list("Recruitment to the posts of Scientist/Engineer SC", "advt_2026.pdf")

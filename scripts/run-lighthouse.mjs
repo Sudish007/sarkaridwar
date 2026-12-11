@@ -1,4 +1,4 @@
-// Lighthouse mobile run against the local preview server (npm run preview must be running).
+﻿// Lighthouse mobile run against the local preview server (npm run preview must be running).
 // Fails (exit 1) under the design.md budgets: performance 90, accessibility 95, SEO 95, best practices 90.
 // Pages served with a noindex robots meta (empty hubs, by design) fail Lighthouse's is-crawlable audit
 // on purpose, so the SEO budget is not applied to them; their score is still reported.
@@ -7,7 +7,7 @@ import * as chromeLauncher from 'chrome-launcher';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.env.LH_BASE || 'http://127.0.0.1:4321';
-const PAGES = (process.env.LH_PAGES || '/,/jobs/,/find/,/jobs/bihar/,/documents/,/exams/isro-recruitment-to-the-posts-of-technician-b-draughtsman-b-t-16aee071/').split(',');
+const PAGES = (process.env.LH_PAGES || '/,/jobs/,/find/,/jobs/psu/,/documents/,/exams/isro-recruitment-to-the-posts-of-technician-b-draughtsman-b-t-16aee071/').split(',');
 const BUDGET = { performance: 90, accessibility: 95, seo: 95, 'best-practices': 90 };
 const chromePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 

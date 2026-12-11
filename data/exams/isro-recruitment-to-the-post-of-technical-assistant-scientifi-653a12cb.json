@@ -9,7 +9,9 @@
   "kind": "job",
   "level": "autonomous",
   "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the post of Technical Assistant, Scientific Assistant, Library Assistant ‘A’, Nurse ‘B’, Technician ‘B’/Draughtsman ‘B’, Fireman ‘A’, LVD ‘A’ & HVD ‘A’, Multi-Tasking Staff. Home / Careers. Total vacancies: 7.",
-  "qualification_tags": [],
+  "qualification_tags": [
+    "medical"
+  ],
   "total_vacancies": 7,
   "posts": [],
   "dates": {},

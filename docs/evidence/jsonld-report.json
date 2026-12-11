@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-11T12:46:42.528Z",
-  "pages": 180,
-  "blocks": 461,
+  "checkedAt": "2026-12-11T17:14:18.061Z",
+  "pages": 167,
+  "blocks": 437,
   "byType": {
-    "BreadcrumbList": 171,
-    "ItemList": 21,
+    "BreadcrumbList": 158,
+    "ItemList": 10,
     "Article": 132,
     "FAQPage": 132,
     "JobPosting": 3,

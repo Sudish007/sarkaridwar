@@ -29,7 +29,7 @@ _TAGS: list[tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in [
     ("diploma", r"\bdiploma\b"),
     ("pg", r"post\s*-?\s*graduat|\bm\.?\s?(?:sc|a|com|tech)\b|\bpg\b"),
     ("medical", r"\bmbbs\b|\bnurs|pharma|\bgnm\b|\banm\b|paramedic|\bb\.?\s?sc\s*nursing"),
-    ("btech", r"\bb\.?\s?tech\b|\bb\.?\s?e\.?\b(?=\s|/|,|$)|\bengineering\s+graduate"),
+    ("btech", r"\bb\.?\s?tech\b|\bb\.\s?e\b\.?|\bengineering\s+graduate"),
     ("engineering", r"\bengineers?\b|\bengineering\b|\bje\b|\bae\b"),
 ]]
 
@@ -48,6 +48,16 @@ def classify_kind(title: str) -> str | None:
     return None
 
 
+_CAND_LIST = re.compile(r"short-?listed|list[\s_-]+of[\s_-]+(?:candidates|successful|invalid|eligible)|candidates[\s_-]+list|invalid\s+applications|recommended\s+candidates|provisional\s+(?:merit|selection)\s+list", re.I)
+def is_candidate_list(*texts: str) -> bool:
+    """True when a title or file name says the document is a list of candidates, not a recruitment notice."""
+    return any(_CAND_LIST.search(t or "") for t in texts)
+def qual_tags_for(kind: str, title: str, body: str = "") -> list[str]:
+    """Tags are assigned only when the text states the qualification. The notice body is read only for
+    recruitment notices; schedules, extensions, admit cards and lists get tags from the title alone."""
+    if kind == "job" and _RECRUIT.search(title or "") and body:
+        return qualification_tags(f"{title}\n{body[:4000]}")
+    return qualification_tags(title)
 def qualification_tags(text: str) -> list[str]:
     return [tag for tag, pat in _TAGS if pat.search(text or "")]
 

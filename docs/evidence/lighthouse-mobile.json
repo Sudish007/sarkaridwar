@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-11T12:49:49.519Z",
+  "ranAt": "2026-12-11T17:17:37.099Z",
   "base": "http://127.0.0.1:4321/sarkaridwar",
   "formFactor": "mobile",
   "budget": {
@@ -16,27 +16,27 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 773,
+      "LCP_ms": 789,
       "CLS": 0,
-      "TBT_ms": 9,
-      "FCP_ms": 773,
+      "TBT_ms": 0,
+      "FCP_ms": 789,
       "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
     {
       "page": "/jobs/",
       "noindexByDesign": true,
-      "performance": 100,
+      "performance": 97,
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 758,
+      "LCP_ms": 775,
       "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 739,
+      "TBT_ms": 198,
+      "FCP_ms": 775,
       "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
@@ -47,26 +47,26 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 905,
+      "LCP_ms": 907,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 740,
+      "FCP_ms": 677,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing",
         "network-dependency-tree-insight: Network dependency tree"
       ]
     },
     {
-      "page": "/jobs/bihar/",
+      "page": "/jobs/psu/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 756,
+      "LCP_ms": 755,
       "CLS": 0,
-      "TBT_ms": 7,
-      "FCP_ms": 663,
+      "TBT_ms": 0,
+      "FCP_ms": 683,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
@@ -80,9 +80,10 @@
       "bestPractices": 100,
       "LCP_ms": 755,
       "CLS": 0,
-      "TBT_ms": 0,
+      "TBT_ms": 78,
       "FCP_ms": 654,
       "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
@@ -93,10 +94,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 756,
+      "LCP_ms": 754,
       "CLS": 0,
-      "TBT_ms": 9,
-      "FCP_ms": 722,
+      "TBT_ms": 0,
+      "FCP_ms": 677,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]

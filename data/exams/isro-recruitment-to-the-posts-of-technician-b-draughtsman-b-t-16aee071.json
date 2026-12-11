@@ -5,12 +5,12 @@
     "short": "ISRO",
     "official_site": "https://www.isro.gov.in"
   },
-  "title_en": "Recruitment to the posts of Technician 'B', Draughtsman 'B', Technical Assistant, Scientific Assistant, Library Assistant 'A' and Cook 'A' Home / Careers",
-  "kind": "job",
+  "title_en": "List of candidates shortlisted for skill test: posts of Technician 'B', Draughtsman 'B', Technical Assistant, Scientific Assistant, Library Assistant 'A' and Cook 'A'",
+  "kind": "result",
   "level": "autonomous",
-  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the posts of Technician 'B', Draughtsman 'B', Technical Assistant, Scientific Assistant, Library Assistant 'A' and Cook 'A' Home / Careers. Total vacancies: 2026.",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the posts of Technician 'B', Draughtsman 'B', Technical Assistant, Scientific Assistant, Library Assistant 'A' and Cook 'A' Home / Careers.",
   "qualification_tags": [],
-  "total_vacancies": 2026,
+  "total_vacancies": null,
   "posts": [],
   "dates": {},
   "fee": [],
@@ -22,19 +22,18 @@
     "official_page": "https://www.isro.gov.in/ISTRACRecruitment4.html",
     "official_site": "https://www.isro.gov.in"
   },
-  "evidence": {
-    "total_vacancies": {
-      "quote": "2026 POST",
-      "page": 1,
-      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/PC001_List_of_Candidates_Shortlisted_for_Skill_Test_18112026.pdf"
-    }
-  },
+  "evidence": {},
   "status": "upcoming",
   "first_published": "2026-12-11T06:30:06Z",
   "last_verified": "2026-12-11T06:25:41Z",
   "confidence": 0.6,
   "updates": [],
-  "corrections": [],
+  "corrections": [
+    {
+      "date": "2026-12-11",
+      "note": "The linked document is a list of shortlisted candidates, not a recruitment notice. The entry was refiled as a result and its vacancy count (a year read as a number) was removed."
+    }
+  ],
   "partial": true,
   "editorial_notes": [],
   "review": {

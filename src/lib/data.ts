@@ -106,6 +106,27 @@ export const exams: Exam[] = Object.entries(raw)
   .map(([f, e]) => { check(e, f); return e; })
   .sort((a, b) => b.first_published.localeCompare(a.first_published) || a.id.localeCompare(b.id));
 
+/** Short display title: drops "Important Notice:" style lead-ins, "Home / Careers" crumbs and trailing portal text, then caps the length at a word boundary. */
+export function shortTitle(title: string, max = 90): string {
+  let s = title.replace(/\s+/g, ' ').trim()
+    .replace(/\s*Home \/ Careers\.?$/i, '')
+    .replace(/\s*\((?:The online application portal|Online application portal)[\s\S]*$/i, '')
+    .replace(/^(?:important\s+notice|public\s+notice|press\s+release|notice)\s*[:\-\u2013]\s*/i, '')
+    .replace(/^regarding\s+/i, '');
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  return cut.slice(0, Math.max(cut.lastIndexOf(' '), 40)).replace(/[\s,;:(\-\u2013&]+$/, '') + '\u2026';
+}
+const NOT_RECRUIT = /press release|correction|important notice|information (?:for|regarding)|e-?mail|\u0938\u0902\u0935\u093e\u0926|\u0938\u0942\u091a\u0940|\u0905\u092d\u094d\u092f\u0930\u094d\u0925\u0928|re-?schedul|corrigendum|addendum|extension of|schedule of|tentative schedule|scribe|self-slot|slot selection|city of exam|physical (?:efficiency|standard|screening)|driving efficiency|document verification|invalid application|absentee|notice to the candidates|written examination|e-?admit|\bPST\b|\bPET\b|\bDET\b|answer key|\u0909\u0924\u094d\u0924\u0930|\u0924\u093f\u0925\u093f|\u0914\u092a\u092c\u0902\u0927\u093f\u0915|\u0938\u0902\u0936\u094b\u0927\u0928|\u092a\u0930\u093f\u0923\u093e\u092e/i;
+const IS_RECRUIT = /recruitment|vacanc|advt|advertisement|apply|application|engagement|apprentice|selection of|walk-?in|invit|posts? of|\bphase\b|selection posts|combined .*examination|examination,? 20\d\d|\u0935\u093f\u091c\u094d\u091e\u093e\u092a\u0928|\u0930\u093f\u0915\u094d\u0924/i;
+/** A job record that announces a recruitment, as opposed to a schedule, extension, shortlist or candidate-level notice filed under jobs. */
+export const isRecruit = (e: Exam): boolean => {
+  if (kindOf(e) !== 'job') return false;
+  if (NOT_RECRUIT.test(e.title_en) && !e.total_vacancies) return false;
+  if (e.total_vacancies || e.dates.apply_end || e.dates.apply_start) return true;
+  return IS_RECRUIT.test(e.title_en) && !NOT_RECRUIT.test(e.title_en);
+};
 export const examBySlug = (id: string) => exams.find((e) => e.id === id);
 /** Records of the kind a hub slug stands for. Unknown slugs give an empty list. */
 export const byType = (slug: string) => { const k = KIND_BY_SLUG[slug]; return k ? exams.filter((e) => kindOf(e) === k) : []; };

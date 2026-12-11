@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { href, closingSoon, fmtDate, statusChip, SITE } from '../lib/data';
+import { href, closingSoon, fmtDate, statusChip, shortTitle, SITE } from '../lib/data';
 import { QUALS, DEPTS, STATES, landings, jobs } from '../lib/facets';
 import { breadcrumbLd } from '../lib/jsonld';
 
@@ -40,11 +40,11 @@ const path = '/find/';
   <div class="strips">
     {soon.length > 0 && (
       <section aria-labelledby="closing"><h2 id="closing">Closing soon</h2>
-        <ul class="strip">{soon.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p></li>)}</ul>
+        <ul class="strip">{soon.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{shortTitle(e.title_en)}</a><p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p></li>)}</ul>
       </section>
     )}
     <section aria-labelledby="latest"><h2 id="latest">Latest</h2>
-      <ul class="strip">{latest.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta">{e.org.short}</p></li>)}</ul>
+      <ul class="strip">{latest.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{shortTitle(e.title_en)}</a><p class="meta">{e.org.short}</p></li>)}</ul>
     </section>
   </div>
 
@@ -96,14 +96,26 @@ const path = '/find/';
         none.hidden = view.length > 0;
         render(); writeUrl();
       }
+      var DEPT_CAT = { railway: 'cat-yojana', bank: 'cat-results', police: 'cat-admit', defence: 'cat-admit', teaching: 'cat-admission', ssc: 'cat-key', 'state-psc': 'cat-scholarship', psu: 'cat-syllabus', health: 'cat-syllabus' };
+      function badgeFor(r, t) {
+        if (r.end) {
+          var n = Math.round((dayOf(r.end) - t) / 86400000);
+          if (n < 0) return ['closed', 'Closed'];
+          if (n === 0) return ['today', 'Last date today'];
+          if (n <= 7) return ['soon', 'Closing in ' + n + ' day' + (n === 1 ? '' : 's')];
+        }
+        if (t - dayOf(r.pub) < 3 * 86400000) return ['new', 'New'];
+        return null;
+      }
       function render() {
         var t = today(), end = Math.min(view.length, shown + PAGE);
         for (var i = shown; i < end; i++) {
           var r = view[i], li = document.createElement('li'), a = document.createElement('a'), row = document.createElement('div');
-          li.className = 'cat-jobs'; li.dataset.end = r.end || '';
+          li.className = r.kind === 'admission' ? 'cat-admission' : (DEPT_CAT[r.dept] || 'cat-jobs'); li.dataset.end = r.end || '';
           a.className = 'title'; a.href = base + '/exams/' + r.id + '/'; a.textContent = r.title; li.appendChild(a);
           row.className = 'row';
-          var parts = [r.org];
+          var parts = [r.org], b = badgeFor(r, t);
+          if (b) { var bs = document.createElement('span'); bs.className = 'badge ' + b[0]; bs.textContent = b[1]; row.appendChild(bs); }
           if (r.vac) parts.push(r.vac + ' posts');
           if (r.end) {
             var n = Math.round((dayOf(r.end) - t) / 86400000);
