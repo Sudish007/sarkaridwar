@@ -257,10 +257,23 @@ def _gate(entry: dict, fetcher, pcfg: dict, today: date) -> tuple[str, list[str]
             good, why = gates.check_url_resolves(u, fetcher, ok)
             if not good:
                 url_reasons.append(why)
-    return gates.decide(rec, entry["validation"], entry["flags"], today=today,
-                        classified=entry["kind_source"] == "title", kind_known=entry["kind_source"] is not None,
-                        urls_ok=not url_reasons, url_reasons=url_reasons, has_pdf_text=entry["has_pdf_text"],
-                        summary_ok=entry["summary_original"], cfg=pcfg)
+    verdict, reasons, sc = gates.decide(rec, entry["validation"], entry["flags"], today=today,
+                                        classified=entry["kind_source"] == "title", kind_known=entry["kind_source"] is not None,
+                                        urls_ok=not url_reasons, url_reasons=url_reasons, has_pdf_text=entry["has_pdf_text"],
+                                        summary_ok=entry["summary_original"], cfg=pcfg)
+    listed = _list_date(entry.get("list_date", ""))
+    back = pcfg.get("date_window_years", {}).get("back", 1)
+    if listed and listed.year < today.year - back:  # an old notice still linked from the list page is not news
+        reasons = sorted(set(reasons) | {f"date: list date {listed.isoformat()} is older than {today.year - back}"})
+        verdict = "quarantine"
+    return verdict, reasons, sc
+
+
+def _list_date(text: str) -> date | None:
+    try:
+        return date.fromisoformat(text)
+    except ValueError:
+        return ex.parse_date(text.replace(",", " ")) if text else None
 
 
 def _known_urls(store: ap.Store, index: dict[str, str]) -> set[str]:
@@ -327,12 +340,14 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
                 try:
                     entry, text = process_candidate(item.url, src, fetcher, cfg, use_llm and not summary["budget_exhausted"],
                                                     summary, unchanged_sha=skip_sha, item_title=item.title, today=today)
+                    entry["list_date"] = item.date_text
                     verdict, reasons, sc = _gate(entry, fetcher, pcfg, today)
                     if (verdict == "quarantine" and use_llm and not summary["budget_exhausted"]
                             and pcfg["borderline_from"] <= sc < pcfg["threshold"] and len(reasons) == 1
                             and budget.run_remaining(cfg["second_opinion_model"]) > 0):
                         entry2, text2 = process_candidate(item.url, src, fetcher, cfg, True, summary,
                                                           model=cfg["second_opinion_model"], item_title=item.title, today=today)
+                        entry2["list_date"] = item.date_text
                         v2, r2, s2 = _gate(entry2, fetcher, pcfg, today)
                         if s2 >= sc:
                             entry, text, verdict, reasons, sc = entry2, text2, v2, r2, s2

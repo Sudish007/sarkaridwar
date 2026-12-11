@@ -420,3 +420,15 @@ def test_classify_hindi_and_lists(title, kind):
 def test_label_does_not_jump_a_table_line_break():
     b = ex.SourceBundle("fake", "https://rec.example.gov.in/notice/1", "T", "Venue As per\nAdmit Card\n30.11.2026 Forest Guard")
     assert "admit_card" not in ex.generic_extract(b)["dates"]
+
+
+def test_old_list_date_is_quarantined(tmp_path, pdf_text, monkeypatch):
+    from pipeline import validate
+    monkeypatch.setattr(validate, "host_allowed", lambda u, allow=None: True)
+    monkeypatch.setattr(gates, "host_allowed", lambda u, allow=None: True)
+    u = "https://rec.example.gov.in/data/old.pdf"
+    f = pdf_site({u: "Notification regarding the Cancellation of the Advertisement for Recruitment of Clerk 17.11.2011"})
+    s = runner.run(root=tmp_path, fetcher=f, sources_list=[PDF_SRC], now=NOW, no_llm=True)
+    assert (s["published"], s["quarantined"]) == (0, 1)
+    md = (tmp_path / "data" / "quarantine" / "report.md").read_text(encoding="utf-8")
+    assert "list date 2011-11-17" in md
