@@ -27,7 +27,8 @@ sources:
     org: {name: Staff Selection Commission, short: SSC, official_site: https://ssc.gov.in}
     level: central
   - id: ibps-home
-    enabled: true
+    enabled: false
+    reason: The runner got an SSL error from ibps.in in one of three probe runs (robots.txt unreachable, treated as disallowed), and the items found are registration and login pages, not notices. Re-probe before enabling.
     tos: {verdict: no terms page found, note: "No terms or disclaimer page is linked from ibps.in and robots.txt does not exist (404). Nothing forbids automated reading; items link to ibpsreg.ibps.in."}
     link_pattern: 'ibpsreg\.ibps\.in/'
     adapter: notice-table
@@ -149,6 +150,7 @@ sources:
     level: state
   - id: uksssc
     enabled: true
+    default_kind: job
     tos: {verdict: allowed, note: "Website policies: no bot clause. Copyright policy asks permission to reproduce material; we publish facts in our own words and link the official notice."}
     link_pattern: '(?i)\.pdf(\?|$)'
     adapter: notice-table
@@ -214,8 +216,8 @@ sources:
     level: central
   - id: india-post
     enabled: false
-    reason: Server answers 403 to the SarkariDwarBot user agent. Not worked around (no UA change, no proxy); add items by hand if needed.
-    tos: {verdict: not read, note: "Not read: server blocks bots."}
+    reason: Answered 403 to the SarkariDwarBot user agent in one probe run (not worked around, no UA change or proxy); in another the home page loaded but held navigation links only, no notice list.
+    tos: {verdict: not read, note: "Not read: no notice list to parse."}
     adapter: notice-table
     list_url: https://www.indiapost.gov.in/
     org: {name: India Post, short: India Post, official_site: https://www.indiapost.gov.in}
