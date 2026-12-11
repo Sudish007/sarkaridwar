@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Prose.astro
 title: How we verify
-description: How SetuJobs collects, checks and dates each notification.
+description: How SarkariDwar collects, checks and dates each notification.
 path: /how-we-verify/
 ---
 1. **Source.** We read notifications only from official government websites (domains ending in gov.in, nic.in or ac.in, plus a short reviewed list of exceptions).

@@ -113,8 +113,7 @@ def save_pending(entry: dict, source_text: str) -> None:
 
 
 def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_llm: bool, summary: dict):
-    ua = src.get("user_agent")
-    page = fetcher.get(url, ua=ua)
+    page = fetcher.get(url)
     html = page.content.decode("utf-8", "replace")
     tree_title = ""
     m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
@@ -135,7 +134,7 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
         notes.append("The PDF file name does not look like a notification; check it is the right document.")
     if b.pdf_url:
         try:
-            pdf = fetcher.get(b.pdf_url, ua=ua)
+            pdf = fetcher.get(b.pdf_url)
             b.pdf_sha256 = pdf.sha256
             b.pdf_pages = parse.pdf_to_pages(pdf.content)
         except parse.NeedsOCR:
@@ -187,13 +186,13 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
     for src in load_sources():
         if only and src["id"] != only:
             continue
-        if not src.get("enabled"):
+        if not src.get("enabled") or src.get("adapter") == "manual":
             log.info("source %s disabled: %s", src["id"], src.get("reason"))
             continue
         summary["sources"] += 1
         state = fx.load_state(src["id"])
         try:
-            lst = fetcher.get(src["list_url"], etag=state.get("etag"), ua=src.get("user_agent"))
+            lst = fetcher.get(src["list_url"], etag=state.get("etag"))
         except (fx.Blocked, RuntimeError) as e:
             log.warning("source %s skipped: %s", src["id"], e)
             summary["failed"].append({"source": src["id"], "error": str(e)})

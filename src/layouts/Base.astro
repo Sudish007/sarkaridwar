@@ -51,7 +51,7 @@ const cur = Astro.url.pathname;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${SITE.name} home`}>Setu<span>Jobs</span></a>
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>Sarkari<span>Dwar</span></a>
         <nav class="primary" aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={cur.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
           <a href="/search/" aria-current={cur.startsWith('/search/') ? 'page' : undefined}>Search</a>

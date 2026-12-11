@@ -1,7 +1,7 @@
 ---
 layout: ../layouts/Prose.astro
 title: Privacy
-description: What data SetuJobs collects (currently almost none).
+description: What data SarkariDwar collects (currently almost none).
 path: /privacy/
 ---
 **Current state.** This site has no accounts, no comments, no forms and no advertising. It does not set cookies. The theme switch stores your light or dark choice in your browser's local storage. That value never leaves your device.

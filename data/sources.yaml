@@ -1,9 +1,11 @@
-# Source registry (design.md section 5). One working adapter in v1: "listing" (list page -> detail pages -> PDFs).
+# Source registry (design.md section 5). Adapters: "listing" (list page -> detail pages -> PDFs, none enabled right now) and "manual" (entered by hand).
+# Every automated fetch uses the honest SarkariDwarBot User-Agent and honours robots.txt (decision D11).
 # Only sources marked enabled: true are fetched. Disabled entries say why, so nobody assumes they run.
 sources:
   - id: upsc-active
-    enabled: true
-    adapter: listing
+    enabled: false
+    reason: upsc.gov.in answers 403 to bots, so UPSC is manual entry only (decision D11). Never fetched automatically; add items with 'python -m pipeline intake'.
+    adapter: manual
     list_url: https://upsc.gov.in/active-examinations/
     link_pattern: '^https://upsc\.gov\.in/active-examinations/[a-z0-9-]+/$'
     org:
@@ -11,10 +13,6 @@ sources:
       short: UPSC
       official_site: https://upsc.gov.in
     level: central
-    # upsc.gov.in answers 403 to any User-Agent that names a bot (including ours) and serves the page to a plain
-    # browser-style UA. UPSC publishes no robots.txt (it returns a 404 page). Rate limits still apply (1 request per
-    # 3 s). Owner decision D11 in docs/verification.md: keep, or switch this source to manual entry.
-    user_agent: "Mozilla/5.0"
     apply_url: https://upsconline.nic.in/
     abbrevs:
       "National Defence Academy and Naval Academy": nda-na

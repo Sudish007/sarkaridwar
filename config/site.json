@@ -1,7 +1,7 @@
 {
-  "name": "SetuJobs",
+  "name": "SarkariDwar",
   "tagline": "Official notifications, checked and dated.",
-  "url": "https://setujobs.pages.dev",
+  "url": "https://sarkaridwar.com",
   "locale": "en-IN",
   "ads": { "enabled": false, "client": "", "slots": {} },
   "analytics": { "cloudflareToken": "" }

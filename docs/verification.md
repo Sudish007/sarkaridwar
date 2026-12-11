@@ -18,7 +18,7 @@ Run on 10 to 11 December 2026 (IST) on the build machine (Windows, Node 24.16, P
 | Pipeline | `pipeline/` | `python -m pipeline run / amend / publish / check / status / verify` |
 | Workflows | `.github/workflows/monitor.yml` (hourly), `verify.yml` (daily), `deploy.yml` (on push; Cloudflare publish job is `if: false`) | Written, not pushed |
 
-Brand: working name SetuJobs (design D1). No "Sarkari Result" name, logo or text is used anywhere.
+Brand: SarkariDwar, sarkaridwar.com (design D1, resolved). No "Sarkari Result" name, logo or text is used anywhere.
 
 ## 2. Seeded content (real, from upsc.gov.in)
 
@@ -51,7 +51,7 @@ Current review queue (`data/pending/`, each with a `.md` review sheet showing th
 | `upsc-indian-forest-service-main-exam-2026` | Marked PARTIAL. The page links only question-paper PDFs; the sheet flags "file name does not look like a notification" and "needs_ocr" (scanned PDF) |
 
 Bugs found and fixed during the run:
-- upsc.gov.in returns 403 to any bot-named User-Agent. Fixed by a per-source `user_agent` (see decision D11 below).
+- upsc.gov.in returns 403 to any bot-named User-Agent. Resolved by decision D11: the per-source `user_agent` override was removed and UPSC is now manual entry (see section 7).
 - UPSC serves an HTML 404 page at `/robots.txt` with status 200. The fetcher now only parses `text/plain` robots files.
 - The vacancy rule first matched "Total 600 Marks" in the Geo-Scientist scheme table. The rule now rejects totals followed by "Marks"; the field is left empty rather than wrong.
 - `selectolax.parser` (Modest backend) is removed in selectolax 1.x; switched to the lexbor backend.
@@ -106,7 +106,13 @@ Limit: this is a local check of the same required fields. Google's Rich Results 
 
 ## 7. Known gaps and owner decisions
 
-- **D11 (new): UPSC User-Agent.** upsc.gov.in blocks any User-Agent that names a bot and serves a plain browser-style one. `data/sources.yaml` sends `Mozilla/5.0` for this one source, at 1 request per 3 s. UPSC has no robots.txt. This does hide that the client is a bot. Alternative: set `enabled: false` and enter UPSC notices by hand. Owner to choose before the workflow runs unattended.
+- **D11 (resolved): UPSC and User-Agent.** The browser-style User-Agent used for upsc.gov.in is removed, along with the per-source `user_agent` option. Every automated fetch sends `SarkariDwarBot/1.0 (+https://sarkaridwar.com/how-we-verify/)` and honours `robots.txt` (an unreachable robots.txt counts as disallowed). Only sources that allow bots are enabled; none is enabled right now. UPSC is `adapter: manual` in `data/sources.yaml`: `run` skips it, and `Fetcher` refuses any request to upsc.gov.in (`ManualOnly`), so `verify` lists the UPSC records under `manual_only` and re-checks them by hand. The 3 published UPSC records and the 3 queued ones are unchanged.
+- **Manual entry (UPSC and any other bot-blocking source).**
+  1. Open the official notice in a browser. Save its text (the page text and the PDF text, with a `[[PDF PAGE n]]` line before each PDF page) to `data/intake/<id>.txt`.
+  2. Copy `data/intake/TEMPLATE.json` to `data/intake/<id>.json` and fill it in. `official_url` (the official notification page or PDF, on the allow-list) and `last_verified` (the date you read it, YYYY-MM-DD) are required. `record.links` must contain `official_url`. Every date, number and fee needs an `evidence` entry with a quote copied verbatim from the text file.
+  3. Run `python -m pipeline intake data/intake/<id>.json --who "your name"`. The file goes through the same schema, allow-list and quote-in-source checks as an automated candidate. If anything fails it prints the problems and queues nothing. If it passes, the record is written to `data/pending/<id>.json` with a review sheet and `extractor: manual-entry`.
+  4. A second look at the review sheet, then `python -m pipeline publish <id> --reviewer "name"` as usual.
+  Covered by tests in `tests/test_pipeline.py` (intake accepted, missing date, invented quote, off-list URL, upsc.gov.in never requested, honest User-Agent).
 - Only one source adapter works (UPSC active examinations). SSC, IBPS, NTA and RRB are registered but disabled with the reason written next to each.
 - Hindi `/hi/` routes and `hreflang` pairs (design section 6) are not built in this iteration; pages are English only, so no `hreflang` is emitted.
 - OG images are not generated; pages use `twitter:card=summary` with no image.

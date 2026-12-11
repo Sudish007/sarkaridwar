@@ -34,7 +34,7 @@ Principles:
 5. **Dark and light.** CSS variables, `prefers-color-scheme` default, manual toggle stored in `localStorage`, no flash (inline 6-line script in `<head>`). Contrast at least WCAG AA.
 6. **No clutter.** No popups, no push prompt, no sticky ad, no auto-playing anything, no keyword block.
 
-Brand (default, see D1): working name **SetuJobs** ("setu" = bridge, from candidate to the official notification). Tagline: "Official notifications, checked and dated." Palette: neutral ink/paper greys, one saffron-leaning accent for actions and one teal for "verified", status colours always paired with text. Wordmark in text, no emblem, no tricolour flag or government symbols (R§5). Colours and layout must not copy the reference sites.
+Brand (decided, D1): **SarkariDwar** ("dwar" = gateway, the way in to the official notification), domain `sarkaridwar.com`. Tagline: "Official notifications, checked and dated." Palette: neutral ink/paper greys, one saffron-leaning accent for actions and one teal for "verified", status colours always paired with text. Wordmark in text, no emblem, no tricolour flag or government symbols (R§5). Colours and layout must not copy the reference sites.
 
 Home layout (top to bottom): header (logo, search, language, theme) → "Closing soon" strip (max 5 items, sorted by apply_end) → "Latest updates" feed (20 items, filter tabs by type, no more than one line of meta each) → "Browse by qualification" chips → "Browse by organisation" chips → footer with the static pages and the disclaimer. Target under 60 links on the home page.
 
@@ -134,7 +134,7 @@ Workflows (public repo recommended so Actions minutes are free and unmetered; a 
 - `deploy.yml`: on push to `main` (that is, after Sudish merges a review PR). Builds Astro and Pagefind and deploys to Cloudflare Pages by direct upload from Actions. Using Actions as the builder avoids Cloudflare's per-month build limit (check the current number on the Pages limits page before relying on it). Pull-request previews are skipped.
 
 Pipeline details:
-1. **Fetch.** `httpx` with User-Agent `SetuJobsBot/1.0 (+contact URL)`, `robots.txt` honoured, `ETag`/`If-Modified-Since`, max 1 request per 3 seconds per host, 3 retries with backoff on 429/5xx. A host failing 3 runs in a row is flagged in the run summary, not retried forever. Some government sites block foreign IPs, since GitHub runners are outside India. Those sources are marked `needs_proxy` in `sources.yaml` and skipped in v1; this is an accepted risk (D6).
+1. **Fetch.** `httpx` with the honest User-Agent `SarkariDwarBot/1.0 (+https://sarkaridwar.com/how-we-verify/)` (never a browser User-Agent, no per-source override), `robots.txt` honoured (an unreachable robots.txt counts as disallowed), `ETag`/`If-Modified-Since`, max 1 request per 3 seconds per host, 3 retries with backoff on 429/5xx. A host failing 3 runs in a row is flagged in the run summary, not retried forever. Some government sites block foreign IPs, since GitHub runners are outside India. Those sources are marked `needs_proxy` in `sources.yaml` and skipped in v1; this is an accepted risk (D6).
 2. **Change detection.** Normalised-text hash of the list page and the set of links. New link or new PDF SHA-256 creates a candidate. Unchanged hash makes zero Gemini calls.
 3. **Parse.** `selectolax` for HTML lists, `pdfplumber` for text PDFs. Scanned PDFs with no text layer are marked `needs_ocr` and queued for manual entry in v1 (no OCR in Actions in v1 to keep things simple; Tesseract can be added in v2).
 4. **Section slicing.** Keep only chunks around keywords (dates, fee, age, vacancy, eligibility, in English and Hindi) so each notification fits in one request.
@@ -205,7 +205,7 @@ Analytics: Cloudflare Web Analytics (free, no cookies) on day one.
 
 ## 9. Hosting
 
-Default (D2): Cloudflare Pages, static assets only, no Workers, no D1, no KV, no Functions. Static asset requests on Pages are not billed on the free plan and the Worker request budget is account-wide, so we use none of it (R-brief constraint). Deploy by direct upload from GitHub Actions. Starting URL `setujobs.pages.dev` (or whichever free name is free). Fallback: GitHub Pages from the same build output (switch is one workflow change, `deploy-ghpages.yml` kept disabled). Custom domain deferred to D1 and required before the AdSense application. DNS for a purchased domain would be a cost, so v1 stays on the free subdomain until Sudish accepts a domain cost.
+Default (D2): Cloudflare Pages, static assets only, no Workers, no D1, no KV, no Functions. Static asset requests on Pages are not billed on the free plan and the Worker request budget is account-wide, so we use none of it (R-brief constraint). Deploy by direct upload from GitHub Actions. Public URL `https://sarkaridwar.com` (D1); `sarkaridwar.in` is to redirect to it later. Fallback: GitHub Pages from the same build output (switch is one workflow change, `deploy-ghpages.yml` kept disabled). Custom domain deferred to D1 and required before the AdSense application. DNS for a purchased domain would be a cost, so v1 stays on the free subdomain until Sudish accepts a domain cost.
 
 Search: Pagefind runs at build time and ships a static index, so there is no search backend. Cloudflare Pages has a per-site file-count and file-size limit (verify current numbers); at under 2,000 pages in v1 it is not close.
 
@@ -223,7 +223,7 @@ Repository layout: `/site` (Astro), `/pipeline` (Python), `/data`, `/schema`, `/
 
 | # | Decision | Recommended default (in use) | Why |
 |---|---|---|---|
-| D1 | Brand name and domain | Working name **SetuJobs**, domain `setujobs.pages.dev` until a custom domain is bought. Avoids "Sarkari Result" in name, domain, meta and keywords (R§5). Must still run a Trade Marks Registry search and a domain/name check before launch. | Free, non-infringing, easy to change since the name sits in one config file |
+| D1 | Brand name and domain | **Resolved:** brand **SarkariDwar**, domain `sarkaridwar.com`, with `sarkaridwar.in` to redirect later. The name is set in `config/site.json`. The "Sarkari Result" name, logo and colours are not used. The site states it is independent and not a government website. Still to do before launch: a Trade Marks Registry search and buying the domains. | Owner decision |
 | D2 | Hosting target | Cloudflare Pages (direct upload from Actions); GitHub Pages as fallback | Free static hosting; Pages static assets don't consume the Worker budget |
 | D3 | Language | English-first UI, Hindi titles and Hindi answer block, `/hi/` routes with human-written Hindi labels | Matches most queries in this niche being Hindi/Hinglish (R§4.6) without doubling review work |
 | D4 | Scope | Central-government exams only for v1; states added in v2, one at a time | Fewer sources and layouts to adapt; reviewable volume |
@@ -233,6 +233,7 @@ Repository layout: `/site` (Astro), `/pipeline` (Python), `/data`, `/schema`, `/
 | D8 | AI crawlers / `Google-Extended` | Allow all | GEO visibility goal (R§4.4.4) |
 | D9 | Auto-publish | None in v1; review every record. Reconsider for admit-card-only notices after 4 weeks | Accuracy affects people's money and eligibility (R§2.6) |
 | D10 | Review style | Pull request per day with side-by-side source quotes, merged by Sudish | Single owner, no extra tooling |
+| D11 | UPSC and bot-blocking sources | **Resolved:** no browser User-Agent spoofing anywhere. Every automated source uses the honest SarkariDwarBot User-Agent with a contact URL and honours obots.txt; only sources that allow bots are enabled. upsc.gov.in blocks bots, so UPSC is a manual-entry source (dapter: manual, never fetched automatically, including by erify). Items are added with python -m pipeline intake <file> --who <name>, which needs the official notification URL and a last-verified date and runs the same validation and pending queue as automated candidates (procedure in docs/verification.md, Manual entry). | Honest identification, and the validation guarantees stay identical for manual items |
 
 ## 12. Task list
 

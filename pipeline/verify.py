@@ -11,22 +11,19 @@ from .runner import EXAMS, ROOT, write_json
 log = logging.getLogger("pipeline.verify")
 
 
-def ua_for(rec: dict):
-    from .runner import load_sources
-    for s in load_sources():
-        if s["org"]["short"] == rec["org"]["short"] and s.get("user_agent"):
-            return s["user_agent"]
-    return None
 
 
 def verify_all(delay: float = 3.0) -> int:
     fetcher = fx.Fetcher(delay=delay)
-    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "unchanged": [], "changed": [], "errors": []}
+    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "unchanged": [], "changed": [], "errors": [], "manual_only": []}
     for f in sorted(EXAMS.glob("*.json")):
         rec = json.loads(f.read_text(encoding="utf-8"))
         url = rec["links"].get("notification_pdf") or rec["links"].get("official_page")
         try:
-            got = fetcher.get(url, ua=ua_for(rec))
+            got = fetcher.get(url)
+        except fx.ManualOnly:
+            report["manual_only"].append(rec["id"])  # re-check by hand (docs/verification.md, manual entry)
+            continue
         except Exception as e:
             report["errors"].append({"id": rec["id"], "error": str(e)[:200]})
             continue

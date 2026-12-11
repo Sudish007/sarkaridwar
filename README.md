@@ -1,4 +1,4 @@
-# SetuJobs (working name)
+# SarkariDwar
 
 Static-first portal for Indian central government job notifications. Astro 5 site, Python pipeline, no database, no server code.
 Design: `docs/design.md`. Research: `docs/research.md`. Test results: `docs/verification.md`.
@@ -19,7 +19,8 @@ Pipeline (Python 3.12+):
 
 ```
 pip install -r pipeline/requirements.txt
-python -m pipeline run --only upsc-active --max 3   # fetch -> extract -> validate -> data/pending
+python -m pipeline run                       # fetch bot-friendly sources -> extract -> validate -> data/pending
+python -m pipeline intake data/intake/<id>.json --who "name"   # hand-entered item (UPSC), same validation and queue
 python -m pipeline amend <id> patch.json --who "name"   # reviewer edits, re-validated against the source text
 python -m pipeline publish <id> --reviewer "name" --status approved
 python -m pipeline check      # validates every published record
@@ -27,7 +28,7 @@ python -m pipeline status     # LLM calls used today vs allowed
 python -m pytest tests -q
 ```
 
-`GEMINI_API_KEY` is optional. Without it, or when the free quota is used up, the rule-based fallback extractor runs and the site stays correct, only thinner.
+Bots identify as `SarkariDwarBot` and respect robots.txt. UPSC blocks bots, so it is manual entry only (see `docs/verification.md`, Manual entry). `GEMINI_API_KEY` is optional. Without it, or when the free quota is used up, the rule-based fallback extractor runs and the site stays correct, only thinner.
 
 ## Layout
 

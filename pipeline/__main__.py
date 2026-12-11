@@ -1,4 +1,4 @@
-"""CLI: python -m pipeline <run|amend|publish|check|status|verify>"""
+"""CLI: python -m pipeline <run|intake|amend|publish|check|status|verify>"""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +19,9 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--max", type=int)
     r.add_argument("--no-llm", action="store_true")
     r.add_argument("--delay", type=float, default=3.0)
+    i = sub.add_parser("intake", help="queue a hand-entered exam (e.g. UPSC) from an intake file; validated like any candidate")
+    i.add_argument("file")
+    i.add_argument("--who", required=True)
     a = sub.add_parser("amend")
     a.add_argument("id")
     a.add_argument("patch")
@@ -44,6 +47,16 @@ def main(argv: list[str] | None = None) -> int:
         if summary["budget_exhausted"]:
             logging.warning("budget exhausted; fallback extractor used for the rest of the run")
         return 0  # a transient failure or exhausted budget is never a red build
+    if args.cmd == "intake":
+        from .intake import intake
+        probs, rid = intake(args.file, args.who)
+        if probs:
+            print("rejected, nothing queued:")
+            for x in probs:
+                print(" -", x)
+            return 1
+        print("queued", rid, "in data/pending; review it, then publish")
+        return 0
     if args.cmd == "amend":
         probs = pub.amend(args.id, args.patch, args.who)
         print("problems:" if probs else "ok, no problems")

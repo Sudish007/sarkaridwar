@@ -15,7 +15,7 @@ import httpx
 log = logging.getLogger("pipeline.fetch")
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "state"
-UA = "SetuJobsBot/1.0 (+https://setujobs.pages.dev/how-we-verify/)"
+UA = "SarkariDwarBot/1.0 (+https://sarkaridwar.com/how-we-verify/)"  # honest bot identity; never replaced per source
 HOST_DELAY = 3.0
 
 
@@ -32,6 +32,20 @@ class Fetched:
 
 class Blocked(Exception):
     """robots.txt disallows, or the host returned 403 (possible geo-block)."""
+class ManualOnly(Blocked):
+    """The host is registered as manual-entry only (data/sources.yaml); the pipeline never fetches it."""
+def manual_hosts() -> set[str]:
+    """Hosts of sources with adapter: manual. These block bots, so they are entered by hand (design D11)."""
+    import yaml
+    src = yaml.safe_load((ROOT / "data" / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    out: set[str] = set()
+    for s in src:
+        if s.get("adapter") == "manual":
+            out.add((urlparse(s["org"]["official_site"]).hostname or "").lower().removeprefix("www."))
+    return out
+def _is_manual(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower().removeprefix("www.")
+    return host in manual_hosts()
 
 
 class Fetcher:
@@ -47,32 +61,36 @@ class Fetcher:
             time.sleep(self.delay - gap)
         self._last[host] = time.monotonic()
 
-    def _allowed(self, url: str, ua: str | None = None) -> bool:
+    def _allowed(self, url: str) -> bool:
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"
         if base not in self._robots:
             rp = robotparser.RobotFileParser()
             try:
                 self._wait(p.netloc)
-                r = self.client.get(base + "/robots.txt", headers={"User-Agent": ua or UA})
+                r = self.client.get(base + "/robots.txt")
                 if r.status_code == 200 and "text/plain" in r.headers.get("content-type", ""):
                     rp.parse(r.text.splitlines())
                     self._robots[base] = rp
+                elif r.status_code >= 500:
+                    rp.parse(["User-agent: *", "Disallow: /"])  # RFC 9309: robots.txt unreachable, do not crawl
+                    self._robots[base] = rp
                 else:
-                    self._robots[base] = None  # no robots file means allowed
+                    self._robots[base] = None  # 4xx or no robots file means allowed
             except httpx.HTTPError as e:
-                log.warning("robots.txt fetch failed for %s: %s", base, e)
-                self._robots[base] = None
+                log.warning("robots.txt fetch failed for %s: %s; treating host as disallowed", base, e)
+                rp.parse(["User-agent: *", "Disallow: /"])
+                self._robots[base] = rp
         rp = self._robots[base]
-        return True if rp is None else rp.can_fetch(ua or UA, url)
+        return True if rp is None else rp.can_fetch(UA, url)
 
-    def get(self, url: str, etag: str | None = None, ua: str | None = None) -> Fetched:
-        if not self._allowed(url, ua):
+    def get(self, url: str, etag: str | None = None) -> Fetched:
+        if _is_manual(url):
+            raise ManualOnly(f"{urlparse(url).hostname} is manual-entry only (design D11); not fetched")
+        if not self._allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         host = urlparse(url).netloc
         headers = {"If-None-Match": etag} if etag else {}
-        if ua:
-            headers["User-Agent"] = ua
         last_err: Exception | None = None
         for attempt in range(3):
             self._wait(host)

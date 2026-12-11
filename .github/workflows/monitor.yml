@@ -36,8 +36,8 @@ jobs:
         run: |
           if [ -z "$(git status --porcelain data/pending data/state data/budget)" ]; then echo "nothing new"; exit 0; fi
           branch="review/$(date -u +%F)"
-          git config user.name "setujobs-bot"
-          git config user.email "setujobs-bot@users.noreply.github.com"
+          git config user.name "sarkaridwar-bot"
+          git config user.email "sarkaridwar-bot@users.noreply.github.com"
           git checkout -B "$branch"
           git add data/pending data/state data/budget
           git commit -m "chore: queue candidates for review ($(date -u +%FT%TZ))"

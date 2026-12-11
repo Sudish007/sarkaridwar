@@ -1,0 +1,23 @@
+{
+  "_help": "Copy to data/intake/<id>.json, fill in, run: python -m pipeline intake data/intake/<id>.json --who \"your name\". The _help key is ignored. See docs/verification.md, 'Manual entry'.",
+  "official_url": "https://upsc.gov.in/active-examinations/EXAMPLE-SLUG/",
+  "last_verified": "2026-01-01",
+  "source_text_file": "EXAMPLE.txt",
+  "record": {
+    "id": "upsc-example-exam-2027",
+    "org": {"name": "Union Public Service Commission", "short": "UPSC", "official_site": "https://upsc.gov.in"},
+    "title_en": "Example Examination, 2027",
+    "level": "central",
+    "status": "open",
+    "dates": {"apply_end": "2026-01-31"},
+    "links": {
+      "official_page": "https://upsc.gov.in/active-examinations/EXAMPLE-SLUG/",
+      "notification_pdf": "https://www.upsc.gov.in/uploads/2026/01/EXAMPLE.pdf",
+      "apply": "https://upsconline.nic.in/",
+      "official_site": "https://upsc.gov.in"
+    },
+    "evidence": {
+      "dates.apply_end": {"quote": "Last date for filling up of Application 31.01.2026"}
+    }
+  }
+}

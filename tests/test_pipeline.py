@@ -148,3 +148,75 @@ def test_no_key_raises_extract_error(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     with pytest.raises(ex.ExtractError):
         ex.gemini_extract(bundle(*CASES[0][:2]), CFG)
+
+
+# ------------------------------------------------------------------ manual entry (D11)
+def _intake_file(tmp_path, **over):
+    from pipeline import intake as _  # noqa: F401
+    text = "Notice. Last date for filling up of Application 31.01.2026. More text."
+    (tmp_path / "n.txt").write_text(text, encoding="utf-8")
+    raw = {"official_url": "https://upsc.gov.in/active-examinations/x/", "last_verified": "2026-01-02", "source_text_file": "n.txt",
+           "record": {"id": "upsc-x", "org": {"name": "UPSC", "short": "UPSC", "official_site": "https://upsc.gov.in"},
+                      "title_en": "X", "level": "central", "status": "open", "dates": {"apply_end": "2026-01-31"},
+                      "links": {"official_page": "https://upsc.gov.in/active-examinations/x/", "official_site": "https://upsc.gov.in"},
+                      "evidence": {"dates.apply_end": {"quote": "Last date for filling up of Application 31.01.2026"}}}}
+    raw.update(over)
+    f = tmp_path / "i.json"
+    f.write_text(json.dumps(raw), encoding="utf-8")
+    return str(f)
+
+
+@pytest.fixture
+def queue(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, "PENDING", tmp_path / "pending")
+    monkeypatch.setattr(runner, "CACHE", tmp_path / "cache")
+    return tmp_path
+
+
+def test_manual_intake_queues_validated_record(queue):
+    from pipeline.intake import intake
+    probs, rid = intake(_intake_file(queue), "t")
+    assert probs == [] and rid == "upsc-x"
+    rec = json.loads((queue / "pending" / "upsc-x.json").read_text(encoding="utf-8"))["record"]
+    assert rec["review"]["status"] == "pending" and rec["review"]["extractor"] == "manual-entry"
+    assert rec["last_verified"].startswith("2026-01-02")
+
+
+def test_manual_intake_rejects_missing_date_and_bad_quote(queue):
+    from pipeline.intake import intake
+    probs, rid = intake(_intake_file(queue, last_verified=""), "t")
+    assert rid is None and "last_verified" in probs[0]
+    f = _intake_file(queue)
+    raw = json.loads(Path(f).read_text(encoding="utf-8"))
+    raw["record"]["evidence"]["dates.apply_end"]["quote"] = "Last date 31.01.2026 invented"
+    Path(f).write_text(json.dumps(raw), encoding="utf-8")
+    probs, rid = intake(f, "t")
+    assert rid is None and any("quote" in p for p in probs)
+    assert not (queue / "pending").exists()
+
+
+def test_manual_intake_requires_official_url(queue):
+    from pipeline.intake import intake
+    probs, rid = intake(_intake_file(queue, official_url="https://example.com/x"), "t")
+    assert rid is None and "allow-list" in probs[0]
+
+
+def test_manual_host_is_never_fetched():
+    from pipeline import fetch as fx
+    called = []
+    c = httpx.Client(transport=httpx.MockTransport(lambda r: called.append(r) or httpx.Response(200)))
+    with pytest.raises(fx.ManualOnly):
+        fx.Fetcher(delay=0, client=c).get("https://upsc.gov.in/active-examinations/")
+    assert called == []
+
+
+def test_all_automated_requests_use_honest_ua():
+    from pipeline import fetch as fx
+    seen = []
+    def h(r):
+        seen.append(r.headers["user-agent"])
+        return httpx.Response(200, text="User-agent: *\nAllow: /", headers={"content-type": "text/plain"}) if r.url.path == "/robots.txt" else httpx.Response(200, text="ok")
+    c = httpx.Client(transport=httpx.MockTransport(h), headers={"User-Agent": fx.UA})
+    fx.Fetcher(delay=0, client=c).get("https://www.ssc.gov.in/x")
+    assert seen and all(u.startswith("SarkariDwarBot/") and "https://sarkaridwar.com" in u for u in seen)
+    assert not any(s.get("user_agent") for s in runner.load_sources())
