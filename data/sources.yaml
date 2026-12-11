@@ -289,7 +289,7 @@ sources:
     enabled: false
     reason: Candidate, not yet probed from the Actions runner.
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
-    link_pattern: '(?i)20(26|27)[^/?#]*\.pdf(\?|$)'
+    link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
     adapter: notice-table
     list_url: https://www.tnpsc.gov.in/English/Notification.aspx

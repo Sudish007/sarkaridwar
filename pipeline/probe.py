@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "data" / "state" / "probe-report.json"
 DOC = ROOT / "docs" / "sources.md"
 MIN_ITEMS = 3
-def probe_source(src: dict, fetcher, allow: dict | None = None) -> dict:
+def probe_source(src: dict, fetcher, allow: dict | None = None, list_all: bool = False) -> dict:
     allow = allow or load_allowlist()
     r: dict = {"id": src["id"], "org": src["org"]["short"], "list_url": src["list_url"], "adapter": src.get("adapter", "listing"),
                "enabled": bool(src.get("enabled")), "robots": "n/a", "http": "n/a", "tls_ok": None, "item_count": 0,
@@ -40,6 +40,8 @@ def probe_source(src: dict, fetcher, allow: dict | None = None) -> dict:
         r["http"] = 200
         r["tls_ok"] = True
         r["item_count"] = len(items)
+        if list_all:  # single-source probe: every item, to tune link_pattern from what the runner sees
+            r["items"] = [{"url": i.url, "date": i.date_text, "title": i.title[:90]} for i in items]
         r["samples"] = [{"title": i.title[:90], "kind": classify.classify_kind(i.title) or "unclassified", "url": i.url} for i in items[:3]]
         r["hosts_allowed"] = all(host_allowed(i.url, allow) for i in items)
         r["off_allowlist_hosts"] = sorted({urlparse(i.url).hostname or "" for i in items if not host_allowed(i.url, allow)})
@@ -77,7 +79,7 @@ def run_probe(only: str | None = None, delay: float = 3.0, srcs: list[dict] | No
     for s in srcs:
         if only and s["id"] != only:
             continue
-        res = probe_source(s, fetcher)
+        res = probe_source(s, fetcher, list_all=bool(only))
         ok, why = passes(res, s) if res["adapter"] != "manual" else (False, "manual")
         res["machine_pass"] = ok
         res["machine_note"] = why
