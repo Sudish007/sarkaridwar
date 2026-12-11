@@ -1,0 +1,40 @@
+{
+  "id": "icmr-result-notification-shortlisted-candidates-for-phd-inter-2be3af19",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Notification: Shortlisted candidates for PhD Interviews under AcSIR ICMR Faculty of Medical Research January 2027 Session",
+  "kind": "result",
+  "level": "central",
+  "summary_en": "Indian Council of Medical Research has published a result notice: Notification: Shortlisted candidates for PhD Interviews under AcSIR ICMR Faculty of Medical Research January 2027 Session.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/WhatsNew/1796619742_shortlistingresultjan-2027session-finaltoupload.pdf",
+    "official_page": "https://www.icmr.gov.in/post/notification-shortlisted-candidates-for-phd-interviews-under-acsir-icmr-faculty-of-medical-research-january-2027-session",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T08:02:48Z",
+  "last_verified": "2026-12-11T08:00:47Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T08:00:47Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "61a93f977aa9c79945ae563ef1795d622fb140cd8ef225072702107b5f45dca2"
+  }
+}

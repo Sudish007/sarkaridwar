@@ -1,0 +1,18 @@
+{
+  "id": "icmr",
+  "source": "icmr",
+  "url": "https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa",
+  "title": "आईसीएमआर राजभाषा संदर्शिका",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T08:00:47Z",
+  "last_attempt": "2026-12-11T08:00:47Z",
+  "page_sha256": "04c711096446029c3b99ec9104beceb6d4befc58b75747102300b912e2814c73",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 2
+}

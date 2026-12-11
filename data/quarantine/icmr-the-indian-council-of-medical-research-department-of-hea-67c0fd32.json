@@ -1,0 +1,18 @@
+{
+  "id": "icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32",
+  "source": "icmr",
+  "url": "https://www.icmr.gov.in/post/the-indian-council-of-medical-research-department-of-health-research-icmr-dhr-has-initiated-a-visionary-project-unnati-upgrading-norms-for-growth-and-development-assessment-of-indian-children",
+  "title": "The Indian Council of Medical Research- Department of Health Research (ICMR-DHR) has initiated a visionary project \"UNNATI\" (Upgrading Norms for Growth and Development Assessment of Indian Children).",
+  "kind": "job",
+  "score": 0.25,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T08:00:47Z",
+  "last_attempt": "2026-12-11T08:00:47Z",
+  "page_sha256": "9e0935bba1672cbbaf219e209127e03d5e806764f400c20a9a7d0cd77319bf32",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 2
+}

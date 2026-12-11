@@ -1,0 +1,61 @@
+{
+  "id": "icmr-advertisement-no-icmr-rectt-sc-d-02-2026-rpcell-scientis-72caf404",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Advertisement No. ICMR/Rectt/Sc-D/02/2026-RPCell - Scientist-D (Non-Medical) at ICMR-NIRBI, Kolkata (The online application portal (https://recruitment.icmr.org.in) for this advertisement shall be live shortly.) Last Date: December 31, 2026",
+  "kind": "job",
+  "level": "central",
+  "summary_en": "Indian Council of Medical Research has published a recruitment notice: Advertisement No. ICMR/Rectt/Sc-D/02/2026-RPCell - Scientist-D (Non-Medical) at ICMR-NIRBI, Kolkata (The online application portal (https://recruitment.icmr.org.in) for this advertisement shall be live shortly.) Last Date: December 31, 2026. Last date to apply is 31 December 2026.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {
+    "apply_end": "2026-12-31"
+  },
+  "fee": [
+    {
+      "category": "Application fee (see the notice for categories)",
+      "amount_inr": 1500
+    }
+  ],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1795166694_finaladvertisement_sci_d.pdf",
+    "notification_pdf_hi": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1795607733_advertisementrpcellscientist-dnon-medical-hindi.pdf",
+    "official_page": "https://www.icmr.gov.in/post/advertisement-no-icmr-rectt-sc-d-02-2026-rpcell-scientist-d-non-medical-at-icmr-nirbi-kolkata-the-online-application-portal-https-recruitment-icmr-org-in-for-this-advertisement-shall-be-live-shortly-last-date-december-31-2026",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {
+    "dates.apply_end": {
+      "quote": "LAST DATE FOR RECEIPT OF APPLICATIONS: 31.12.2026",
+      "page": 1,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1795166694_finaladvertisement_sci_d.pdf"
+    },
+    "fee.0": {
+      "quote": "Fee (non-refundable) of Rs.1500",
+      "page": 2,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1795166694_finaladvertisement_sci_d.pdf"
+    }
+  },
+  "status": "open",
+  "first_published": "2026-12-11T08:03:10Z",
+  "last_verified": "2026-12-11T08:00:47Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T08:00:47Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "f197de0bbab8613c0d5b81956ff09385119d41eff356349db5c5c26c3bef23c8"
+  }
+}

@@ -1,17 +1,17 @@
 {
   "id": "uksssc",
   "source": "uksssc",
-  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
-  "title": "संवाद(पदनाम-स्केलर के शारीरिक माप जोख एवं दक्षता परीक्षा केंद्र के परिवर्तन से सम्बंधित(हरिद्वार व नैनीताल जनपद के शारीरिक दक्षता केंद्र से सम्बंधित))",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117782938234.pdf",
+  "title": "संवाद(लिखित परीक्षा व विज्ञापन से सम्बंधित)",
   "kind": "job",
-  "score": 0.4,
+  "score": 0.5,
   "reasons": [
-    "score: 0.40 is below the threshold 0.60"
+    "score: 0.50 is below the threshold 0.60"
   ],
   "attempts": 1,
   "first_seen": "2026-12-11T07:00:45Z",
-  "last_attempt": "2026-12-11T07:11:01Z",
-  "page_sha256": "d3ec81dd181c6532d07a38af6739692f075383ad744edc363485a41d7c5247fb",
+  "last_attempt": "2026-12-11T08:00:47Z",
+  "page_sha256": "a38143edd9e3ffec4ee6e4603f415e721307419de50828face135fac31a342fc",
   "transient": false,
   "abandoned": false,
   "extractor_version": 2

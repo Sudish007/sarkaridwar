@@ -1,5 +1,5 @@
 {
-  "count": 22,
+  "count": 26,
   "items": [
     {
       "id": "hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e",
@@ -15,6 +15,78 @@
       "first_seen": "2026-12-11T06:47:45Z",
       "last_attempt": "2026-12-11T06:47:45Z",
       "page_sha256": "c4e6009dfc12f5d8260f8b38f801e2f4c761549f24c4b98e10ea8251de092eac",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "icmr",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa",
+      "title": "आईसीएमआर राजभाषा संदर्शिका",
+      "kind": "job",
+      "score": 0.35,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T08:00:47Z",
+      "last_attempt": "2026-12-11T08:00:47Z",
+      "page_sha256": "04c711096446029c3b99ec9104beceb6d4befc58b75747102300b912e2814c73",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/extension-of-last-date-for-submission-of-interim-reports-by-sts-2024-1st-and-2nd-year-batch-students",
+      "title": "Extension of last date for submission of Interim reports by STS- 2024 (1st and 2nd year batch) students",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T08:00:47Z",
+      "last_attempt": "2026-12-11T08:00:47Z",
+      "page_sha256": "d86a1bc9c42ca33fec63f61e91360ffad29b8eefddbd334aa50b2f11722029d1",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "icmr-public-notice-for-inviting-suggestions-on-rct-on-stem-ce-975a3644",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/public-notice-for-inviting-suggestions-on-rct-on-stem-cell-therapy-for-autism-spectrum-disorders",
+      "title": "Public Notice for inviting suggestions on RCT on stem cell therapy for autism spectrum disorders",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T08:00:47Z",
+      "last_attempt": "2026-12-11T08:00:47Z",
+      "page_sha256": "945e0097999a41df6bbd3a537d656cd293bd564784faba94c8bc52f941382662",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/the-indian-council-of-medical-research-department-of-health-research-icmr-dhr-has-initiated-a-visionary-project-unnati-upgrading-norms-for-growth-and-development-assessment-of-indian-children",
+      "title": "The Indian Council of Medical Research- Department of Health Research (ICMR-DHR) has initiated a visionary project \"UNNATI\" (Upgrading Norms for Growth and Development Assessment of Indian Children).",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T08:00:47Z",
+      "last_attempt": "2026-12-11T08:00:47Z",
+      "page_sha256": "9e0935bba1672cbbaf219e209127e03d5e806764f400c20a9a7d0cd77319bf32",
       "transient": false,
       "abandoned": false,
       "extractor_version": 2
@@ -184,17 +256,17 @@
     {
       "id": "uksssc",
       "source": "uksssc",
-      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
-      "title": "संवाद(पदनाम-स्केलर के शारीरिक माप जोख एवं दक्षता परीक्षा केंद्र के परिवर्तन से सम्बंधित(हरिद्वार व नैनीताल जनपद के शारीरिक दक्षता केंद्र से सम्बंधित))",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117782938234.pdf",
+      "title": "संवाद(लिखित परीक्षा व विज्ञापन से सम्बंधित)",
       "kind": "job",
-      "score": 0.4,
+      "score": 0.5,
       "reasons": [
-        "score: 0.40 is below the threshold 0.60"
+        "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:11:01Z",
-      "page_sha256": "d3ec81dd181c6532d07a38af6739692f075383ad744edc363485a41d7c5247fb",
+      "last_attempt": "2026-12-11T08:00:47Z",
+      "page_sha256": "a38143edd9e3ffec4ee6e4603f415e721307419de50828face135fac31a342fc",
       "transient": false,
       "abandoned": false,
       "extractor_version": 2
@@ -382,8 +454,8 @@
     {
       "id": "uksssc-result-advt-74-recommadation-list",
       "source": "uksssc",
-      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf",
-      "title": "पदनाम-साहसिक खेल अधिकारी (Advt-74)की चयन संस्तुति(Recommadation List) की सूची",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf",
+      "title": "पदनाम-कंप्यूटर प्रोग्रामर(Advt-74)की चयन संस्तुति(Recommadation List) की सूची",
       "kind": "result",
       "score": 0.5,
       "reasons": [
@@ -391,8 +463,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T07:00:45Z",
-      "last_attempt": "2026-12-11T07:11:01Z",
-      "page_sha256": "8594d9835742b12504d71876001c1b0b4d79b0c8ed944f201d86d285b41275d9",
+      "last_attempt": "2026-12-11T08:00:47Z",
+      "page_sha256": "daddcecb97dce9ebf5a07093b9e034d2ab1593ccc46e66ede250aa767c945bb6",
       "transient": false,
       "abandoned": false,
       "extractor_version": 2

@@ -1,0 +1,58 @@
+{
+  "id": "icmr-advertisement-adv-no-icmr-rectt-champ-01-2026-rpcell-for-f1a4db4c",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Advertisement (Adv. No. ICMR/Rectt/CHAMP/01/2026-RPCell) for the recruitment of 03 (three) posts of Scientist-C (01 Medical and 02 Non-Medical) for the ICMR Centre for High Altitude Medicine and Public Health Research (ICMR-CHAMP) Last Date: Jan 4, 2027",
+  "kind": "job",
+  "level": "central",
+  "summary_en": "Indian Council of Medical Research has published a recruitment notice: Advertisement (Adv. No. ICMR/Rectt/CHAMP/01/2026-RPCell) for the recruitment of 03 (three) posts of Scientist-C (01 Medical and 02 Non-Medical) for the ICMR Centre for High Altitude Medicine and Public Health Research (ICMR-CHAMP) Last Date: Jan 4, 2027. Last date to apply is 4 January 2027.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "apply_end": "2027-01-04"
+  },
+  "fee": [
+    {
+      "category": "Application fee (see the notice for categories)",
+      "amount_inr": 1500
+    }
+  ],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796207661_advertisement_sc-c_champ_idrone.pdf",
+    "official_page": "https://www.icmr.gov.in/post/advertisement-adv-no-icmr-rectt-champ-01-2026-rpcell-for-the-recruitment-of-03-three-posts-of-scientist-c-01-medical-and-02-non-medical-for-the-icmr-centre-for-high-altitude-medicine-and-public-health-research-icmr-champ-last-date-jan-4-2027",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {
+    "dates.apply_end": {
+      "quote": "LAST DATE FOR RECEIPT OF APPLICATIONS: 04.01.2027",
+      "page": 1,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796207661_advertisement_sc-c_champ_idrone.pdf"
+    },
+    "fee.0": {
+      "quote": "Fee (non-refundable) of Rs.1500",
+      "page": 3,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1796207661_advertisement_sc-c_champ_idrone.pdf"
+    }
+  },
+  "status": "open",
+  "first_published": "2026-12-11T08:02:53Z",
+  "last_verified": "2026-12-11T08:00:47Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T08:00:47Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "1fafdf19b522f471acc7b99d4ae3f966fbf27e99db715dff0f954045eb625328"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "icmr-result-list-of-eligible-in-eligible-candidates-for-the-p-6f6b8388",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "List of Eligible & In-Eligible Candidates for the post of Principal (Nursing College) advertised vide Advt. No. ICMR/Rectt/BMHRC/Principal/02/2026-RPCell at at ICMR-Bhopal Memorial Hospital and Research Centre (BMHRC),Bhopal",
+  "kind": "result",
+  "level": "central",
+  "summary_en": "Indian Council of Medical Research has published a result notice: List of Eligible & In-Eligible Candidates for the post of Principal (Nursing College) advertised vide Advt. No. ICMR/Rectt/BMHRC/Principal/02/2026-RPCell at at ICMR-Bhopal Memorial Hospital and Research Centre (BMHRC),Bhopal.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Results/1795778104_listofeligibleandineligible-principalnursingcollege.pdf",
+    "official_page": "https://www.icmr.gov.in/post/list-of-eligible-in-eligible-candidates-for-the-post-of-principal-nursing-college-advertised-vide-advt-no-icmr-rectt-bmhrc-principal-02-2026-rpcell-at-at-icmr-bhopal-memorial-hospital-and-research-centre-bmhrc-bhopal",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T08:02:59Z",
+  "last_verified": "2026-12-11T08:00:47Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T08:00:47Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "2f91eaddae797a2ac99121284b8070806b3a15b1b0617328de7a47fcbab18dc5"
+  }
+}
