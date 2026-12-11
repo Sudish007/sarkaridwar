@@ -1,5 +1,7 @@
 ---
-import { href, statusChip, fmtDate, isoDate, type Exam } from '../lib/data';
+import { href, statusChip, fmtDate, isoDate, kindOf, type Exam } from '../lib/data';
+import { KINDS } from '../lib/kinds';
+import KindIcon from './KindIcon.astro';
 interface Props { items: Exam[]; filterable?: boolean }
 const { items, filterable = false } = Astro.props;
 ---
@@ -12,10 +14,12 @@ const { items, filterable = false } = Astro.props;
 <ul class="feed" id={filterable ? 'exam-list' : undefined}>
   {items.map((e) => {
     const chip = statusChip(e);
+    const k = kindOf(e);
     return (
-      <li data-text={`${e.title_en} ${e.org.name} ${e.org.short}`.toLowerCase()}>
+      <li class={KINDS[k].cls} data-text={`${e.title_en} ${e.org.name} ${e.org.short}`.toLowerCase()}>
         <a class="title" href={href(`/exams/${e.id}/`)}>{e.title_en}</a>
         <div class="row">
+          <span class="kchip"><KindIcon kind={k} />{KINDS[k].singular}</span>
           <span>{e.org.short}</span>
           <span class={`chip ${chip.kind}`}>{chip.text}</span>
           {e.dates.apply_end && <span>Last date: <time datetime={e.dates.apply_end}>{fmtDate(e.dates.apply_end)}</time></span>}

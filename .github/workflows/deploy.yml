@@ -30,6 +30,8 @@ jobs:
       - run: npm run build
       - name: JSON-LD validation
         run: npm run test:jsonld
+      - name: Colour contrast (WCAG AA)
+        run: npm run test:contrast
       - name: Lighthouse (mobile) budgets 90 / 95 / 95
         env:
           CHROME_PATH: /usr/bin/google-chrome

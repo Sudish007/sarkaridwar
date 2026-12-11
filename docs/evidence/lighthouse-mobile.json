@@ -1,6 +1,6 @@
 {
-  "ranAt": "2026-12-11T02:39:20.980Z",
-  "base": "http://127.0.0.1:4321",
+  "ranAt": "2026-12-11T05:40:08.080Z",
+  "base": "http://127.0.0.1:4321/sarkaridwar",
   "formFactor": "mobile",
   "budget": {
     "performance": 90,
@@ -11,115 +11,126 @@
   "rows": [
     {
       "page": "/",
-      "noindexByDesign": false,
-      "performance": 97,
+      "noindexByDesign": true,
+      "performance": 99,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 756,
+      "LCP_ms": 760,
       "CLS": 0,
-      "TBT_ms": 184,
-      "FCP_ms": 666,
+      "TBT_ms": 112,
+      "FCP_ms": 671,
       "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay"
+        "max-potential-fid: Max Potential First Input Delay",
+        "is-crawlable: Page is blocked from indexing"
       ]
     },
     {
       "page": "/jobs/",
-      "noindexByDesign": false,
+      "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 755,
+      "LCP_ms": 757,
       "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 675,
-      "failingAudits": []
+      "TBT_ms": 6,
+      "FCP_ms": 676,
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing"
+      ]
     },
     {
       "page": "/admit-cards/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
-      "seo": 66,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 756,
+      "LCP_ms": 758,
       "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 673,
+      "TBT_ms": 64,
+      "FCP_ms": 651,
       "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
     {
       "page": "/exams/upsc-nda-na-exam-i-2027/",
-      "noindexByDesign": false,
+      "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 757,
+      "LCP_ms": 756,
       "CLS": 0,
-      "TBT_ms": 27,
-      "FCP_ms": 683,
-      "failingAudits": []
+      "TBT_ms": 3,
+      "FCP_ms": 750,
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing"
+      ]
     },
     {
       "page": "/exams/upsc-cds-exam-i-2027/",
-      "noindexByDesign": false,
+      "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 755,
+      "LCP_ms": 757,
       "CLS": 0,
-      "TBT_ms": 24,
-      "FCP_ms": 721,
-      "failingAudits": []
+      "TBT_ms": 0,
+      "FCP_ms": 728,
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing"
+      ]
     },
     {
       "page": "/exams/upsc-cisf-ac-exe-ldce-2027/",
-      "noindexByDesign": false,
-      "performance": 99,
+      "noindexByDesign": true,
+      "performance": 100,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 755,
+      "LCP_ms": 756,
       "CLS": 0,
-      "TBT_ms": 95,
-      "FCP_ms": 675,
+      "TBT_ms": 0,
+      "FCP_ms": 733,
       "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay"
+        "is-crawlable: Page is blocked from indexing"
       ]
     },
     {
       "page": "/search/",
-      "noindexByDesign": false,
+      "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1058,
+      "LCP_ms": 1209,
       "CLS": 0.01,
       "TBT_ms": 0,
-      "FCP_ms": 1058,
+      "FCP_ms": 1059,
       "failingAudits": [
+        "is-crawlable: Page is blocked from indexing",
         "network-dependency-tree-insight: Network dependency tree"
       ]
     },
     {
       "page": "/about/",
-      "noindexByDesign": false,
+      "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
-      "seo": 100,
+      "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 755,
+      "LCP_ms": 756,
       "CLS": 0,
       "TBT_ms": 0,
       "FCP_ms": 651,
-      "failingAudits": []
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing"
+      ]
     }
   ]
 }

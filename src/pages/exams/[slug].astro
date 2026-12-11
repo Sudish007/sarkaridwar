@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import KindIcon from '../../components/KindIcon.astro';
+import { KINDS } from '../../lib/kinds';
 import { href, exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, kindOf, hubOf, type Exam } from '../../lib/data';
 import { answerBlock, faq } from '../../lib/answer';
 import { examGraph } from '../../lib/jsonld';
@@ -72,7 +74,8 @@ const ld = examGraph(e);
 ---
 <Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href(`/${hub.slug}/`)}>{hub.label}</a> / {e.org.short}</nav>
-  <article>
+  <article class={`cat ${KINDS[kind].cls}`}>
+    <p class="kicker"><span class="kchip"><KindIcon kind={kind} />{KINDS[kind].singular}</span></p>
     <h1>{e.title_en}</h1>
     <p class="meta">
       <span class={`chip ${chip.kind}`}>{chip.text}</span>
