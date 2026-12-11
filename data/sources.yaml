@@ -183,8 +183,8 @@ sources:
     enabled: false
     reason: candidate, not probed yet
     adapter: notice-table
-    list_url: https://sbi.co.in/web/careers/current-openings
-    org: {name: State Bank of India, short: SBI, official_site: https://sbi.co.in}
+    list_url: https://bank.sbi/web/careers/current-openings
+    org: {name: State Bank of India, short: SBI, official_site: https://bank.sbi}
     level: central
   - id: india-post
     enabled: false
