@@ -1,0 +1,17 @@
+{
+  "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-78e322e9",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+  "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+  "kind": "job",
+  "score": 0.25,
+  "reasons": [
+    "score: 0.25 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:25:41Z",
+  "last_attempt": "2026-12-11T06:25:41Z",
+  "page_sha256": "2f4d83685a441459d2bc5bc2aab26859480e2ca5de1867a68e881cf4a02fdeab",
+  "transient": false,
+  "abandoned": false
+}

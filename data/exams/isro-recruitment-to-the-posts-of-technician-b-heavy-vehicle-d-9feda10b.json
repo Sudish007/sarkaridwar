@@ -1,0 +1,48 @@
+{
+  "id": "isro-recruitment-to-the-posts-of-technician-b-heavy-vehicle-d-9feda10b",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Recruitment to the posts of Technician - B/ Heavy Vehicle Driver - A/ Light Vehicle Driver - A/ Staff Car Driver- A Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the posts of Technician - B/ Heavy Vehicle Driver - A/ Light Vehicle Driver - A/ Staff Car Driver- A Home / Careers. Last date to apply is 13 November 2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "apply_end": "2026-11-13"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/URSClAdvt2410_24102026.pdf",
+    "official_page": "https://www.isro.gov.in/URSCRecruitment13.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {
+    "dates.apply_end": {
+      "quote": "LAST DATE FOR RECEIPT OF ONLINE APPLICATIONS IS 13.11.2026",
+      "page": 16,
+      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/URSClAdvt2410_24102026.pdf"
+    }
+  },
+  "status": "closed",
+  "first_published": "2026-12-11T06:30:22Z",
+  "last_verified": "2026-12-11T06:25:41Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:25:41Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "439e247591d515ef1e7971bd79f6158d8ff9747731103fb07238eb2fcdd60692"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9fda-137e-81a-d2deb5f8",
+  "source": "hssc",
+  "url": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result",
+  "title": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result",
+  "kind": "result",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:25:41Z",
+  "last_attempt": "2026-12-11T06:25:41Z",
+  "page_sha256": "af82e9f4811c4ec8956f45707078bbea57dcce114ecb095a1f9d20757bd948b1",
+  "transient": false,
+  "abandoned": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "isro-application-for-the-post-of-accounts-officer-finance-home-careers",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Application for the post of Accounts Officer (Finance) Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Application for the post of Accounts Officer (Finance) Home / Careers.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Dec/DOS_OM_dated_30112026_Extension_02122026.pdf",
+    "official_page": "https://www.isro.gov.in/DOSRecruitment11.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:29:59Z",
+  "last_verified": "2026-12-11T06:25:41Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:25:41Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "7f89b98f333adf4386a267b0ad14255fed3f83bb8a56c6d51431e85375437b16"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a1-f8f2b-65336d98",
+  "source": "hssc",
+  "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice",
+  "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice",
+  "kind": "job",
+  "score": 0.25,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:25:41Z",
+  "last_attempt": "2026-12-11T06:25:41Z",
+  "page_sha256": "c4e6009dfc12f5d8260f8b38f801e2f4c761549f24c4b98e10ea8251de092eac",
+  "transient": false,
+  "abandoned": false
+}

@@ -1,0 +1,57 @@
+{
+  "id": "isro-recruitment-to-the-post-of-technical-assistant-scientifi-653a12cb",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Recruitment to the post of Technical Assistant, Scientific Assistant, Library Assistant ‘A’, Nurse ‘B’, Technician ‘B’/Draughtsman ‘B’, Fireman ‘A’, LVD ‘A’ & HVD ‘A’, Multi-Tasking Staff. Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the post of Technical Assistant, Scientific Assistant, Library Assistant ‘A’, Nurse ‘B’, Technician ‘B’/Draughtsman ‘B’, Fireman ‘A’, LVD ‘A’ & HVD ‘A’, Multi-Tasking Staff. Home / Careers. Total vacancies: 7.",
+  "qualification_tags": [],
+  "total_vacancies": 7,
+  "posts": [],
+  "dates": {},
+  "fee": [
+    {
+      "category": "Fee payable by candidates who are not exempt (see notice)",
+      "amount_inr": 250
+    }
+  ],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/Final_Advt_No_03_2026_19102026.pdf",
+    "official_page": "https://www.isro.gov.in/SDSCRecruitment26.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {
+    "fee.0": {
+      "quote": "Fee of Rs. 250/-",
+      "page": 23,
+      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/Final_Advt_No_03_2026_19102026.pdf"
+    },
+    "total_vacancies": {
+      "quote": "07 posts",
+      "page": 8,
+      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Oct/Final_Advt_No_03_2026_19102026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:30:48Z",
+  "last_verified": "2026-12-11T06:25:41Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:25:41Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "9f092064fb8c2e737b1e488a7b83415722ece082e98e13eab8b40fdd8337dfc5"
+  }
+}

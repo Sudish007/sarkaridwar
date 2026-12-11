@@ -1,0 +1,40 @@
+{
+  "id": "isro-application-for-the-posts-of-group-a-and-group-b-home-careers",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Application for the posts of Group-A and Group-B Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Application for the posts of Group-A and Group-B Home / Careers.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Extension_of_last_date_06112026.pdf",
+    "official_page": "https://www.isro.gov.in/DOSRecruitment10.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:30:27Z",
+  "last_verified": "2026-12-11T06:25:41Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:25:41Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "e38f31ca57f41a651a778625dedc39c0f57562d24c9e37e8fafe05127db77ae5"
+  }
+}

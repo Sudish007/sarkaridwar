@@ -1,0 +1,17 @@
+{
+  "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-16770-63eea3dd",
+  "source": "hssc",
+  "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
+  "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:25:41Z",
+  "last_attempt": "2026-12-11T06:25:41Z",
+  "page_sha256": "b969b80ff96d2f08f932f447243a8fb51dddc68cfe459563cbfa5e623d724ca3",
+  "transient": false,
+  "abandoned": false
+}

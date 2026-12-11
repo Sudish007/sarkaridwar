@@ -1,0 +1,17 @@
+{
+  "id": "uksssc-answer-key-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069-934471cb",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610231635461748.pdf",
+  "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610231635461748.pdf",
+  "kind": "answer-key",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:25:41Z",
+  "last_attempt": "2026-12-11T06:25:41Z",
+  "page_sha256": "0ecbced0cd62e87b7f63fe22b36ba8fc1fa4aabb345b7271a06376483255afe3",
+  "transient": false,
+  "abandoned": false
+}

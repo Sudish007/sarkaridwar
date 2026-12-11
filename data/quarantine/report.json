@@ -1,0 +1,668 @@
+{
+  "count": 39,
+  "items": [
+    {
+      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a1-f2fb4-c1106fa6",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "2f87091d41f05189f714ab21df9a2878fa761e0936b8e263aaba31b9c14249d0",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a1-f8f2b-65336d98",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "c4e6009dfc12f5d8260f8b38f801e2f4c761549f24c4b98e10ea8251de092eac",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-16770-63eea3dd",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "b969b80ff96d2f08f932f447243a8fb51dddc68cfe459563cbfa5e623d724ca3",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-25d4e-57f7ba91",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-25d4ea51001b/publicNotice",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-25d4ea51001b/publicNotice",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "aaa4d34257aa2b85efc62c825a107df312c1489a1b1130d3fbae80d7050e2971",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-331c4-1733a9f0",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "38f4491029d660d6b97d0fd3bd7279aee7e5aea04e86949d6047026f106edcc0",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9f7f-1923-819-34a200e8",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-9f7f-1923-819f-9e104a82000c/result",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-9f7f-1923-819f-9e104a82000c/result",
+      "kind": "result",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "2f04205525280a3dcaedc87e7a9a84c0e51cd3cdf33b230d8640442554f2a300",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9fda-137e-819-1dddffbb",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-819f-e719b1920001/result",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-819f-e719b1920001/result",
+      "kind": "result",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "0bb34f5ab98f86a2fa0666a23ceb59bca398022b4d033eaa07f5eea303441623",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9fda-137e-81a-7e01487b",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-81a619850014/result",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-81a619850014/result",
+      "kind": "result",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "d50152e5e740beb7adeadbf1bb82c7e75980247f293480edbb2a9c774f3d6330",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9fda-137e-81a-907d8878",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-64139825000e/result",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-64139825000e/result",
+      "kind": "result",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "575a89eb96f50e5cb8d3f712d9e15f6ddfb3c867f77460812765dfc40e6de723",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9fda-137e-81a-d2deb5f8",
+      "source": "hssc",
+      "url": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result",
+      "title": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result",
+      "kind": "result",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "af82e9f4811c4ec8956f45707078bbea57dcce114ecb095a1f9d20757bd948b1",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-jharkhand-20gazette-29-11-2023-pdf",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf",
+      "title": "https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "f90e017342f57d8231bad31bd1c5e23d8d7197617177ec491fc4874bfc71eaed",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-notice-pdf",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Notice.pdf",
+      "title": "https://www.jpsc.gov.in/data/Notice.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "0eee4a4f2945256659d665858478620e85b834808f4d5d25949326b9248cd9e0",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-01-26-dated-09-186b0dad",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "9111f7f275c107eca8717f7b9a0616a36b8d5cb38137f90562cacc0c876c07ee",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-01-26-dated-14-26afe8a5",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_14_07_2026.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_14_07_2026.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "971c192760aa328ffab47814b5a7641788c53ab157e63b439959b8a2c5ea9c09",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-03-24-dated-10-f3cf5867",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "cac06b326b7c2033b2fce6af689a1dcff67d36a42a1bd8d8f416a9173b013555",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-03-24-dated-14-35b8c08f",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "44e2c28af52e9355132c9b2359dda3ad990a6388fcd8f7f7e60134ff0eec875b",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-04-24-dated-14-bd9984d3",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "f20e378fdc33c5c9778c3e9b60e0a8188e60e2012438fc056ee10100b1136c58",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-22-23-dated-17-f7166b3f",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "7e1156e51db1faf85eff752087750119da483b522cb7c14a6742cd9635d800fe",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-dated-18-12-2025-pdf",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
+      "title": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "ed6209f2ea9adb072062293bccd7a1fca7e54b0fcb68d8b0c5e25bf1325730c7",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-answer-key-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069-934471cb",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610231635461748.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610231635461748.pdf",
+      "kind": "answer-key",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "0ecbced0cd62e87b7f63fe22b36ba8fc1fa4aabb345b7271a06376483255afe3",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-answer-key-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069-f16dc930",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/20261018191260937.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/20261018191260937.pdf",
+      "kind": "answer-key",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "838afb4606ca9266f3841e9b307b9e523bc5b6184ef759c8b8404e884bddbf70",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-32567d2a",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "cbf47df048a285ac4d02444c8e8a1788c8ec2ca339e6b006c71dc751163c30ce",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-373cdfd6",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203979874631.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203979874631.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "6f1ae7bc6efb21a9b4e35cdfe7f1119ce6a691c1933f5cb4b0274ea4f83c598c",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-4a0bb74d",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611301784057487.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "cba84a9033b0b5a5a41742c20988c32c917bd4e47ed5054fbb01a8bbb5b8e4ae",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-4a6c4e24",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610281814230036.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/10/202610281814230036.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "a961842ccb72454fcbb31e5faec5a3649ed387a6aaf720f09aef1ebda466b53b",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-562dafd7",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "9d759d0b91201d9d63cec84d1b5eca8abd8d68d2ffac002e129094324dd42e7a",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-6ef94d96",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117782938234.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117782938234.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "a38143edd9e3ffec4ee6e4603f415e721307419de50828face135fac31a342fc",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-78e322e9",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011736894850.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "2f4d83685a441459d2bc5bc2aab26859480e2ca5de1867a68e881cf4a02fdeab",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-7ec903e0",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120343779260.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "8594d9835742b12504d71876001c1b0b4d79b0c8ed944f201d86d285b41275d9",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-8e2d8b51",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "9e9fe55f0cf4ed8dd58e6af782e59be51b01970b5d1f40f7f5aa472066df66dc",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-91353cf4",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204656404950.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "739cf66073f14b12471569d478a44347352b77fa4b9934f644b589346c40cfc3",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-c61063f0",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261130943692816.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261130943692816.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "b3432b98fba3e89553186b03dd9f0e8099152389b6c6f63aa64fa520e92c9aaf",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-cee78566",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204964131684.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261204964131684.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "1283bc4a3e57c735b4d4e75004078ddd11ddb158ed113bced5c4474d83fb7719",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-d552155e",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "908fc3525846124f698febc54653a0ce92f3a9102b189d1bd76148d1a6a327b2",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-d55c6d4d",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "daddcecb97dce9ebf5a07093b9e034d2ab1593ccc46e66ede250aa767c945bb6",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-d5b88e53",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261104213992166.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "bf8f305c0de6fbc2a3c5d21b662608cdaf5df9f44cf6391e19c3e6723fd17a6f",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-deb0710f",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120332585193.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120332585193.pdf",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "221045e9d821029e26eb79157510c0bebd9427324c6369eb4e3310a1b73a0420",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-e07a87c8",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611051440070328.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611051440070328.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "c5d6661f9ff606f1bf093c367865be6c69c7ccd03ec2b34a957ffff002a78b4e",
+      "transient": false,
+      "abandoned": false
+    },
+    {
+      "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-f2e6f834",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
+      "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf",
+      "kind": "job",
+      "score": 0.25,
+      "reasons": [
+        "score: 0.25 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:25:41Z",
+      "last_attempt": "2026-12-11T06:25:41Z",
+      "page_sha256": "d3ec81dd181c6532d07a38af6739692f075383ad744edc363485a41d7c5247fb",
+      "transient": false,
+      "abandoned": false
+    }
+  ]
+}

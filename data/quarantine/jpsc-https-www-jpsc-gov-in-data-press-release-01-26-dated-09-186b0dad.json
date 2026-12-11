@@ -1,0 +1,17 @@
+{
+  "id": "jpsc-https-www-jpsc-gov-in-data-press-release-01-26-dated-09-186b0dad",
+  "source": "jpsc",
+  "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+  "title": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:25:41Z",
+  "last_attempt": "2026-12-11T06:25:41Z",
+  "page_sha256": "9111f7f275c107eca8717f7b9a0616a36b8d5cb38137f90562cacc0c876c07ee",
+  "transient": false,
+  "abandoned": false
+}

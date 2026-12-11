@@ -1,0 +1,48 @@
+{
+  "id": "isro-recruitment-to-the-post-of-scientist-engineers-sc-home-careers",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Recruitment to the post of Scientist/Engineers 'SC' Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the post of Scientist/Engineers 'SC' Home / Careers.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Nov/Electrical_BE005_Result_20112026.pdf",
+    "official_page": "https://www.isro.gov.in/ICRB_Recruitment12.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:29:54Z",
+  "last_verified": "2026-12-11T06:25:41Z",
+  "last_updated": "2026-12-11T06:25:41Z",
+  "confidence": 0.6,
+  "updates": [
+    {
+      "at": "2026-12-11T06:25:41Z",
+      "fields": [
+        "links"
+      ]
+    }
+  ],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:25:41Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "24491827d4e5dc70b5f5ab54117bc5ad763d46674b847b67b8f8461928871f5a"
+  }
+}
