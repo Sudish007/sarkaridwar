@@ -7,6 +7,7 @@
     "custom-domain": { "origin": "https://sarkaridwar.com", "base": "", "noindex": false }
   },
   "locale": "en-IN",
+  "channels": { "whatsapp": "", "telegram": "" },
   "ads": { "enabled": false, "client": "", "slots": {} },
   "analytics": { "cloudflareToken": "" }
 }

@@ -1,4 +1,4 @@
-import { SITE, abs, hubOf, isOpen, isoDate, kindOf, type Exam } from './data';
+import { SITE, abs, hubOf, isOpen, isoDate, kindOf, type Exam, type Guide } from './data';
 import { answerBlock, faq } from './answer';
 
 
@@ -81,4 +81,20 @@ export const itemListLd = (name: string, items: { name: string; path: string }[]
 export function examGraph(e: Exam) {
   const crumbs = breadcrumbLd([{ name: 'Home', path: '/' }, { name: hubOf(e).label, path: `/${hubOf(e).slug}/` }, { name: e.title_en, path: `/exams/${e.id}/` }]);
   return [jobPostingLd(e), articleLd(e), crumbs, faqLd(e)].filter(Boolean);
+}
+
+export function guideGraph(g: Guide) {
+  const path = `/guides/${g.id}/`;
+  const faqs = g.faq ?? [];
+  return [
+    {
+      '@context': 'https://schema.org', '@type': 'Article',
+      headline: g.title_en.length > 110 ? g.title_en.slice(0, 107) + '...' : g.title_en,
+      description: g.summary_en, datePublished: g.last_verified, dateModified: g.last_verified,
+      mainEntityOfPage: abs(path), author: { '@type': 'Organization', name: SITE.name, url: abs('/how-we-verify/') },
+      publisher: { '@id': abs('/#org') }, inLanguage: 'en-IN',
+    },
+    breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Documents', path: '/documents/' }, { name: g.title_en, path }]),
+    ...(faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : []),
+  ];
 }

@@ -131,5 +131,26 @@ export function collections(kind: 'org' | 'qualification', min = 3) {
   return [...map.entries()].filter(([, v]) => v.length >= min).map(([key, list]) => ({ key, list }));
 }
 
+export interface Guide {
+  id: string; title_en: string; summary_en: string; steps: string[]; documents_needed?: string[];
+  fee_note?: string | null; official_links?: { label: string; url: string }[]; state_note?: string | null;
+  faq?: { q: string; a: string }[]; last_verified: string;
+}
+const rawGuides = import.meta.glob('../../data/guides/*.json', { eager: true, import: 'default' }) as Record<string, Guide>;
+export const guides: Guide[] = Object.entries(rawGuides)
+  .map(([f, g]) => {
+    for (const k of ['id', 'title_en', 'summary_en', 'steps', 'last_verified'] as const) if (!(g as any)[k]) throw new Error(`${f}: missing ${k}`);
+    if (!/^[a-z0-9-]+$/.test(g.id)) throw new Error(`${f}: bad id`);
+    return g;
+  })
+  .sort((a, b) => a.title_en.localeCompare(b.title_en));
+export const guideBySlug = (id: string) => guides.find((g) => g.id === id);
+
+/** A channel button renders only for a non-empty https URL set in config/site.json. */
+export const channelUrl = (k: 'whatsapp' | 'telegram'): string | null => {
+  const v = String((site as any).channels?.[k] ?? '').trim();
+  return /^https:\/\//.test(v) ? v : null;
+};
+
 export const LATEST_VERIFIED = exams.reduce((m, e) => (e.last_verified > m ? e.last_verified : m), '');
 

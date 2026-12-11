@@ -16,10 +16,14 @@ if (!BASE) {
     await new Promise((r) => setTimeout(r, 500));
   }
 }
-const exam = readdirSync('data/exams').filter((f) => f.endsWith('.json')).sort()[0].replace('.json', '');
-const pages = [['home', '/'], ['jobs', '/jobs/'], ['results', '/results/'], ['detail', `/exams/${exam}/`]];
+const idx = await (await fetch(BASE + '/jobs-index.json')).json();
+const byState = {};
+for (const r of idx.items) if (r[3]) byState[r[3]] = (byState[r[3]] || 0) + 1;
+const topState = Object.entries(byState).sort((a, b) => b[1] - a[1])[0][0];
+const richest = [...idx.items].sort((a, b) => b[8] - a[8])[0][0];
+const pages = [['home', '/'], ['listing', '/jobs/'], ['filter', `/find/?state=${topState}&sort=date`], ['detail', `/exams/${richest}/`]];
 const sizes = [[375, 812], [768, 1024], [1280, 900]];
-const out = 'docs/evidence/screens';
+const out = 'docs/screens';
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 let failed = 0;
@@ -33,6 +37,7 @@ try {
     const page = await ctx.newPage();
     for (const [name, p] of pages) {
       await page.goto(BASE + p, { waitUntil: 'load' });
+      if (p.startsWith('/find/')) await page.waitForSelector('html[data-find-ready="1"]');
       await page.screenshot({ path: `${out}/${name}-${w}.png`, fullPage: true });
       if (w === 375) {
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

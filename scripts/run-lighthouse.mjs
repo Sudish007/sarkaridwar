@@ -7,7 +7,7 @@ import * as chromeLauncher from 'chrome-launcher';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.env.LH_BASE || 'http://127.0.0.1:4321';
-const PAGES = (process.env.LH_PAGES || '/,/jobs/,/admit-cards/,/exams/upsc-nda-na-exam-i-2027/,/exams/upsc-cds-exam-i-2027/,/exams/upsc-cisf-ac-exe-ldce-2027/,/search/,/about/').split(',');
+const PAGES = (process.env.LH_PAGES || '/,/jobs/,/find/,/jobs/bihar/,/documents/,/exams/isro-recruitment-to-the-posts-of-technician-b-draughtsman-b-t-16aee071/').split(',');
 const BUDGET = { performance: 90, accessibility: 95, seo: 95, 'best-practices': 90 };
 const chromePath = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 

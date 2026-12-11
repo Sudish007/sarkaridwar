@@ -58,10 +58,8 @@ rows.push({ th: 'Exam date', td: fmtDate(D.exam), key: 'dates.exam', note: 'The 
 rows.push({ th: 'Application fee', td: e.fee.length ? e.fee.map((f) => `Rs. ${f.amount_inr}`).join(', ') : 'Not stated in the notification', key: e.fee.length ? 'fee.0' : null, note: e.fee_note });
 rows.push({ th: 'Age limit', td: fmtAge() || 'See posts below or the notification', key: ageKey, note: e.age.relaxation_note });
 rows.push({ th: 'Total vacancies', td: e.total_vacancies != null ? String(e.total_vacancies) : 'Not stated in the notification', key: e.total_vacancies != null ? 'total_vacancies' : null });
+const dateRows = rows.filter((r) => ['Notice number', 'Notification date', 'Applications open', 'Last date to apply', 'Exam date'].includes(r.th)).filter((r) => isJob || !/^Not stated/.test(r.td)).map((r) => (!isJob && r.key === 'dates.exam' ? { ...r, note: null } : r));
 const stagesRow = e.selection_stages.length ? e.selection_stages : null;
-const keyRows = isJob ? rows : rows
-  .filter((r) => !/^(Not stated|See posts below)/.test(r.td))
-  .map((r) => (r.key === 'dates.exam' ? { ...r, note: null } : r));
 const officialLabel = isJob ? 'Official notification (PDF)' : e.links.notification_pdf ? 'Official notice (PDF)' : 'Official notice page';
 const whatToDo: Record<string, string> = {
   result: 'Open the official result notice from the button at the top of this page and follow the steps it gives to check your result. You may need your roll number or registration number.',
@@ -75,7 +73,7 @@ const ld = examGraph(e);
 <Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href(`/${hub.slug}/`)}>{hub.label}</a> / {e.org.short}</nav>
   <article class={`cat ${KINDS[kind].cls}`}>
-    <p class="kicker"><span class="kchip"><KindIcon kind={kind} />{KINDS[kind].singular}</span></p>
+    <p class="kicker"><span class="kchip" data-pagefind-filter="kind"><KindIcon kind={kind} />{KINDS[kind].singular}</span></p>
     <h1>{e.title_en}</h1>
     <p class="meta">
       <span class={`chip ${chip.kind}`}>{chip.text}</span>
@@ -83,7 +81,7 @@ const ld = examGraph(e);
       {e.last_updated && <span class="verified">Last updated: <time datetime={isoDate(e.last_updated)}>{fmtDate(e.last_updated)}</time></span>}
     </p>
     {autoPublished && <p class="notice">Auto-published from the official notice, not yet editor reviewed. Check the official source before you act on it.</p>}
-    <p class="meta">Published by {e.org.name}. Status is calculated when this page is built ({fmtDate(buildDate.toISOString())}); always confirm on the official site.</p>
+    <p class="meta">Published by <span data-pagefind-meta="org">{e.org.short}</span>, {e.org.name}. Status is calculated when this page is built ({fmtDate(buildDate.toISOString())}); always confirm on the official site.</p>
     <div class="actions">
       <a class="btn" href={e.links.notification_pdf ?? e.links.official_page} rel="noopener" target="_blank">{officialLabel}</a>
       {e.links.apply && <a class="btn secondary" href={e.links.apply} rel="noopener" target="_blank">Apply on official portal</a>}
@@ -111,30 +109,49 @@ const ld = examGraph(e);
 
     <AdSlot id="after-timeline" />
 
-    {(keyRows.length > 0 || stagesRow) && <>
-    <h2>Key facts</h2>
-    <table class="stack">
-      <caption>Key facts for {e.title_en}, from the official notification</caption>
-      <tbody>
-        {keyRows.map((r) => (
-          <tr>
-            <th scope="row">{r.th}</th>
-            <td>
-              {r.td}
-              {r.key && src(r.key) && <> <a class="src" href={src(r.key)!}>source</a></>}
-              {r.note && <div class="meta">{r.note}</div>}
-            </td>
-          </tr>
-        ))}
-        {stagesRow && (
-          <tr><th scope="row">Selection stages</th><td>
-            <ol>{stagesRow.map((s) => <li>{s}</li>)}</ol>
-            {src('selection_stages') && <a class="src" href={src('selection_stages')!}>source</a>}
-          </td></tr>
-        )}
-      </tbody>
-    </table>
-    </>}
+    {dateRows.length > 0 && (
+      <table class="ct t-dates stack">
+        <caption>Important dates</caption>
+        <tbody>
+          {dateRows.map((r) => (
+            <tr><th scope="row">{r.th}</th><td>{r.td}{r.key && src(r.key) && <> <a class="src" href={src(r.key)!}>source</a></>}{r.note && <div class="meta">{r.note}</div>}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+    {(isJob || e.fee.length > 0) && (
+      <table class="ct t-fee stack">
+        <caption>Application fee</caption>
+        <tbody>
+          {e.fee.length > 0
+            ? e.fee.map((f, i) => <tr><th scope="row">{f.category}</th><td>Rs. {f.amount_inr}{i === 0 && src('fee.0') && <> <a class="src" href={src('fee.0')!}>source</a></>}</td></tr>)
+            : <tr><th scope="row">Fee</th><td>Not stated in the notification</td></tr>}
+          {e.fee_note && <tr><th scope="row">Note</th><td>{e.fee_note}</td></tr>}
+        </tbody>
+      </table>
+    )}
+    {(isJob || fmtAge()) && (
+      <table class="ct t-age stack">
+        <caption>Age limit</caption>
+        <tbody>
+          <tr><th scope="row">Age</th><td>{fmtAge() || 'See posts below or the notification'}{ageKey && src(ageKey) && <> <a class="src" href={src(ageKey)!}>source</a></>}{e.age.relaxation_note && <div class="meta">{e.age.relaxation_note}</div>}</td></tr>
+        </tbody>
+      </table>
+    )}
+    {(isJob || e.total_vacancies != null) && (
+      <table class="ct t-posts stack">
+        <caption>Total posts</caption>
+        <tbody>
+          <tr><th scope="row">Total vacancies</th><td>{e.total_vacancies != null ? e.total_vacancies : 'Not stated in the notification'}{e.total_vacancies != null && src('total_vacancies') && <> <a class="src" href={src('total_vacancies')!}>source</a></>}</td></tr>
+        </tbody>
+      </table>
+    )}
+    {stagesRow && (
+      <table class="ct t-apply stack">
+        <caption>Selection stages</caption>
+        <tbody><tr><th scope="row">Stages</th><td><ol>{stagesRow.map((s) => <li>{s}</li>)}</ol>{src('selection_stages') && <a class="src" href={src('selection_stages')!}>source</a>}</td></tr></tbody>
+      </table>
+    )}
 
     {!isJob && (
       <>
@@ -145,9 +162,8 @@ const ld = examGraph(e);
 
     {e.posts.length > 0 && (
       <>
-        <h2>Posts and vacancies</h2>
-        <table class="stack">
-          <caption>Vacancies by post or course, as stated in the notification</caption>
+        <table class="ct t-posts stack">
+          <caption>Vacancy details by post or course</caption>
           <thead><tr><th scope="col">Post or course</th><th scope="col">Vacancies</th></tr></thead>
           <tbody>
             {e.posts.map((p, i) => (
@@ -187,14 +203,12 @@ const ld = examGraph(e);
 
     {e.links.apply && (isJob || kind === 'admission') && (
       <>
-        <h2>How to apply</h2>
-        <p>The notification directs candidates to apply online at the official portal ({new URL(e.links.apply).hostname}). Use the button at the top of this page. We do not take applications and do not ask for fees.</p>
+        <table class="ct t-apply stack"><caption>How to apply</caption><tbody><tr><th scope="row">Apply online</th><td>The notification directs candidates to apply online at the official portal ({new URL(e.links.apply).hostname}). Use the button at the top of this page. We do not take applications and do not ask for fees.</td></tr></tbody></table>
       </>
     )}
 
-    <h2>Official links</h2>
-    <table class="stack">
-      <caption>Official links for this notification</caption>
+    <table class="ct t-links stack">
+      <caption>Important links</caption>
       <tbody>
         <tr><th scope="row">Official site</th><td><a href={e.links.official_site} rel="noopener">{new URL(e.links.official_site).hostname}</a></td></tr>
         {e.links.official_page && <tr><th scope="row">Official page</th><td><a href={e.links.official_page} rel="noopener">{new URL(e.links.official_page).hostname}{new URL(e.links.official_page).pathname}</a></td></tr>}

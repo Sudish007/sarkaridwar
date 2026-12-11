@@ -1,0 +1,129 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, closingSoon, fmtDate, statusChip, SITE } from '../lib/data';
+import { QUALS, DEPTS, STATES, landings, jobs } from '../lib/facets';
+import { breadcrumbLd } from '../lib/jsonld';
+
+const soon = closingSoon(8);
+const latest = jobs.slice(0, 8);
+const path = '/find/';
+---
+<Base title="Find government jobs by state, qualification and department" description="Filter government job notifications by state, qualification, department and last date. Results update in your browser and the filter is saved in the page address." path={path} jsonld={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Find jobs', path }])]} searchable={false}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / Find jobs</nav>
+  <h1>Find jobs</h1>
+  <p class="meta">Pick any filters. The page address changes with them, so you can share or bookmark a result.</p>
+
+  <form class="filters" id="filters" aria-label="Job filters" onsubmit="return false">
+    <div><label for="f-state">State</label>
+      <select id="f-state" name="state"><option value="">All states</option>{STATES.map((s) => <option value={s.slug}>{s.name}</option>)}</select></div>
+    <div><label for="f-qual">Qualification</label>
+      <select id="f-qual" name="qual"><option value="">Any qualification</option>{QUALS.map((q) => <option value={q.key}>{q.label}</option>)}</select></div>
+    <div><label for="f-dept">Department</label>
+      <select id="f-dept" name="dept"><option value="">All departments</option>{DEPTS.map((d) => <option value={d.key}>{d.label}</option>)}</select></div>
+    <div><label for="f-window">Last date</label>
+      <select id="f-window" name="window"><option value="">Any time</option><option value="week">Closing this week</option><option value="month">Closing this month</option></select></div>
+    <div><label for="f-sort">Sort by</label>
+      <select id="f-sort" name="sort"><option value="new">Newest</option><option value="date">Last date</option><option value="vac">Most vacancies</option></select></div>
+    <div class="row-actions"><button class="btn secondary" type="button" id="f-clear">Clear filters</button></div>
+  </form>
+
+  <p id="result-count" role="status" aria-live="polite">Loading jobs</p>
+  <ul class="feed results" id="results" data-base={SITE.base}></ul>
+  <p id="no-match" class="empty" hidden>No notification matches these filters. <button class="btn secondary" type="button" id="f-clear2">Clear filters</button></p>
+  <p><button class="btn" type="button" id="more" hidden>Show more</button></p>
+
+  <noscript>
+    <p class="notice">Filtering needs JavaScript. Use these pages instead:</p>
+    <ul class="chips">{landings.map((l) => <li><a href={href(`/jobs/${l.slug}/`)}>{l.label}</a></li>)}<li><a href={href('/jobs/')}>All jobs</a></li></ul>
+  </noscript>
+
+  <div class="strips">
+    {soon.length > 0 && (
+      <section aria-labelledby="closing"><h2 id="closing">Closing soon</h2>
+        <ul class="strip">{soon.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p></li>)}</ul>
+      </section>
+    )}
+    <section aria-labelledby="latest"><h2 id="latest">Latest</h2>
+      <ul class="strip">{latest.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta">{e.org.short}</p></li>)}</ul>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ indexUrl: href('/jobs-index.json') }}>
+    (function () {
+      var PAGE = 30, rows = [], shown = 0, view = [];
+      var ids = ['state', 'qual', 'dept', 'window', 'sort'];
+      var el = {}; ids.forEach(function (k) { el[k] = document.getElementById('f-' + k); });
+      var list = document.getElementById('results'), count = document.getElementById('result-count');
+      var more = document.getElementById('more'), none = document.getElementById('no-match');
+      var base = list.dataset.base || '';
+      var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      function fmt(iso) { var p = iso.split('-'); return +p[2] + ' ' + MON[+p[1] - 1] + ' ' + p[0]; }
+      function today() { var d = new Date(Date.now() + 5.5 * 3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+      function dayOf(iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+      function readUrl() {
+        var q = new URLSearchParams(location.search);
+        ids.forEach(function (k) {
+          var v = q.get(k) || (k === 'sort' ? 'new' : '');
+          var ok = Array.prototype.some.call(el[k].options, function (o) { return o.value === v; });
+          el[k].value = ok ? v : (k === 'sort' ? 'new' : '');
+        });
+      }
+      function writeUrl() {
+        var q = new URLSearchParams();
+        ids.forEach(function (k) { var v = el[k].value; if (v && !(k === 'sort' && v === 'new')) q.set(k, v); });
+        var s = q.toString();
+        history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+      }
+      function apply() {
+        var f = {}; ids.forEach(function (k) { f[k] = el[k].value; });
+        var t = today();
+        view = rows.filter(function (r) {
+          if (f.state && r.state !== f.state) return false;
+          if (f.qual && r.quals.indexOf(f.qual) < 0) return false;
+          if (f.dept && r.dept !== f.dept) return false;
+          if (f.window) {
+            if (!r.end) return false;
+            var n = Math.round((dayOf(r.end) - t) / 86400000);
+            if (n < 0 || n > (f.window === 'week' ? 7 : 30)) return false;
+          }
+          return true;
+        });
+        if (f.sort === 'date') view.sort(function (a, b) { return (a.end || '9999') < (b.end || '9999') ? -1 : (a.end || '9999') > (b.end || '9999') ? 1 : 0; });
+        else if (f.sort === 'vac') view.sort(function (a, b) { return b.vac - a.vac; });
+        else view.sort(function (a, b) { return a.pub < b.pub ? 1 : a.pub > b.pub ? -1 : 0; });
+        list.textContent = ''; shown = 0;
+        count.textContent = view.length + (view.length === 1 ? ' job found' : ' jobs found') + ' of ' + rows.length;
+        none.hidden = view.length > 0;
+        render(); writeUrl();
+      }
+      function render() {
+        var t = today(), end = Math.min(view.length, shown + PAGE);
+        for (var i = shown; i < end; i++) {
+          var r = view[i], li = document.createElement('li'), a = document.createElement('a'), row = document.createElement('div');
+          li.className = 'cat-jobs'; li.dataset.end = r.end || '';
+          a.className = 'title'; a.href = base + '/exams/' + r.id + '/'; a.textContent = r.title; li.appendChild(a);
+          row.className = 'row';
+          var parts = [r.org];
+          if (r.vac) parts.push(r.vac + ' posts');
+          if (r.end) {
+            var n = Math.round((dayOf(r.end) - t) / 86400000);
+            parts.push('Last date ' + fmt(r.end) + (n < 0 ? ' (closed)' : n === 0 ? ' (today)' : n <= 7 ? ' (closing in ' + n + ' day' + (n === 1 ? '' : 's') + ')' : ''));
+          }
+          parts.forEach(function (p) { var s = document.createElement('span'); s.textContent = p; row.appendChild(s); });
+          li.appendChild(row); list.appendChild(li);
+        }
+        shown = end; more.hidden = shown >= view.length;
+      }
+      function clear() { ids.forEach(function (k) { el[k].value = k === 'sort' ? 'new' : ''; }); apply(); }
+      ids.forEach(function (k) { el[k].addEventListener('change', apply); });
+      more.addEventListener('click', render);
+      document.getElementById('f-clear').addEventListener('click', clear);
+      document.getElementById('f-clear2').addEventListener('click', clear);
+      fetch(indexUrl).then(function (r) { return r.json(); }).then(function (d) {
+        rows = d.items.map(function (x) { return { id: x[0], title: x[1], org: x[2], state: x[3], dept: x[4], quals: x[5], kind: x[6], end: x[7], vac: x[8], pub: x[9] }; });
+        readUrl(); apply();
+        document.documentElement.dataset.findReady = '1';
+      }).catch(function () { count.textContent = 'The job index could not be loaded. Use the job pages instead.'; });
+    })();
+  </script>
+</Base>

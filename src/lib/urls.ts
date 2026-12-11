@@ -1,4 +1,5 @@
-import { abs, TYPES, byType, collections, exams, buildDate, kindOf } from './data';
+import { abs, TYPES, byType, collections, exams, buildDate, kindOf, guides } from './data';
+import { landings } from './facets';
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -10,6 +11,16 @@ export function pageUrls(): { loc: string; lastmod?: string }[] {
   for (const t of TYPES) {
     const list = byType(t.slug);
     if (list.length) out.push({ loc: abs(`/${t.slug}/`), lastmod: list.reduce((m, e) => (newest(e) > m ? newest(e) : m), '') });
+  }
+  out.push({ loc: abs('/find/') });
+  for (const l of landings) out.push({ loc: abs(`/jobs/${l.slug}/`) });
+  for (const t of TYPES) {
+    const last = Math.ceil(byType(t.slug).length / 30);
+    for (let i = 2; i <= last; i++) out.push({ loc: abs(`/${t.slug}/${i}/`) });
+  }
+  if (guides.length) {
+    out.push({ loc: abs('/documents/') });
+    for (const g of guides) out.push({ loc: abs(`/guides/${g.id}/`), lastmod: g.last_verified });
   }
   for (const c of collections('org', 3)) out.push({ loc: abs(`/org/${c.key}/`) });
   for (const c of collections('qualification', 3)) out.push({ loc: abs(`/qualification/${c.key}/`) });

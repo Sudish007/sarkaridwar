@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import ExamList from '../../components/ExamList.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import KindIcon from '../../components/KindIcon.astro';
+import { KINDS } from '../../lib/kinds';
+import { href, abs, TYPES, byType, closingSoon, fmtDate, statusChip } from '../../lib/data';
+import { landings, FACETS } from '../../lib/facets';
+import { breadcrumbLd, itemListLd } from '../../lib/jsonld';
+
+export function getStaticPaths({ paginate }: any) {
+  return TYPES.flatMap((t) => paginate(byType(t.slug), { params: { type: t.slug }, props: { t }, pageSize: 30 }));
+}
+const { t, page } = Astro.props as { t: (typeof TYPES)[number]; page: any };
+const total = byType(t.slug).length;
+const n = page.currentPage as number, last = page.lastPage as number;
+const pathFor = (i: number) => (i === 1 ? `/${t.slug}/` : `/${t.slug}/${i}/`);
+const path = pathFor(n);
+const items = page.data;
+const noindex = total === 0;
+const title = n > 1 ? `${t.label}, page ${n}` : t.label;
+const isJobs = t.slug === 'jobs';
+const soon = isJobs ? closingSoon(6) : [];
+const latest = isJobs ? byType('jobs').slice(0, 6) : [];
+const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }]),
+  ...(items.length ? [itemListLd(t.label, items.map((e: any) => ({ name: e.title_en, path: `/exams/${e.id}/` })))] : [])];
+---
+<Base title={title} description={t.blurb} path={path} noindex={noindex} jsonld={ld}>
+  {n > 1 && <link slot="head" rel="prev" href={abs(pathFor(n - 1))} />}
+  {n < last && <link slot="head" rel="next" href={abs(pathFor(n + 1))} />}
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / {t.label}</nav>
+  <header class={`hub-head ${KINDS[t.kind].cls}`}>
+    <h1><KindIcon kind={t.kind} />{title}</h1>
+    <p class="meta">{t.blurb} {total} listed.</p>
+  </header>
+
+  {isJobs && (
+    <>
+      <p><a class="btn" href={href('/find/')}>Find jobs by state, qualification or department</a></p>
+      <ul class="chips" aria-label="Browse jobs by filter">
+        {landings.map((l) => <li><a href={href(`/jobs/${l.slug}/`)}>{l.label} ({l.list.length})</a></li>)}
+      </ul>
+      {n === 1 && (
+        <div class="strips">
+          {soon.length > 0 && (
+            <section aria-labelledby="closing"><h2 id="closing">Closing soon</h2>
+              <ul class="strip">{soon.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p></li>)}</ul>
+            </section>
+          )}
+          <section aria-labelledby="latest"><h2 id="latest">Latest</h2>
+            <ul class="strip">{latest.map((e) => <li class="cat-jobs"><a href={href(`/exams/${e.id}/`)}>{e.title_en}</a><p class="meta">{e.org.short}</p></li>)}</ul>
+          </section>
+        </div>
+      )}
+      <h2>All jobs</h2>
+    </>
+  )}
+
+  {items.length ? (
+    <>
+      <ExamList items={items} filterable />
+      {last > 1 && (
+        <nav class="pager" aria-label="Pagination">
+          {n > 1 && <a href={href(pathFor(n - 1))} rel="prev">Previous</a>}
+          {Array.from({ length: last }, (_, i) => i + 1).map((i) => i === n ? <span aria-current="page">{i}</span> : <a href={href(pathFor(i))} aria-label={`Page ${i}`}>{i}</a>)}
+          {n < last && <a href={href(pathFor(n + 1))} rel="next">Next</a>}
+        </nav>
+      )}
+      <AdSlot id="hub-mid" />
+    </>
+  ) : (
+    <div class="empty">
+      <p><strong>No {t.label.toLowerCase()} published yet.</strong></p>
+      <p>An entry appears here after its details pass our automatic checks against the official notice. Check the <a href={href('/jobs/')}>jobs list</a> or <a href={href('/search/')}>search</a>.</p>
+    </div>
+  )}
+</Base>

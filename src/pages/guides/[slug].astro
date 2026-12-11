@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { href, guides, fmtDate, isoDate, type Guide } from '../../lib/data';
+import { guideGraph } from '../../lib/jsonld';
+
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props as { g: Guide };
+const path = `/guides/${g.id}/`;
+---
+<Base title={g.title_en} description={g.summary_en.slice(0, 300)} path={path} jsonld={guideGraph(g)} ogType="article" modified={g.last_verified}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href('/documents/')}>Documents</a> / {g.title_en}</nav>
+  <article class="cat cat-docs">
+    <h1>{g.title_en}</h1>
+    <p class="meta"><span class="verified">Last verified: <time datetime={isoDate(g.last_verified)}>{fmtDate(g.last_verified)}</time></span></p>
+    <div class="answer"><p>{g.summary_en}</p></div>
+
+    <h2>Steps</h2>
+    <ol>{g.steps.map((s) => <li>{s}</li>)}</ol>
+
+    {g.documents_needed && g.documents_needed.length > 0 && (
+      <table class="ct t-apply stack">
+        <caption>Documents you usually need</caption>
+        <tbody>{g.documents_needed.map((d, i) => <tr><th scope="row">{i + 1}</th><td>{d}</td></tr>)}</tbody>
+      </table>
+    )}
+    {g.fee_note && <p><b>Fee:</b> {g.fee_note}</p>}
+    {g.state_note && <p class="notice">{g.state_note}</p>}
+    <AdSlot id="mid-content" />
+
+    {g.official_links && g.official_links.length > 0 && (
+      <table class="ct t-links stack">
+        <caption>Official links</caption>
+        <tbody>{g.official_links.map((l) => <tr><th scope="row">{l.label}</th><td><a href={l.url} rel="noopener" target="_blank">{new URL(l.url).hostname}</a></td></tr>)}</tbody>
+      </table>
+    )}
+
+    {g.faq && g.faq.length > 0 && (
+      <>
+        <h2>Questions</h2>
+        {g.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </>
+    )}
+    <p class="meta"><b>Disclaimer:</b> SarkariDwar is not a government website and does not process applications. This guide is a general summary; rules differ by state and change. Use the official portal for the current process.</p>
+  </article>
+</Base>

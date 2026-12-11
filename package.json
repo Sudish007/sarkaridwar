@@ -9,6 +9,8 @@
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "test:jsonld": "node scripts/validate-jsonld.mjs",
     "test:contrast": "node scripts/check-contrast.mjs",
+    "test:filters": "node scripts/filter-test.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "lighthouse": "node scripts/run-lighthouse.mjs"
   },
   "dependencies": {

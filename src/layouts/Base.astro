@@ -1,8 +1,7 @@
 ---
 import '../styles/global.css';
 import AdLoader from '../components/AdLoader.astro';
-import { href, abs, SITE, LATEST_VERIFIED, fmtDate, TYPES } from '../lib/data';
-import { KINDS } from '../lib/kinds';
+import { href, abs, SITE, LATEST_VERIFIED, fmtDate, channelUrl } from '../lib/data';
 
 interface Props {
   title: string;
@@ -17,9 +16,10 @@ interface Props {
 const { title, description, path, noindex = false, jsonld = [], ogType = 'website', modified, searchable = true } = Astro.props;
 const canonical = abs(path);
 const fullTitle = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
-const navSlugs = ['jobs', 'admit-cards', 'results', 'answer-keys', 'syllabus', 'admissions'];
-const nav = navSlugs.map((s) => { const ty = TYPES.find((x) => x.slug === s)!; return { href: `/${s}/`, label: ty.label, cls: KINDS[ty.kind].cls }; });
 const cur = Astro.url.pathname;
+const NAV = [['/', 'Home'], ['/jobs/', 'Latest Jobs'], ['/admit-cards/', 'Admit Card'], ['/results/', 'Result'], ['/answer-keys/', 'Answer Key'], ['/admissions/', 'Admission'], ['/syllabus/', 'Syllabus'], ['/scholarships/', 'Scholarship'], ['/yojana/', 'Yojana'], ['/documents/', 'Documents'], ['/find/', 'Find Jobs']];
+const nav = NAV.map(([p, label]) => ({ href: p, label, current: p === '/' ? cur === href('/') : cur.startsWith(href(p)) }));
+const wa = channelUrl('whatsapp'), tg = channelUrl('telegram');
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -49,16 +49,26 @@ const cur = Astro.url.pathname;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
-      <div class="wrap">
+      <div class="wrap top">
         <a class="brand" href={href('/')} aria-label={`${SITE.name} home`}>Sarkari<span>Dwar</span></a>
-        <nav class="primary" aria-label="Main">
-          {nav.map((n) => <a class={n.cls} href={href(n.href)} aria-current={cur.startsWith(href(n.href)) ? 'page' : undefined}>{n.label}</a>)}
-          <a href={href('/search/')} aria-current={cur.startsWith(href('/search/')) ? 'page' : undefined}>Search</a>
+        <p class="tagline">{SITE.tagline}</p>
+        <div class="top-actions">
+          {wa && <a class="btn-chan" href={wa} rel="noopener" target="_blank">Join WhatsApp channel</a>}
+          {tg && <a class="btn-chan" href={tg} rel="noopener" target="_blank">Join Telegram channel</a>}
           <button class="btn-ghost" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
-        </nav>
+        </div>
+        <form class="searchbar" action={href('/search/')} method="get" role="search">
+          <label class="sr-only" for="q">Search notifications</label>
+          <input id="q" name="q" type="search" placeholder="Search jobs, results, admit cards" autocomplete="off" />
+          <button type="submit">Search</button>
+        </form>
       </div>
-    </header>
-    <main id="main" data-pagefind-body={searchable ? '' : undefined}>
+      <nav class="primary" aria-label="Main">
+        <div class="wrap">
+          {nav.map((n) => <a href={href(n.href)} aria-current={n.current ? 'page' : undefined}>{n.label}</a>)}
+        </div>
+      </nav>
+    </header>    <main id="main" data-pagefind-body={searchable ? '' : undefined}>
       <div class="wrap"><slot /></div>
     </main>
     <footer class="site">
@@ -89,6 +99,8 @@ const cur = Astro.url.pathname;
         });
       })();
     </script>
-        <AdLoader />
+    <nav class="bottom-bar" aria-label="Quick links">
+      <a href={href('/jobs/')}>Jobs</a><a href={href('/results/')}>Results</a><a href={href('/admit-cards/')}>Admit</a><a href={href('/search/')}>Search</a>
+    </nav>        <AdLoader />
   </body>
 </html>

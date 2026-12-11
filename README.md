@@ -40,3 +40,9 @@ Bots identify as `SarkariDwarBot` and respect robots.txt. UPSC blocks bots, so i
 - `scripts/` JSON-LD validator and Lighthouse runner
 
 The Astro project sits at the repository root instead of `/site` (design.md section 9) to keep the toolchain simple.
+
+## Filters, channel button and counts
+- /find/ filters jobs in the browser using /jobs-index.json (built by npm run build). Filters live in the URL (?state=bihar&qual=10th&dept=police&window=week&sort=date). Static landing pages /jobs/<facet>/ are built when 3 or more jobs match.
+- To show a WhatsApp or Telegram button set channels.whatsapp or channels.telegram in config/site.json to an https URL. Empty means hidden.
+- To add a source see docs/operations.md; item counts are in docs/counts.md.
+- Checks: npm run test:filters, npm run test:contrast, npm run test:jsonld, node scripts/screenshots.mjs (writes docs/screens), npm run lighthouse.

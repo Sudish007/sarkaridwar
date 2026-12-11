@@ -268,3 +268,11 @@ Acceptance of v1 (for the build phase): the five templates render from sample da
 - Review is the bottleneck, not quota (R§2.4). Page cap of 15 per day protects Sudish's time.
 - Revenue is unknown; no figure is promised (R§3.2).
 - Legal items (DPDP, emblem rules, per-source copyright terms) need checking before public launch (R§5).
+
+## Rework v2 additions
+- Home layout (replaces section 2): banner header, dark sticky nav, 8 auto-picked hot tiles, then 3-column category boxes (15 items each, empty boxes hidden), generated from data/exams and data/guides (src/lib/facets.ts).
+- D12 Search split: Pagefind stays the free-text search (/search/). Facet filters on /find/ use a build-time JSON index (/jobs-index.json) because Pagefind filters cannot express a date window relative to today.
+- D13 New kinds scholarship and yojana, plus hand-written guides (data/guides, routes /guides/ and /documents/), outside the auto-publisher.
+- D14 WhatsApp/Telegram: config/site.json channels.whatsapp / channels.telegram; the button renders only for a non-empty https URL. Default: hidden.
+- D15 Homepage box size 15; listings 30 per page; per-facet landing pages /jobs/<facet>/ only when 3 or more jobs match.
+- Deviation: the nav has no 'More' dropdown; all items sit in one scrollable bar plus a mobile bottom bar (no JS, no clipped menu).

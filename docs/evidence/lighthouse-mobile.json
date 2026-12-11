@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-11T05:48:28.991Z",
+  "ranAt": "2026-12-11T12:49:49.519Z",
   "base": "http://127.0.0.1:4321/sarkaridwar",
   "formFactor": "mobile",
   "budget": {
@@ -16,11 +16,12 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 758,
+      "LCP_ms": 773,
       "CLS": 0,
-      "TBT_ms": 21,
-      "FCP_ms": 676,
+      "TBT_ms": 9,
+      "FCP_ms": 773,
       "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing"
       ]
     },
@@ -33,29 +34,30 @@
       "bestPractices": 100,
       "LCP_ms": 758,
       "CLS": 0,
-      "TBT_ms": 4,
-      "FCP_ms": 659,
+      "TBT_ms": 0,
+      "FCP_ms": 739,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
     },
     {
-      "page": "/admit-cards/",
+      "page": "/find/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 757,
+      "LCP_ms": 905,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 651,
+      "FCP_ms": 740,
       "failingAudits": [
-        "is-crawlable: Page is blocked from indexing"
+        "is-crawlable: Page is blocked from indexing",
+        "network-dependency-tree-insight: Network dependency tree"
       ]
     },
     {
-      "page": "/exams/upsc-nda-na-exam-i-2027/",
+      "page": "/jobs/bihar/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
@@ -63,61 +65,14 @@
       "bestPractices": 100,
       "LCP_ms": 756,
       "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 701,
+      "TBT_ms": 7,
+      "FCP_ms": 663,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
     },
     {
-      "page": "/exams/upsc-cds-exam-i-2027/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 757,
-      "CLS": 0,
-      "TBT_ms": 42,
-      "FCP_ms": 696,
-      "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay",
-        "is-crawlable: Page is blocked from indexing"
-      ]
-    },
-    {
-      "page": "/exams/upsc-cisf-ac-exe-ldce-2027/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 762,
-      "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 762,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing"
-      ]
-    },
-    {
-      "page": "/search/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1059,
-      "CLS": 0.01,
-      "TBT_ms": 0,
-      "FCP_ms": 1059,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing",
-        "network-dependency-tree-insight: Network dependency tree"
-      ]
-    },
-    {
-      "page": "/about/",
+      "page": "/documents/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
@@ -126,7 +81,22 @@
       "LCP_ms": 755,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 677,
+      "FCP_ms": 654,
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing"
+      ]
+    },
+    {
+      "page": "/exams/isro-recruitment-to-the-posts-of-technician-b-draughtsman-b-t-16aee071/",
+      "noindexByDesign": true,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 63,
+      "bestPractices": 100,
+      "LCP_ms": 756,
+      "CLS": 0,
+      "TBT_ms": 9,
+      "FCP_ms": 722,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]

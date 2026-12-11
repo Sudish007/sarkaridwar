@@ -166,3 +166,9 @@ Raw reports: `docs/evidence/lighthouse-live-{home,jobs,results,detail}.json` and
 | detail (ICMR) | 86 / 100 | 100 | 100 | 63 | 1050 ms | 0 | 552 / 4 ms |
 
 SEO 63 comes from one failing audit, `is-crawlable`: the github.io host serves `<meta name="robots" content="noindex, follow">` on purpose. It goes away with the custom-domain target. The performance spread is total blocking time on this laptop's CPU under 4x throttling. On the Actions runner the same pages score 96 to 100 (deploy 48741559239). LCP is about 1.1 s and CLS is 0 on every page.
+## Rework v2 Part B verification (local, 2026-12-11)
+- pytest: 103 passed. pipeline gate-check: 118 records ok. npm run build ok. test:jsonld: 0 errors (180 pages). test:contrast: OK (76 text pairs, 34 graphic pairs, light and dark).
+- test:filters (Playwright): 11 checks pass (state, qualification, date window, sort by last date, URL restore, clear, no-match).
+- Screenshots: docs/screens, home / listing (/jobs/) / filter (/find/?state=...) / detail at 375, 768, 1280; no horizontal scroll at 375, no text under 14px.
+- Lighthouse mobile (local preview, docs/evidence/lighthouse-mobile.json): /, /jobs/, /find/, /jobs/bihar/, /documents/, one detail page: performance 100, accessibility 100, best practices 100, SEO 63 (noindex on github.io by design), CLS 0, LCP under 1 s.
+- Home HTML 71 KB, 150 links. Home shows only boxes with data; Admissions, Syllabus, Scholarships, Yojana, Railway, Bank and Teaching are hidden until records exist (none published yet).

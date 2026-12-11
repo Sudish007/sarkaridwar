@@ -68,3 +68,6 @@ Never disable TLS verification, change the user agent or add a proxy to get past
 
 ## Accepted risk: no live end-to-end run yet
 `auto-publish.yml` has not yet completed a scheduled run that publishes items from 3 or more sources. The probe on the Actions runner (`docs/sources.md`) and the local test suite, gate-check, build and JSON-LD checks cover each stage, but the full commit-and-deploy path has only been exercised by the pieces. After merging, run `gh workflow run auto-publish.yml` once, read the step summary and `data/quarantine/report.md`, and keep `AUTO_PUBLISH` ready to set to `false` until the first run looks right.
+
+## Filters and channel link
+/find/ reads /jobs-index.json (jobs and admissions). To show a WhatsApp or Telegram button set channels.whatsapp or channels.telegram in config/site.json (https URL only). Counts per kind, department, state and source: docs/counts.md (python -m pipeline stats).

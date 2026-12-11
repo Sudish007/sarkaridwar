@@ -18,13 +18,14 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const cats = ['jobs', 'results', 'admit', 'key', 'syllabus', 'admission'];
+const cats = ['jobs', 'results', 'admit', 'key', 'syllabus', 'admission', 'scholarship', 'yojana', 'indigo', 'olive', 'docs'];
 const text = [ // [foreground, background]
   ['ink', 'paper'], ['ink', 'surface'], ['muted', 'paper'], ['muted', 'surface'], ['muted', 'closed-bg'], ['ink', 'closed-bg'],
   ['accent', 'paper'], ['accent', 'surface'], ['accent-ink', 'accent'],
   ['verified', 'verified-bg'], ['verified', 'ok-bg'], ['warn', 'warn-bg'], ['ink', 'warn-bg'], ['closed', 'closed-bg'],
-  ['ink', 'hero-bg'],
-  ...cats.flatMap((c) => [[`cat-${c}-ink`, `cat-${c}-bg`], [`cat-${c}-ink`, 'paper'], [`cat-${c}-ink`, 'surface']]),
+  ['ink', 'hero-bg'], ['ink', 'hero-bg2'], ['danger', 'danger-bg'], ['banner-ink', 'banner-bg'], ['nav-ink', 'nav-bg'], ['wa-ink', 'wa-bg'],
+  ['muted', 'cat-docs-bg'],
+  ...cats.flatMap((c) => [['on-cat', `cat-${c}`], ['ink', `cat-${c}-bg`], [`cat-${c}-ink`, `cat-${c}-bg`], [`cat-${c}-ink`, 'paper'], [`cat-${c}-ink`, 'surface']]),
 ];
 const graphic = [ // accent used for borders and icons
   ['focus', 'paper'], // hero-line is a decorative border, not required to meet 3:1

@@ -1,67 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
-import ExamList from '../components/ExamList.astro';
 import AdSlot from '../components/AdSlot.astro';
-import KindIcon from '../components/KindIcon.astro';
-import { KINDS } from '../lib/kinds';
-import { href, exams, closingSoon, collections, statusChip, fmtDate, TYPES, byType, kindOf } from '../lib/data';
+import Box from '../components/Box.astro';
+import Tile from '../components/Tile.astro';
+import { href, exams } from '../lib/data';
+import { boxes, hotPicks } from '../lib/facets';
 import { organizationLd, websiteLd, itemListLd } from '../lib/jsonld';
 
-const soon = closingSoon(5);
-const latest = exams.slice(0, 20);
-const perKind = TYPES.map((t) => ({ t, list: byType(t.slug).slice(0, 5) })).filter((k) => k.list.length > 0);
-const orgs = collections('org', 3);
-const quals = collections('qualification', 3);
-const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', latest.map((e) => ({ name: e.title_en, path: `/exams/${e.id}/` })))];
+const picks = hotPicks(8);
+const all = boxes(15);
+const ld = [organizationLd(), websiteLd(), itemListLd('Hot notifications', picks.map((p) => ({ name: p.e.title_en, path: `/exams/${p.e.id}/` })))];
 ---
-<Base title="Government job notifications" description="Central government job and exam notifications checked against the official notice, each with a last-verified date and a link to the source." path="/" jsonld={ld}>
+<Base title="Government job notifications" description="Government job, result, admit card and answer key notices checked against the official notice, each with a last-verified date and a link to the source." path="/" jsonld={ld}>
   <section class="home-hero">
-    <h1>Government job notifications, checked against the official notice</h1>
-    <p>Every entry links to the official source and shows the date we last verified it. Details the notice does not state are shown as "Not stated".</p>
-    <ul class="tiles" aria-label="Browse by type">
-      {TYPES.map((t) => {
-        return <li class={KINDS[t.kind].cls}><a href={href(`/${t.slug}/`)}><KindIcon kind={t.kind} /><span>{t.label}</span></a></li>;
-      })}
-    </ul>
+    <h1>Government jobs, results and admit cards in one place</h1>
+    <p>{exams.length} notices from official sources, each with its last-verified date. Filter by state, qualification or department on <a href={href('/find/')}>Find Jobs</a>. Details a notice does not state are shown as "Not stated".</p>
   </section>
 
-  {soon.length > 0 && (
-    <section aria-labelledby="soon">
-      <h2 id="soon">Closing soon</h2>
-      <ul class="strip">
-        {soon.map((e) => (
-          <li class={KINDS[kindOf(e)].cls}>
-            <a href={href(`/exams/${e.id}/`)}>{e.title_en}</a>
-            <p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p>
-          </li>
-        ))}
+  {picks.length > 0 && (
+    <section aria-labelledby="hot">
+      <h2 class="sec-title" id="hot">Hot posts</h2>
+      <ul class="tiles">
+        {picks.map((p) => <li><Tile e={p.e} cat={p.cat} /></li>)}
       </ul>
     </section>
   )}
 
-  {perKind.length === 0 && <p class="empty">No notifications are published yet.</p>}
-  {perKind.map(({ t, list }) => (
-    <section class={KINDS[t.kind].cls} aria-labelledby={`latest-${t.slug}`}>
-      <div class="sec-head"><KindIcon kind={t.kind} /><h2 id={`latest-${t.slug}`}>Latest {t.label.toLowerCase()}</h2></div>
-      <ExamList items={list} />
-      <p class="sec-more"><a href={href(`/${t.slug}/`)}>See all {t.label.toLowerCase()}</a></p>
-    </section>
-  ))}
+  {all.length === 0 && <p class="empty">No notifications are published yet.</p>}
+  <div class="boxes">
+    {all.slice(0, 6).map((b) => <Box box={b} />)}
+  </div>
 
   <AdSlot id="home-mid" />
 
-  <section aria-labelledby="types">
-    <h2 id="types">Browse by type</h2>
-    <ul class="chips">{TYPES.map((t) => <li><a href={href(`/${t.slug}/`)}>{t.label}</a></li>)}</ul>
-  </section>
-
-  {(quals.length > 0 || orgs.length > 0) && (
-    <section aria-labelledby="by">
-      <h2 id="by">Browse by qualification or organisation</h2>
-      <ul class="chips">
-        {quals.map((q) => <li><a href={href(`/qualification/${q.key}/`)}>{q.key} ({q.list.length})</a></li>)}
-        {orgs.map((o) => <li><a href={href(`/org/${o.key}/`)}>{o.list[0].org.short} ({o.list.length})</a></li>)}
-      </ul>
-    </section>
-  )}
+  <div class="boxes">
+    {all.slice(6).map((b) => <Box box={b} />)}
+  </div>
 </Base>
