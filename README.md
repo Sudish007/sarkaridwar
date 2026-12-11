@@ -3,7 +3,7 @@
 Static-first portal for Indian central government job notifications. Astro 5 site, Python pipeline, no database, no server code.
 Design: `docs/design.md`. Research: `docs/research.md`. Test results: `docs/verification.md`.
 
-Nothing here is pushed or deployed. The workflow files in `.github/workflows` are written but not pushed.
+Deployed to GitHub Pages by `.github/workflows/deploy.yml`. URL, base path and noindex are set in `config/site.json`; see `docs/deploy.md`. The monitor and verify schedules are disabled (manual dispatch only).
 
 ## Run it
 

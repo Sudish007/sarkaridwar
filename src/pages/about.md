@@ -10,4 +10,4 @@ SarkariDwar lists Indian central government job and exam notifications. Each ent
 
 **What we do not do.** We do not take applications, collect fees, or promise selection. We are not a government website and we are not affiliated with any government body or recruiting agency. We do not host copies of official documents; we link to them.
 
-**Who runs it.** SarkariDwar is an independent project. See [How we verify](/how-we-verify/) for the process and [Corrections](/corrections/) for how to report an error.
+**Who runs it.** SarkariDwar is an independent project. See [How we verify](../how-we-verify/) for the process and [Corrections](../corrections/) for how to report an error.

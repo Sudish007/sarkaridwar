@@ -5,7 +5,9 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'n
 import { join } from 'node:path';
 
 const DIST = process.env.JSONLD_DIST || 'dist';
-const ORIGIN = JSON.parse(readFileSync('config/site.json', 'utf8')).url;
+const SITE_CFG = JSON.parse(readFileSync('config/site.json', 'utf8'));
+const TGT = SITE_CFG.targets[SITE_CFG.target];
+const ORIGIN = TGT.origin + TGT.base;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const errors = [];
 const stats = { pages: 0, blocks: 0, byType: {} };

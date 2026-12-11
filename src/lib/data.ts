@@ -28,7 +28,14 @@ export interface Exam {
   review: { reviewer: string; status: string; reviewed_at?: string | null; extractor: string; source_sha256: string };
 }
 
-export const SITE = site;
+const T = (site.targets as Record<string, { origin: string; base: string; noindex: boolean }>)[site.target];
+if (!T) throw new Error('config/site.json: unknown target ' + site.target);
+/** origin: scheme+host. base: '' or '/path' without trailing slash. url: origin+base, no trailing slash. */
+export const SITE = { ...site, origin: T.origin, base: T.base, url: T.origin + T.base, noindex: T.noindex };
+/** Site-relative link that includes the deploy base. p must start with '/'. */
+export const href = (p: string) => SITE.base + p;
+/** Absolute URL for the current target. p must start with '/'. */
+export const abs = (p: string) => SITE.url + p;
 export const TYPES = [
   { slug: 'jobs', label: 'Jobs', blurb: 'Recruitment and entry-exam notifications from central bodies, each linked to the official notice.' },
   { slug: 'admit-cards', label: 'Admit Cards', blurb: 'Admit card releases, linked to the official download page.' },
@@ -105,3 +112,4 @@ export function collections(kind: 'org' | 'qualification', min = 3) {
 }
 
 export const LATEST_VERIFIED = exams.reduce((m, e) => (e.last_verified > m ? e.last_verified : m), '');
+

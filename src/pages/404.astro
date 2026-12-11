@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { href } from '../lib/data';
 ---
 <Base title="Page not found" description="This page does not exist." path="/404/" noindex searchable={false}>
   <h1>Page not found</h1>
-  <p>Try the <a href="/jobs/">jobs list</a> or <a href="/search/">search</a>.</p>
+  <p>Try the <a href={href('/jobs/')}>jobs list</a> or <a href={href('/search/')}>search</a>.</p>
 </Base>

@@ -8,4 +8,4 @@ If a page differs from the official notification, the official notification is c
 
 Changes by the issuing body (a corrigendum, a date extension) are recorded in the same way, with the date we noticed them.
 
-To report an error, use the contact route on the [Contact](/contact/) page and include the page address and the official source line that differs.
+To report an error, use the contact route on the [Contact](../contact/) page and include the page address and the official source line that differs.

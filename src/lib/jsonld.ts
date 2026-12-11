@@ -1,7 +1,6 @@
-import { SITE, isOpen, isoDate, type Exam } from './data';
+import { SITE, abs, isOpen, isoDate, type Exam } from './data';
 import { answerBlock, faq } from './answer';
 
-const abs = (p: string) => new URL(p, SITE.url).toString();
 
 export const organizationLd = () => ({
   '@context': 'https://schema.org',

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ExamList from '../components/ExamList.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { exams, closingSoon, collections, statusChip, fmtDate, TYPES, SITE, daysUntil } from '../lib/data';
+import { href, exams, closingSoon, collections, statusChip, fmtDate, TYPES, SITE, daysUntil } from '../lib/data';
 import { organizationLd, websiteLd, itemListLd } from '../lib/jsonld';
 
 const soon = closingSoon(5);
@@ -23,7 +23,7 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', la
       <ul class="strip">
         {soon.map((e) => (
           <li>
-            <a href={`/exams/${e.id}/`}>{e.title_en}</a>
+            <a href={href(`/exams/${e.id}/`)}>{e.title_en}</a>
             <p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p>
           </li>
         ))}
@@ -34,22 +34,22 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', la
   <section aria-labelledby="latest">
     <h2 id="latest">Latest updates</h2>
     {latest.length ? <ExamList items={latest} /> : <p class="empty">No verified notifications are published yet.</p>}
-    <p><a href="/jobs/">See all jobs</a></p>
+    <p><a href={href('/jobs/')}>See all jobs</a></p>
   </section>
 
   <AdSlot id="home-mid" />
 
   <section aria-labelledby="types">
     <h2 id="types">Browse by type</h2>
-    <ul class="chips">{TYPES.map((t) => <li><a href={`/${t.slug}/`}>{t.label}</a></li>)}</ul>
+    <ul class="chips">{TYPES.map((t) => <li><a href={href(`/${t.slug}/`)}>{t.label}</a></li>)}</ul>
   </section>
 
   {(quals.length > 0 || orgs.length > 0) && (
     <section aria-labelledby="by">
       <h2 id="by">Browse by qualification or organisation</h2>
       <ul class="chips">
-        {quals.map((q) => <li><a href={`/qualification/${q.key}/`}>{q.key} ({q.list.length})</a></li>)}
-        {orgs.map((o) => <li><a href={`/org/${o.key}/`}>{o.list[0].org.short} ({o.list.length})</a></li>)}
+        {quals.map((q) => <li><a href={href(`/qualification/${q.key}/`)}>{q.key} ({q.list.length})</a></li>)}
+        {orgs.map((o) => <li><a href={href(`/org/${o.key}/`)}>{o.list[0].org.short} ({o.list.length})</a></li>)}
       </ul>
     </section>
   )}

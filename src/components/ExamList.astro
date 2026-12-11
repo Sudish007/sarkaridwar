@@ -1,5 +1,5 @@
 ---
-import { statusChip, fmtDate, isoDate, type Exam } from '../lib/data';
+import { href, statusChip, fmtDate, isoDate, type Exam } from '../lib/data';
 interface Props { items: Exam[]; filterable?: boolean }
 const { items, filterable = false } = Astro.props;
 ---
@@ -14,7 +14,7 @@ const { items, filterable = false } = Astro.props;
     const chip = statusChip(e);
     return (
       <li data-text={`${e.title_en} ${e.org.name} ${e.org.short}`.toLowerCase()}>
-        <a class="title" href={`/exams/${e.id}/`}>{e.title_en}</a>
+        <a class="title" href={href(`/exams/${e.id}/`)}>{e.title_en}</a>
         <div class="row">
           <span>{e.org.short}</span>
           <span class={`chip ${chip.kind}`}>{chip.text}</span>

@@ -1,5 +1,5 @@
 name: deploy
-# Build, test, Lighthouse gate. The Cloudflare publish step is disabled until the owner approves going live (design.md section 12, gate).
+# Build, test, Lighthouse gate, then publish to GitHub Pages (free temporary host). Target (github.io or custom domain) comes from config/site.json; see docs/deploy.md.
 on:
   push:
     branches: [main]
@@ -34,23 +34,25 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: |
+          export LH_BASE="$(node -p "const c=require('./config/site.json');'http://127.0.0.1:4321'+c.targets[c.target].base")"
           npm run preview &
           sleep 5
           npm run lighthouse
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: site
           path: dist
-  publish:
+  deploy:
     needs: build
-    if: false # enable after owner approval; needs CLOUDFLARE_API_TOKEN (Pages edit only) and CLOUDFLARE_ACCOUNT_ID secrets
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: dist
-      - run: npx wrangler pages deploy dist --project-name sarkaridwar
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - id: deployment
+        uses: actions/deploy-pages@v4

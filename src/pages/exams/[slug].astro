@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, type Exam } from '../../lib/data';
+import { href, exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, type Exam } from '../../lib/data';
 import { answerBlock, faq } from '../../lib/answer';
 import { examGraph } from '../../lib/jsonld';
 
@@ -54,7 +54,7 @@ const stagesRow = e.selection_stages.length ? e.selection_stages : null;
 const ld = examGraph(e);
 ---
 <Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/jobs/">Jobs</a> / {e.org.short}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href('/jobs/')}>Jobs</a> / {e.org.short}</nav>
   <article>
     <h1>{e.title_en}</h1>
     <p class="meta">
@@ -180,7 +180,7 @@ const ld = examGraph(e);
     <h2>Corrections</h2>
     {e.corrections.length
       ? <ul>{e.corrections.map((c) => <li><time datetime={c.date}>{fmtDate(c.date)}</time>: {c.note}</li>)}</ul>
-      : <p>No corrections so far. See our <a href="/corrections/">corrections policy</a>.</p>}
+      : <p>No corrections so far. See our <a href={href('/corrections/')}>corrections policy</a>.</p>}
 
     <h2 id="evidence">Evidence from the notification</h2>
     <p class="meta">Each value above comes from these exact words in the official source.</p>

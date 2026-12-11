@@ -1,6 +1,5 @@
-import { SITE, TYPES, byType, collections, exams, buildDate } from './data';
+import { abs, TYPES, byType, collections, exams, buildDate } from './data';
 
-export const abs = (p: string) => new URL(p, SITE.url).toString();
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const STATIC_PAGES = ['/about/', '/how-we-verify/', '/corrections/', '/contact/', '/privacy/', '/disclaimer/'];
@@ -31,3 +30,5 @@ export const urlset = (items: { loc: string; lastmod?: string }[]) =>
   items.map((i) => `  <url><loc>${esc(i.loc)}</loc>${i.lastmod ? `<lastmod>${i.lastmod}</lastmod>` : ''}</url>`).join('\n') + `\n</urlset>\n`;
 
 export const xml = (body: string, type = 'application/xml') => new Response(body, { headers: { 'Content-Type': `${type}; charset=utf-8` } });
+
+export { abs };

@@ -1,9 +1,10 @@
 name: monitor
-# Hourly source check. Queues candidates in data/pending and opens/updates ONE review pull request.
-# Nothing is auto-published. If Gemini's free quota is gone, the rule-based fallback runs and the job stays green.
+# Source check. Queues candidates in data/pending and opens/updates ONE review pull request.
+# Nothing is auto-published. Records reach the site only when a reviewer runs 'publish --status approved' and merges the PR.
+# SCHEDULE DISABLED: manual dispatch only until the owner enables it (uncomment the schedule block; minute 17 is deliberately off-peak). If Gemini's free quota is gone, the rule-based fallback runs and the job stays green.
 on:
-  schedule:
-    - cron: "17 * * * *"
+  # schedule:
+  #   - cron: "17 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -30,6 +31,12 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m pipeline run | tee run-summary.json
+      - name: Guard, the run may only write the review queue
+        run: |
+          if [ -n "$(git status --porcelain data/exams)" ]; then echo "pipeline touched data/exams (published records); refusing"; exit 1; fi
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY not set: rule-based extractor only, thinner records"; fi
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Open or update review PR
         env:
           GH_TOKEN: ${{ github.token }}

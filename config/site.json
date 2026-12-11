@@ -1,7 +1,11 @@
 {
   "name": "SarkariDwar",
   "tagline": "Official notifications, checked and dated.",
-  "url": "https://sarkaridwar.com",
+  "target": "github-pages",
+  "targets": {
+    "github-pages": { "origin": "https://sudish007.github.io", "base": "/sarkaridwar", "noindex": true },
+    "custom-domain": { "origin": "https://sarkaridwar.com", "base": "", "noindex": false }
+  },
   "locale": "en-IN",
   "ads": { "enabled": false, "client": "", "slots": {} },
   "analytics": { "cloudflareToken": "" }
