@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-11T02:23:22.384Z",
+  "pages": 19,
+  "blocks": 23,
+  "byType": {
+    "BreadcrumbList": 10,
+    "JobPosting": 3,
+    "Article": 3,
+    "FAQPage": 3,
+    "Organization": 1,
+    "WebSite": 1,
+    "ItemList": 2
+  },
+  "errorCount": 0,
+  "errors": []
+}

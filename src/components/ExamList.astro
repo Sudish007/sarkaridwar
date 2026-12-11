@@ -1,0 +1,39 @@
+---
+import { statusChip, fmtDate, isoDate, type Exam } from '../lib/data';
+interface Props { items: Exam[]; filterable?: boolean }
+const { items, filterable = false } = Astro.props;
+---
+{filterable && items.length > 3 && (
+  <>
+    <label for="list-filter" class="sr-only">Filter this list</label>
+    <input class="filter" id="list-filter" type="search" placeholder="Filter this list (title or organisation)" autocomplete="off" hidden />
+  </>
+)}
+<ul class="feed" id="exam-list">
+  {items.map((e) => {
+    const chip = statusChip(e);
+    return (
+      <li data-text={`${e.title_en} ${e.org.name} ${e.org.short}`.toLowerCase()}>
+        <a class="title" href={`/exams/${e.id}/`}>{e.title_en}</a>
+        <div class="row">
+          <span>{e.org.short}</span>
+          <span class={`chip ${chip.kind}`}>{chip.text}</span>
+          {e.dates.apply_end && <span>Last date: <time datetime={e.dates.apply_end}>{fmtDate(e.dates.apply_end)}</time></span>}
+          <span>Verified <time datetime={isoDate(e.last_verified)}>{fmtDate(e.last_verified)}</time></span>
+        </div>
+      </li>
+    );
+  })}
+</ul>
+{filterable && items.length > 3 && (
+  <script is:inline>
+    (function () {
+      var i = document.getElementById('list-filter'); if (!i) return;
+      i.hidden = false;
+      i.addEventListener('input', function () {
+        var q = i.value.trim().toLowerCase();
+        document.querySelectorAll('#exam-list li').forEach(function (li) { li.hidden = q && li.dataset.text.indexOf(q) < 0; });
+      });
+    })();
+  </script>
+)}

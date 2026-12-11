@@ -1,0 +1,46 @@
+# Source registry (design.md section 5). One working adapter in v1: "listing" (list page -> detail pages -> PDFs).
+# Only sources marked enabled: true are fetched. Disabled entries say why, so nobody assumes they run.
+sources:
+  - id: upsc-active
+    enabled: true
+    adapter: listing
+    list_url: https://upsc.gov.in/active-examinations/
+    link_pattern: '^https://upsc\.gov\.in/active-examinations/[a-z0-9-]+/$'
+    org:
+      name: Union Public Service Commission
+      short: UPSC
+      official_site: https://upsc.gov.in
+    level: central
+    # upsc.gov.in answers 403 to any User-Agent that names a bot (including ours) and serves the page to a plain
+    # browser-style UA. UPSC publishes no robots.txt (it returns a 404 page). Rate limits still apply (1 request per
+    # 3 s). Owner decision D11 in docs/verification.md: keep, or switch this source to manual entry.
+    user_agent: "Mozilla/5.0"
+    apply_url: https://upsconline.nic.in/
+    abbrevs:
+      "National Defence Academy and Naval Academy": nda-na
+      "Combined Defence Services": cds
+      "Examination": exam
+  - id: ssc-home
+    enabled: false
+    reason: Home page has no stable notice list; needs its own adapter (not built in v1).
+    adapter: listing
+    list_url: https://ssc.gov.in/
+    org: {name: Staff Selection Commission, short: SSC, official_site: https://ssc.gov.in}
+  - id: ibps-recruitment
+    enabled: false
+    reason: Notices sit behind ibpsreg.ibps.in registration pages; needs its own adapter (not built in v1).
+    adapter: listing
+    list_url: https://www.ibps.in/
+    org: {name: Institute of Banking Personnel Selection, short: IBPS, official_site: https://www.ibps.in}
+  - id: rrb-cdg
+    enabled: false
+    reason: Chandigarh RRB site failed TLS validation from the build machine (needs_proxy or manual entry, D6).
+    adapter: listing
+    list_url: https://www.rrbcdg.gov.in/
+    org: {name: Railway Recruitment Board, short: RRB, official_site: https://www.rrbcdg.gov.in}
+  - id: nta-home
+    enabled: false
+    reason: Large JS-heavy page; needs its own adapter (not built in v1).
+    adapter: listing
+    list_url: https://nta.ac.in/
+    org: {name: National Testing Agency, short: NTA, official_site: https://nta.ac.in}

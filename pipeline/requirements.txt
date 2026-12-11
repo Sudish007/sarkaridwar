@@ -1,0 +1,6 @@
+httpx>=0.27
+pydantic>=2.6
+pyyaml>=6
+pdfplumber>=0.11
+selectolax>=0.3.21
+pytest>=8

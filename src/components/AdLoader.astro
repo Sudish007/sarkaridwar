@@ -1,0 +1,30 @@
+---
+// Loads the ad script lazily (first interaction, or idle with a 4 s timeout), only when ads are enabled.
+import { SITE } from '../lib/data';
+const cfg = SITE.ads as { enabled: boolean; client: string };
+const on = cfg.enabled && !!cfg.client;
+---
+{on && (
+  <script is:inline define:vars={{ client: cfg.client }}>
+    (function () {
+      var slots = document.querySelectorAll('[data-ad-slot]');
+      if (!slots.length) return;
+      var loaded = false;
+      function load() {
+        if (loaded) return; loaded = true;
+        var s = document.createElement('script');
+        s.async = true; s.crossOrigin = 'anonymous';
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+        s.onerror = function () { slots.forEach(function (n) { n.classList.add('collapsed'); }); };
+        document.head.appendChild(s);
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_) {} io.unobserve(e.target); } });
+        });
+        slots.forEach(function (n) { io.observe(n); });
+        setTimeout(function () { slots.forEach(function (n) { if (!n.querySelector('iframe')) n.classList.add('collapsed'); }); }, 5000);
+      }
+      ['pointerdown', 'keydown', 'scroll'].forEach(function (t) { addEventListener(t, load, { once: true, passive: true }); });
+      if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 }); else setTimeout(load, 4000);
+    })();
+  </script>
+)}

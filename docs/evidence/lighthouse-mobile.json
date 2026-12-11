@@ -1,0 +1,125 @@
+{
+  "ranAt": "2026-12-11T02:39:20.980Z",
+  "base": "http://127.0.0.1:4321",
+  "formFactor": "mobile",
+  "budget": {
+    "performance": 90,
+    "accessibility": 95,
+    "seo": 95,
+    "best-practices": 90
+  },
+  "rows": [
+    {
+      "page": "/",
+      "noindexByDesign": false,
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 756,
+      "CLS": 0,
+      "TBT_ms": 184,
+      "FCP_ms": 666,
+      "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay"
+      ]
+    },
+    {
+      "page": "/jobs/",
+      "noindexByDesign": false,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 755,
+      "CLS": 0,
+      "TBT_ms": 0,
+      "FCP_ms": 675,
+      "failingAudits": []
+    },
+    {
+      "page": "/admit-cards/",
+      "noindexByDesign": true,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 66,
+      "bestPractices": 100,
+      "LCP_ms": 756,
+      "CLS": 0,
+      "TBT_ms": 0,
+      "FCP_ms": 673,
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing"
+      ]
+    },
+    {
+      "page": "/exams/upsc-nda-na-exam-i-2027/",
+      "noindexByDesign": false,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 757,
+      "CLS": 0,
+      "TBT_ms": 27,
+      "FCP_ms": 683,
+      "failingAudits": []
+    },
+    {
+      "page": "/exams/upsc-cds-exam-i-2027/",
+      "noindexByDesign": false,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 755,
+      "CLS": 0,
+      "TBT_ms": 24,
+      "FCP_ms": 721,
+      "failingAudits": []
+    },
+    {
+      "page": "/exams/upsc-cisf-ac-exe-ldce-2027/",
+      "noindexByDesign": false,
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 755,
+      "CLS": 0,
+      "TBT_ms": 95,
+      "FCP_ms": 675,
+      "failingAudits": [
+        "max-potential-fid: Max Potential First Input Delay"
+      ]
+    },
+    {
+      "page": "/search/",
+      "noindexByDesign": false,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 1058,
+      "CLS": 0.01,
+      "TBT_ms": 0,
+      "FCP_ms": 1058,
+      "failingAudits": [
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "/about/",
+      "noindexByDesign": false,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "LCP_ms": 755,
+      "CLS": 0,
+      "TBT_ms": 0,
+      "FCP_ms": 651,
+      "failingAudits": []
+    }
+  ]
+}

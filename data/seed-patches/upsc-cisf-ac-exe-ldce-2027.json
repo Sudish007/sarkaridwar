@@ -1,0 +1,27 @@
+{
+  "title_en": "CISF Assistant Commandants (Executive) Limited Departmental Competitive Examination, 2027",
+  "level": "central",
+  "qualification_tags": ["graduate"],
+  "dates": {"receipt_last": "2027-01-01"},
+  "posts": [
+    {"name": "Assistant Commandant (Executive), Central Industrial Security Force", "vacancies": 7,
+     "eligibility": "Graduation from a recognized University.",
+     "age_note": "A candidate must not have attained the age of 35 years on the 01st August, 2027 i.e. he/she must have been born not earlier than 02nd August, 1992."}
+  ],
+  "age": {"relaxation_note": "However, the upper age limit prescribed above shall be relaxable up to a maximum of five years if a candidate belongs to a Schedule Caste or a Schedule Tribe."},
+  "caveats": [
+    "The Examination is restricted to only certain categories of Departmental candidates of CISF.",
+    "The final selection of the candidates will be subject to the final outcome of the Writ Petition (Civil) No. 5877/2022 filed by Diwakar Pande & Ors. Vs. Ministry of Home Affairs & Ors. in the High Court of Delhi at New Delhi.",
+    "The candidates should have completed four (04) years of regular service as on 01st January of the year of the exam in the rank of Sub. Inspector (GD)/Inspector (GD) including the period of basic training"
+  ],
+  "evidence": {
+    "dates.receipt_last": {"quote": "to the Commission on or before 01.01.2027"},
+    "posts.0.vacancies": {"quote": "will be 07 (General-06, SC-01, ST-00)"},
+    "posts.0.eligibility": {"quote": "The Educational Qualification for appearing in the Limited Departmental Competitive Examination will be a Graduation from a recognized University."},
+    "posts.0.age_note": {"quote": "A candidate must not have attained the age of 35 years on the 01st August, 2027 i.e. he/she must have been born not earlier than 02nd August, 1992."},
+    "age.relaxation_note": {"quote": "However, the upper age limit prescribed above shall be relaxable up to a maximum of five years if a candidate belongs to a Schedule Caste or a Schedule Tribe."},
+    "caveats.0": {"quote": "The Examination is restricted to only certain categories of Departmental candidates of CISF."},
+    "caveats.1": {"quote": "The final selection of the candidates will be subject to the final outcome of the Writ Petition (Civil) No. 5877/2022 filed by Diwakar Pande & Ors. Vs. Ministry of Home Affairs & Ors. in the High Court of Delhi at New Delhi."},
+    "caveats.2": {"quote": "The candidates should have completed four (04) years of regular service as on 01st January of the year of the exam in the rank of Sub. Inspector (GD)/Inspector (GD) including the period of basic training"}
+  }
+}

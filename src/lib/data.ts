@@ -1,0 +1,107 @@
+import site from '../../config/site.json';
+
+export interface Evidence { quote: string; page?: number | null; source_url: string }
+export interface Exam {
+  id: string;
+  org: { name: string; short: string; official_site: string };
+  title_en: string;
+  title_hi?: string | null;
+  notice_no?: string | null;
+  level: string;
+  qualification_tags: string[];
+  total_vacancies?: number | null;
+  posts: { name: string; vacancies?: number | null; eligibility?: string | null; pay_level?: string | null; age_note?: string | null }[];
+  dates: Record<string, string | null | undefined>;
+  fee: { category: string; amount_inr: number }[];
+  age: { min?: number | null; max?: number | null; as_on?: string | null; dob_from?: string | null; dob_to?: string | null; relaxation_note?: string | null };
+  selection_stages: string[];
+  links: { notification_pdf?: string | null; notification_pdf_hi?: string | null; apply?: string | null; official_page?: string | null; official_site: string };
+  evidence: Record<string, Evidence>;
+  status: string;
+  first_published: string;
+  last_verified: string;
+  corrections: { date: string; note: string }[];
+  fee_note?: string | null;
+  caveats: string[];
+  partial: boolean;
+  editorial_notes: string[];
+  review: { reviewer: string; status: string; reviewed_at?: string | null; extractor: string; source_sha256: string };
+}
+
+export const SITE = site;
+export const TYPES = [
+  { slug: 'jobs', label: 'Jobs', blurb: 'Recruitment and entry-exam notifications from central bodies, each linked to the official notice.' },
+  { slug: 'admit-cards', label: 'Admit Cards', blurb: 'Admit card releases, linked to the official download page.' },
+  { slug: 'results', label: 'Results', blurb: 'Result announcements, linked to the official result notice.' },
+  { slug: 'answer-keys', label: 'Answer Keys', blurb: 'Provisional and final answer keys, linked to the official notice.' },
+  { slug: 'syllabus', label: 'Syllabus', blurb: 'Exam syllabus and scheme documents, linked to the official source.' },
+  { slug: 'admissions', label: 'Admissions', blurb: 'Admission notifications, linked to the official source.' },
+] as const;
+
+const raw = import.meta.glob('../../data/exams/*.json', { eager: true, import: 'default' }) as Record<string, Exam>;
+
+function check(e: Exam, file: string) {
+  const need = ['id', 'title_en', 'org', 'links', 'last_verified', 'first_published', 'review'] as const;
+  for (const k of need) if (!(e as any)[k]) throw new Error(`${file}: missing ${k}`);
+  if (!e.links.official_site || !(e.links.notification_pdf || e.links.official_page)) throw new Error(`${file}: official link missing`);
+  if (!/^[a-z0-9-]+$/.test(e.id)) throw new Error(`${file}: bad id`);
+}
+
+/** Build date. BUILD_DATE=YYYY-MM-DD overrides for reproducible builds. */
+export const buildDate: Date = process.env.BUILD_DATE ? new Date(process.env.BUILD_DATE + 'T00:00:00+05:30') : new Date();
+
+export const DAY = 86400000;
+/** Calendar day in India (IST) as a UTC-midnight timestamp, for day differences. */
+function istDay(d: Date): number {
+  const ist = new Date(d.getTime() + 5.5 * 3600000);
+  return Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
+}
+export function daysUntil(iso: string): number {
+  const [y, m, d] = iso.split('-').map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - istDay(buildDate)) / DAY);
+}
+
+export type Chip = { kind: 'open' | 'soon' | 'closed' | 'released' | 'unknown'; text: string };
+export function statusChip(e: Exam): Chip {
+  const end = e.dates.apply_end;
+  if (end) {
+    const n = daysUntil(end);
+    if (n < 0) return { kind: 'closed', text: 'Closed' };
+    if (n === 0) return { kind: 'soon', text: 'Closes today' };
+    if (n <= 7) return { kind: 'soon', text: `Closes in ${n} day${n === 1 ? '' : 's'}` };
+    return { kind: 'open', text: 'Open' };
+  }
+  if (e.dates.notification) return { kind: 'released', text: 'Released' };
+  return { kind: 'unknown', text: 'Details pending' };
+}
+export const isOpen = (e: Exam) => !!e.dates.apply_end && daysUntil(e.dates.apply_end) >= 0;
+
+export const exams: Exam[] = Object.entries(raw)
+  .map(([f, e]) => { check(e, f); return e; })
+  .sort((a, b) => b.first_published.localeCompare(a.first_published) || a.id.localeCompare(b.id));
+
+export const examBySlug = (id: string) => exams.find((e) => e.id === id);
+export const byType = (_slug: string) => (_slug === 'jobs' ? exams : []);
+
+export function closingSoon(limit = 5): Exam[] {
+  return exams.filter(isOpen).sort((a, b) => a.dates.apply_end!.localeCompare(b.dates.apply_end!)).slice(0, limit);
+}
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export function fmtDate(iso?: string | null): string {
+  if (!iso) return 'Not stated';
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+export const isoDate = (iso: string) => iso.slice(0, 10);
+
+export function collections(kind: 'org' | 'qualification', min = 3) {
+  const map = new Map<string, Exam[]>();
+  for (const e of exams) {
+    const keys = kind === 'org' ? [e.org.short.toLowerCase()] : e.qualification_tags;
+    for (const k of keys) map.set(k, [...(map.get(k) ?? []), e]);
+  }
+  return [...map.entries()].filter(([, v]) => v.length >= min).map(([key, list]) => ({ key, list }));
+}
+
+export const LATEST_VERIFIED = exams.reduce((m, e) => (e.last_verified > m ? e.last_verified : m), '');

@@ -1,0 +1,51 @@
+{
+  "candidate": {
+    "source_id": "upsc-active",
+    "url": "https://upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+    "found_at": "2026-12-11T02:16:55.490906+00:00"
+  },
+  "record": {
+    "id": "upsc-indian-forest-service-main-exam-2026",
+    "org": {
+      "name": "Union Public Service Commission",
+      "short": "UPSC",
+      "official_site": "https://upsc.gov.in"
+    },
+    "title_en": "Indian Forest Service (Main) Examination, 2026",
+    "notice_no": null,
+    "level": "central",
+    "qualification_tags": [],
+    "total_vacancies": null,
+    "posts": [],
+    "dates": {},
+    "fee": [],
+    "fee_note": null,
+    "age": {},
+    "selection_stages": [],
+    "links": {
+      "notification_pdf": "https://www.upsc.gov.in/uploads/2026/11/QP-IFSM-26-AGRICULTURAL-ENGINEERING-PAPER-I-301126.pdf",
+      "notification_pdf_hi": "https://www.upsc.gov.in/uploads/2026/09/TT-IFSM-26-Hindi-170926.pdf",
+      "apply": "https://upsconline.nic.in/",
+      "official_page": "https://upsc.gov.in/active-examinations/indian-forest-service-main-examination-2026/",
+      "official_site": "https://upsc.gov.in"
+    },
+    "evidence": {},
+    "status": "upcoming",
+    "first_published": "2026-12-11T02:16:55Z",
+    "last_verified": "2026-12-11T02:16:55Z",
+    "partial": true,
+    "review": {
+      "reviewer": "unreviewed",
+      "status": "pending",
+      "extractor": "rules-fallback",
+      "source_sha256": "8d06345f5e50a277c82ba03e736d2f2535971fd7309bb707225b70918048d4a3"
+    }
+  },
+  "validation": [],
+  "flags": [],
+  "notes": [
+    "The PDF file name does not look like a notification; check it is the right document.",
+    "PDF has no text layer (needs_ocr); queued for manual entry.",
+    "GEMINI_API_KEY not set or LLM disabled: used rule-based fallback extractor (design.md section 5)."
+  ]
+}

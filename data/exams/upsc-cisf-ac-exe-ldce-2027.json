@@ -1,0 +1,144 @@
+{
+  "id": "upsc-cisf-ac-exe-ldce-2027",
+  "org": {
+    "name": "Union Public Service Commission",
+    "short": "UPSC",
+    "official_site": "https://upsc.gov.in"
+  },
+  "title_en": "CISF Assistant Commandants (Executive) Limited Departmental Competitive Examination, 2027",
+  "level": "central",
+  "qualification_tags": [
+    "graduate"
+  ],
+  "total_vacancies": 7,
+  "posts": [
+    {
+      "name": "Assistant Commandant (Executive), Central Industrial Security Force",
+      "vacancies": 7,
+      "eligibility": "Graduation from a recognized University.",
+      "age_note": "A candidate must not have attained the age of 35 years on the 01st August, 2027 i.e. he/she must have been born not earlier than 02nd August, 1992."
+    }
+  ],
+  "dates": {
+    "notification": "2026-11-25",
+    "apply_start": "2026-11-25",
+    "apply_end": "2026-12-15",
+    "exam": "2027-03-14",
+    "receipt_last": "2027-01-01"
+  },
+  "fee": [],
+  "caveats": [
+    "The Examination is restricted to only certain categories of Departmental candidates of CISF.",
+    "The final selection of the candidates will be subject to the final outcome of the Writ Petition (Civil) No. 5877/2022 filed by Diwakar Pande & Ors. Vs. Ministry of Home Affairs & Ors. in the High Court of Delhi at New Delhi.",
+    "The candidates should have completed four (04) years of regular service as on 01st January of the year of the exam in the rank of Sub. Inspector (GD)/Inspector (GD) including the period of basic training"
+  ],
+  "age": {
+    "max": 35,
+    "as_on": "2027-08-01",
+    "dob_from": "1992-08-02",
+    "relaxation_note": "However, the upper age limit prescribed above shall be relaxable up to a maximum of five years if a candidate belongs to a Schedule Caste or a Schedule Tribe."
+  },
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf",
+    "notification_pdf_hi": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Hindi-251126.pdf",
+    "apply": "https://upsconline.nic.in/",
+    "official_page": "https://upsc.gov.in/active-examinations/cisf-acexe-ldce-2027/",
+    "official_site": "https://upsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Date of Notification of Examination 25.11.2026",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "dates.apply_end": {
+      "quote": "Last date for filling up of Application 15.12.2026",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "dates.exam": {
+      "quote": "Date of Examination 14.03.2027",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "dates.apply_start": {
+      "quote": "application window i.e from 25.11.2026 to 15.12.2026",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "total_vacancies": {
+      "quote": "tentative number of vacancies to be filled on the basis of the Examination will be 07 (General-06, SC-01, ST-00)",
+      "page": 3,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "age.dob_from": {
+      "quote": "born not earlier than 02nd August, 1992",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "age.max": {
+      "quote": "must not have attained the age of 35 years on the 01st August, 2027",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "age.as_on": {
+      "quote": "must not have attained the age of 35 years on the 01st August, 2027",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "dates.receipt_last": {
+      "quote": "to the Commission on or before 01.01.2027",
+      "page": 4,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "posts.0.vacancies": {
+      "quote": "will be 07 (General-06, SC-01, ST-00)",
+      "page": 3,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "posts.0.eligibility": {
+      "quote": "The Educational Qualification for appearing in the Limited Departmental Competitive Examination will be a Graduation from a recognized University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "posts.0.age_note": {
+      "quote": "A candidate must not have attained the age of 35 years on the 01st August, 2027 i.e. he/she must have been born not earlier than 02nd August, 1992.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "age.relaxation_note": {
+      "quote": "However, the upper age limit prescribed above shall be relaxable up to a maximum of five years if a candidate belongs to a Schedule Caste or a Schedule Tribe.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "caveats.0": {
+      "quote": "The Examination is restricted to only certain categories of Departmental candidates of CISF.",
+      "page": 3,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "caveats.1": {
+      "quote": "The final selection of the candidates will be subject to the final outcome of the Writ Petition (Civil) No. 5877/2022 filed by Diwakar Pande & Ors. Vs. Ministry of Home Affairs & Ors. in the High Court of Delhi at New Delhi.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    },
+    "caveats.2": {
+      "quote": "The candidates should have completed four (04) years of regular service as on 01st January of the year of the exam in the rank of Sub. Inspector (GD)/Inspector (GD) including the period of basic training",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CISF-AC-EXE-LDCE-2027-Engl-251126.pdf"
+    }
+  },
+  "status": "open",
+  "first_published": "2026-12-10T17:31:26Z",
+  "last_verified": "2026-12-10T17:34:00Z",
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "Build agent (seed). Owner review pending.",
+    "status": "seed-checked-against-source",
+    "reviewed_at": "2026-12-10T17:34:00Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "04247310b2bec5aa826ef9fdda598cd4af040351b925c74919452707c53aecea"
+  }
+}

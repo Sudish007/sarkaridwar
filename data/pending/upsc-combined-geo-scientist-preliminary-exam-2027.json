@@ -1,0 +1,85 @@
+{
+  "candidate": {
+    "source_id": "upsc-active",
+    "url": "https://upsc.gov.in/active-examinations/combined-geo-scientist-preliminary-examination-2027-2/",
+    "found_at": "2026-12-11T02:16:45.055349+00:00"
+  },
+  "record": {
+    "id": "upsc-combined-geo-scientist-preliminary-exam-2027",
+    "org": {
+      "name": "Union Public Service Commission",
+      "short": "UPSC",
+      "official_site": "https://upsc.gov.in"
+    },
+    "title_en": "Combined Geo-Scientist (Preliminary) Examination, 2027",
+    "notice_no": "01/2027-GEOL",
+    "level": "central",
+    "qualification_tags": [],
+    "total_vacancies": null,
+    "posts": [],
+    "dates": {
+      "notification": "2026-09-02",
+      "apply_end": "2026-09-22",
+      "apply_start": "2026-09-02",
+      "exam": "2027-01-10"
+    },
+    "fee": [
+      {
+        "category": "Fee payable by candidates who are not exempt (see notice)",
+        "amount_inr": 200
+      }
+    ],
+    "fee_note": null,
+    "age": {},
+    "selection_stages": [],
+    "links": {
+      "notification_pdf": "https://www.upsc.gov.in/uploads/2026/08/Notif-CGSPE-2027-Engl-020926.pdf",
+      "notification_pdf_hi": "https://www.upsc.gov.in/uploads/2026/08/Notif-CGSPE-2027-Hindi-020926.pdf",
+      "apply": "https://upsconline.nic.in/",
+      "official_page": "https://upsc.gov.in/active-examinations/combined-geo-scientist-preliminary-examination-2027-2/",
+      "official_site": "https://upsc.gov.in"
+    },
+    "evidence": {
+      "dates.notification": {
+        "quote": "Date of Notification of Examination 02.09.2026",
+        "page": 1,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/08/Notif-CGSPE-2027-Engl-020926.pdf"
+      },
+      "dates.apply_end": {
+        "quote": "Last date for filling up of Application 22.09.2026",
+        "page": 1,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/08/Notif-CGSPE-2027-Engl-020926.pdf"
+      },
+      "dates.apply_start": {
+        "quote": "application window i.e. from 02.09.2026 to 22.09.2026",
+        "page": 4,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/08/Notif-CGSPE-2027-Engl-020926.pdf"
+      },
+      "fee.0": {
+        "quote": "fee of Rs. 200/-",
+        "page": 14,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/08/Notif-CGSPE-2027-Engl-020926.pdf"
+      },
+      "dates.exam": {
+        "quote": "Date of Commencement of Examination 10 Jan 2027",
+        "page": null,
+        "source_url": "https://upsc.gov.in/active-examinations/combined-geo-scientist-preliminary-examination-2027-2/"
+      }
+    },
+    "status": "closed",
+    "first_published": "2026-12-11T02:16:45Z",
+    "last_verified": "2026-12-11T02:16:45Z",
+    "partial": false,
+    "review": {
+      "reviewer": "unreviewed",
+      "status": "pending",
+      "extractor": "rules-fallback",
+      "source_sha256": "cc302a9998bc12ea65e03f64feed5b71b7cdbbe82711ee296875a81c7127f277"
+    }
+  },
+  "validation": [],
+  "flags": [],
+  "notes": [
+    "GEMINI_API_KEY not set or LLM disabled: used rule-based fallback extractor (design.md section 5)."
+  ]
+}

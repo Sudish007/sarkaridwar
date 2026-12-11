@@ -1,0 +1,8 @@
+{
+  "name": "SetuJobs",
+  "tagline": "Official notifications, checked and dated.",
+  "url": "https://setujobs.pages.dev",
+  "locale": "en-IN",
+  "ads": { "enabled": false, "client": "", "slots": {} },
+  "analytics": { "cloudflareToken": "" }
+}

@@ -1,0 +1,75 @@
+"""CLI: python -m pipeline <run|amend|publish|check|status|verify>"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+
+from . import budget, publish as pub, runner
+from .extract import FatalAuth
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="pipeline")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run", help="monitor sources and queue candidates in data/pending")
+    r.add_argument("--only")
+    r.add_argument("--match", help="regex on candidate URL")
+    r.add_argument("--max", type=int)
+    r.add_argument("--no-llm", action="store_true")
+    r.add_argument("--delay", type=float, default=3.0)
+    a = sub.add_parser("amend")
+    a.add_argument("id")
+    a.add_argument("patch")
+    a.add_argument("--who", required=True)
+    p = sub.add_parser("publish")
+    p.add_argument("id")
+    p.add_argument("--reviewer", required=True)
+    p.add_argument("--status", default="approved", choices=["approved", "seed-checked-against-source"])
+    sub.add_parser("check")
+    sub.add_parser("status")
+    v = sub.add_parser("verify", help="re-fetch sources of published exams and report changed hashes")
+    v.add_argument("--delay", type=float, default=3.0)
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+
+    if args.cmd == "run":
+        try:
+            summary = runner.run(args.only, args.match, args.max, args.no_llm, args.delay)
+        except FatalAuth as e:
+            logging.error("fatal auth error: %s", e)
+            return 2  # job fails so GitHub emails the owner
+        print(json.dumps(summary, indent=2))
+        if summary["budget_exhausted"]:
+            logging.warning("budget exhausted; fallback extractor used for the rest of the run")
+        return 0  # a transient failure or exhausted budget is never a red build
+    if args.cmd == "amend":
+        probs = pub.amend(args.id, args.patch, args.who)
+        print("problems:" if probs else "ok, no problems")
+        for x in probs:
+            print(" -", x)
+        return 1 if probs else 0
+    if args.cmd == "publish":
+        pub.publish(args.id, args.reviewer, args.status)
+        print("published", args.id)
+        return 0
+    if args.cmd == "check":
+        errs = pub.check_all()
+        for e in errs:
+            print("ERROR", e)
+        print("check:", "FAILED" if errs else "ok")
+        return 1 if errs else 0
+    if args.cmd == "status":
+        cfg = budget.load_config()
+        for m in cfg["models"]:
+            print(f"{m}: used {budget.used_today(m)} of {budget.allowed_calls(m, cfg)} allowed today")
+        return 0
+    if args.cmd == "verify":
+        from .verify import verify_all
+        return verify_all(args.delay)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

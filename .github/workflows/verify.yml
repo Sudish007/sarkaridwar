@@ -1,0 +1,39 @@
+name: verify
+# Daily: re-fetch the official source of every published exam, report changed hashes (possible corrigendum),
+# then rebuild so status chips ("Closes in N days", "Closed") are recalculated.
+on:
+  schedule:
+    - cron: "40 20 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r pipeline/requirements.txt
+      - name: Re-fetch sources and compare hashes
+        run: python -m pipeline verify | tee verify.json
+      - name: Open an issue if any source changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          r = json.load(open("data/state/verify-report.json"))
+          if r["changed"]:
+              body = "Source files changed (possible corrigendum or date extension):\n" + "\n".join(f"- {c['id']}: {c['url']}" for c in r["changed"])
+              subprocess.run(["gh", "issue", "create", "--title", "Possible change in an official notice", "--body", body], check=False)
+          PY
+      - name: Trigger rebuild
+        run: gh workflow run deploy.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

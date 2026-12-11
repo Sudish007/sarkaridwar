@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import AdLoader from '../components/AdLoader.astro';
+import { SITE, LATEST_VERIFIED, fmtDate } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  jsonld?: unknown[];
+  ogType?: 'website' | 'article';
+  modified?: string;
+  searchable?: boolean;
+}
+const { title, description, path, noindex = false, jsonld = [], ogType = 'website', modified, searchable = true } = Astro.props;
+const canonical = new URL(path, SITE.url).toString();
+const fullTitle = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const nav = [
+  { href: '/jobs/', label: 'Jobs' }, { href: '/admit-cards/', label: 'Admit Cards' }, { href: '/results/', label: 'Results' },
+  { href: '/answer-keys/', label: 'Answer Keys' }, { href: '/syllabus/', label: 'Syllabus' }, { href: '/admissions/', label: 'Admissions' },
+];
+const cur = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} jobs feed`} href="/feed/jobs.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {} })();
+    </script>
+    {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>Setu<span>Jobs</span></a>
+        <nav class="primary" aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={cur.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a href="/search/" aria-current={cur.startsWith('/search/') ? 'page' : undefined}>Search</a>
+          <button class="btn-ghost" type="button" id="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </nav>
+      </div>
+    </header>
+    <main id="main" data-pagefind-body={searchable ? '' : undefined}>
+      <div class="wrap"><slot /></div>
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/how-we-verify/">How we verify</a></li>
+          <li><a href="/corrections/">Corrections</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/disclaimer/">Disclaimer</a></li>
+          <li><a href="/feed/jobs.xml">RSS</a></li>
+        </ul>
+        <p>{SITE.name} is an independent site. It is not a government website and is not affiliated with any government body. Always apply through the official link given on each page.</p>
+        {LATEST_VERIFIED && <p>Site data last verified: <time datetime={LATEST_VERIFIED}>{fmtDate(LATEST_VERIFIED)}</time>.</p>}
+      </div>
+    </footer>
+    <script is:inline>
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var d = document.documentElement, cur = d.dataset.theme;
+        if (!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var next = cur === 'dark' ? 'light' : 'dark';
+        d.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    </script>
+    <AdLoader />
+  </body>
+</html>

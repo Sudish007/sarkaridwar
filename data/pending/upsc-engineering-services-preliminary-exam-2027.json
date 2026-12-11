@@ -1,0 +1,85 @@
+{
+  "candidate": {
+    "source_id": "upsc-active",
+    "url": "https://upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+    "found_at": "2026-12-11T02:16:53.198344+00:00"
+  },
+  "record": {
+    "id": "upsc-engineering-services-preliminary-exam-2027",
+    "org": {
+      "name": "Union Public Service Commission",
+      "short": "UPSC",
+      "official_site": "https://upsc.gov.in"
+    },
+    "title_en": "Engineering Services (Preliminary) Examination, 2027",
+    "notice_no": "02/2027-ENGG",
+    "level": "central",
+    "qualification_tags": [],
+    "total_vacancies": null,
+    "posts": [],
+    "dates": {
+      "notification": "2026-09-16",
+      "apply_end": "2026-10-06",
+      "apply_start": "2026-09-16",
+      "exam": "2027-01-31"
+    },
+    "fee": [
+      {
+        "category": "Fee payable by candidates who are not exempt (see notice)",
+        "amount_inr": 200
+      }
+    ],
+    "fee_note": null,
+    "age": {},
+    "selection_stages": [],
+    "links": {
+      "notification_pdf": "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf",
+      "notification_pdf_hi": "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Hindi-160926.pdf",
+      "apply": "https://upsconline.nic.in/",
+      "official_page": "https://upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/",
+      "official_site": "https://upsc.gov.in"
+    },
+    "evidence": {
+      "dates.notification": {
+        "quote": "Date of Notification of Examination 16.09.2026",
+        "page": 1,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf"
+      },
+      "dates.apply_end": {
+        "quote": "Last date for filling up of Application 06.10.2026",
+        "page": 1,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf"
+      },
+      "dates.apply_start": {
+        "quote": "application window i.e. from 16.09.2026 to 06.10.2026",
+        "page": 4,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf"
+      },
+      "fee.0": {
+        "quote": "fee of Rs. 200/-",
+        "page": 17,
+        "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-ESEP-2027-Engl-160926.pdf"
+      },
+      "dates.exam": {
+        "quote": "Date of Commencement of Examination 31 Jan 2027",
+        "page": null,
+        "source_url": "https://upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2027/"
+      }
+    },
+    "status": "closed",
+    "first_published": "2026-12-11T02:16:53Z",
+    "last_verified": "2026-12-11T02:16:53Z",
+    "partial": false,
+    "review": {
+      "reviewer": "unreviewed",
+      "status": "pending",
+      "extractor": "rules-fallback",
+      "source_sha256": "21ac2a089af079ab4f30c29d26c00e3eb8cd9979ca4d79e2b7cb75595dd94726"
+    }
+  },
+  "validation": [],
+  "flags": [],
+  "notes": [
+    "GEMINI_API_KEY not set or LLM disabled: used rule-based fallback extractor (design.md section 5)."
+  ]
+}

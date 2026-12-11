@@ -1,0 +1,42 @@
+{
+  "level": "defence",
+  "qualification_tags": ["12th"],
+  "posts": [
+    {"name": "Army wing, National Defence Academy", "vacancies": 208, "eligibility": "12th Class pass of the 10+2 pattern of School Education or equivalent examination conducted by a State Education Board or a University."},
+    {"name": "Navy wing, National Defence Academy (Executive branch)", "vacancies": 42, "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    {"name": "Air Force wing, National Defence Academy: Flying", "vacancies": 92, "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    {"name": "Air Force wing, National Defence Academy: Ground Duties (Technical)", "vacancies": 18, "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    {"name": "Air Force wing, National Defence Academy: Ground Duties (Non-Technical)", "vacancies": 10, "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    {"name": "Naval Academy (10+2 Cadet Entry Scheme, Executive branch)", "vacancies": 24, "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."}
+  ],
+  "fee_note": "All female candidates and candidates belonging to Scheduled Castes/Scheduled Tribes and those specified in Note 2 below are not required to pay any fee.",
+  "age": {"relaxation_note": "Only unmarried male/female candidates born not earlier than 01st July, 2008 and not later than 01st July, 2011 are eligible."},
+  "selection_stages": [
+    "Written examination conducted by the Union Public Service Commission",
+    "Intelligence and personality test by the Services Selection Board"
+  ],
+  "caveats": [
+    "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission.",
+    "Vacancies are provisional and may be changed depending on the availability of training capacity of National Defence Academy and Indian Naval Academy."
+  ],
+  "evidence": {
+    "posts.0.vacancies": {"quote": "Army 198 10 208"},
+    "posts.0.eligibility": {"quote": "12th Class pass of the 10+2 pattern of School Education or equivalent examination conducted by a State Education Board or a University."},
+    "posts.1.vacancies": {"quote": "208 42 Navy 37 05"},
+    "posts.1.eligibility": {"quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    "posts.2.vacancies": {"quote": "(i) Flying 90 02 92"},
+    "posts.2.eligibility": {"quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    "posts.3.vacancies": {"quote": "(ii) Ground Duties (Tech) 16 02 18"},
+    "posts.3.eligibility": {"quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    "posts.4.vacancies": {"quote": "(iii) Ground Duties (Non-Tech) 08 02 10"},
+    "posts.4.eligibility": {"quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    "posts.5.vacancies": {"quote": "10 24 Naval Academy (10+2 Cadet Entry Scheme) 21 03"},
+    "posts.5.eligibility": {"quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."},
+    "fee_note": {"quote": "All female candidates and candidates belonging to Scheduled Castes/Scheduled Tribes and those specified in Note 2 below are not required to pay any fee."},
+    "age.relaxation_note": {"quote": "Only unmarried male/female candidates born not earlier than 01st July, 2008 and not later than 01st July, 2011 are eligible."},
+    "selection_stages": {"quote": "Admission to the above courses will be made on the basis of results of the written examination to be conducted by the Commission followed by intelligence and personality test by the Services Selection Board"},
+    "caveats.0": {"quote": "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission."},
+    "caveats.1": {"quote": "Vacancies are provisional and may be changed depending on the availability of training capacity of National Defence Academy and Indian Naval Academy."}
+  },
+  "editorial_notes": []
+}

@@ -1,0 +1,10 @@
+# Hosts that official links may point to (design.md section 4).
+# Anything else fails validation and must be added here by a human.
+suffixes:
+  - .gov.in
+  - .nic.in
+  - .ac.in
+exact_hosts:
+  - ibps.in
+  - www.ibps.in
+  - ibpsreg.ibps.in

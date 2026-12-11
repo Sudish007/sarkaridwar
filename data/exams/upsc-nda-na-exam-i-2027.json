@@ -1,0 +1,220 @@
+{
+  "id": "upsc-nda-na-exam-i-2027",
+  "org": {
+    "name": "Union Public Service Commission",
+    "short": "UPSC",
+    "official_site": "https://upsc.gov.in"
+  },
+  "title_en": "National Defence Academy and Naval Academy Examination (I), 2027",
+  "notice_no": "3/2027 NDA- I",
+  "level": "defence",
+  "qualification_tags": [
+    "12th"
+  ],
+  "total_vacancies": 394,
+  "posts": [
+    {
+      "name": "Army wing, National Defence Academy",
+      "vacancies": 208,
+      "eligibility": "12th Class pass of the 10+2 pattern of School Education or equivalent examination conducted by a State Education Board or a University."
+    },
+    {
+      "name": "Navy wing, National Defence Academy (Executive branch)",
+      "vacancies": 42,
+      "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."
+    },
+    {
+      "name": "Air Force wing, National Defence Academy: Flying",
+      "vacancies": 92,
+      "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."
+    },
+    {
+      "name": "Air Force wing, National Defence Academy: Ground Duties (Technical)",
+      "vacancies": 18,
+      "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."
+    },
+    {
+      "name": "Air Force wing, National Defence Academy: Ground Duties (Non-Technical)",
+      "vacancies": 10,
+      "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."
+    },
+    {
+      "name": "Naval Academy (10+2 Cadet Entry Scheme, Executive branch)",
+      "vacancies": 24,
+      "eligibility": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University."
+    }
+  ],
+  "dates": {
+    "notification": "2026-12-02",
+    "apply_start": "2026-12-02",
+    "apply_end": "2026-12-22",
+    "exam": "2027-04-11"
+  },
+  "fee": [
+    {
+      "category": "Fee payable by candidates who are not exempt (see notice)",
+      "amount_inr": 100
+    }
+  ],
+  "fee_note": "All female candidates and candidates belonging to Scheduled Castes/Scheduled Tribes and those specified in Note 2 below are not required to pay any fee.",
+  "caveats": [
+    "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission.",
+    "Vacancies are provisional and may be changed depending on the availability of training capacity of National Defence Academy and Indian Naval Academy."
+  ],
+  "age": {
+    "dob_from": "2008-07-01",
+    "dob_to": "2011-07-01",
+    "relaxation_note": "Only unmarried male/female candidates born not earlier than 01st July, 2008 and not later than 01st July, 2011 are eligible."
+  },
+  "selection_stages": [
+    "Written examination conducted by the Union Public Service Commission",
+    "Intelligence and personality test by the Services Selection Board"
+  ],
+  "links": {
+    "notification_pdf": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+    "notification_pdf_hi": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Hindi-02122027.pdf",
+    "apply": "https://upsconline.nic.in/",
+    "official_page": "https://upsc.gov.in/active-examinations/national-defence-academy-and-naval-academy-examination-i-2027/",
+    "official_site": "https://upsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Date of Notification of Examination 02.12.2026",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "dates.apply_end": {
+      "quote": "Last date for filling up of Application 22.12.2026",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "dates.exam": {
+      "quote": "Date of Examination 11.04.2027",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "dates.apply_start": {
+      "quote": "application window i.e. from 02.12.2026 to 22.12.2026",
+      "page": 4,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "fee.0": {
+      "quote": "fee of Rs. 100/-",
+      "page": 9,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "total_vacancies": {
+      "quote": "Total 370 24 394",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "age.dob_from": {
+      "quote": "born not earlier than 01st July, 2008",
+      "page": 7,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "age.dob_to": {
+      "quote": "not later than 01st July, 2011",
+      "page": 7,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.0.vacancies": {
+      "quote": "Army 198 10 208",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.0.eligibility": {
+      "quote": "12th Class pass of the 10+2 pattern of School Education or equivalent examination conducted by a State Education Board or a University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.1.vacancies": {
+      "quote": "208 42 Navy 37 05",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.1.eligibility": {
+      "quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.2.vacancies": {
+      "quote": "(i) Flying 90 02 92",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.2.eligibility": {
+      "quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.3.vacancies": {
+      "quote": "(ii) Ground Duties (Tech) 16 02 18",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.3.eligibility": {
+      "quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.4.vacancies": {
+      "quote": "(iii) Ground Duties (Non-Tech) 08 02 10",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.4.eligibility": {
+      "quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.5.vacancies": {
+      "quote": "10 24 Naval Academy (10+2 Cadet Entry Scheme) 21 03",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "posts.5.eligibility": {
+      "quote": "12th Class pass with Physics, Chemistry and Mathematics of the 10+2 pattern of School Education or equivalent conducted by a State Education Board or a University.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "fee_note": {
+      "quote": "All female candidates and candidates belonging to Scheduled Castes/Scheduled Tribes and those specified in Note 2 below are not required to pay any fee.",
+      "page": 10,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "age.relaxation_note": {
+      "quote": "Only unmarried male/female candidates born not earlier than 01st July, 2008 and not later than 01st July, 2011 are eligible.",
+      "page": 7,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "selection_stages": {
+      "quote": "Admission to the above courses will be made on the basis of results of the written examination to be conducted by the Commission followed by intelligence and personality test by the Services Selection Board",
+      "page": 6,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "caveats.0": {
+      "quote": "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission.",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    },
+    "caveats.1": {
+      "quote": "Vacancies are provisional and may be changed depending on the availability of training capacity of National Defence Academy and Indian Naval Academy.",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf"
+    }
+  },
+  "status": "open",
+  "first_published": "2026-12-10T17:32:03Z",
+  "last_verified": "2026-12-10T17:33:57Z",
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "Build agent (seed). Owner review pending.",
+    "status": "seed-checked-against-source",
+    "reviewed_at": "2026-12-10T17:33:57Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "6afd06e833c9482eb091cbf9aa856410db8a34d7bb9c78dba4daf3c6b6324698"
+  }
+}

@@ -1,0 +1,198 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, type Exam } from '../../lib/data';
+import { answerBlock, faq } from '../../lib/answer';
+import { examGraph } from '../../lib/jsonld';
+
+export function getStaticPaths() {
+  return exams.map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props as { e: Exam };
+const chip = statusChip(e);
+const answer = answerBlock(e);
+const questions = faq(e);
+const path = `/exams/${e.id}/`;
+const evId = (p: string) => 'ev-' + p.replace(/\./g, '-');
+const src = (p: string) => (e.evidence[p] ? `#${evId(p)}` : null);
+const evPdf = (p: string) => {
+  const ev = e.evidence[p];
+  return ev?.page && ev.source_url.endsWith('.pdf') ? `${ev.source_url}#page=${ev.page}` : null;
+};
+
+const D = e.dates;
+const steps: { label: string; date: string | null | undefined; key: string }[] = [
+  { label: 'Notification published', date: D.notification, key: 'dates.notification' },
+  { label: 'Online applications open', date: D.apply_start, key: 'dates.apply_start' },
+  { label: 'Last date to apply online', date: D.apply_end, key: 'dates.apply_end' },
+  ...(D.receipt_last ? [{ label: 'Last date for hard copy to reach the Commission', date: D.receipt_last, key: 'dates.receipt_last' }] : []),
+  { label: 'Examination', date: D.exam, key: 'dates.exam' },
+  { label: 'Admit card', date: D.admit_card, key: 'dates.admit_card' },
+  { label: 'Result', date: D.result, key: 'dates.result' },
+];
+const nextIdx = steps.findIndex((s) => s.date && daysUntil(s.date) >= 0);
+
+const fmtAge = () => {
+  const a = e.age;
+  const bits: string[] = [];
+  if (a.max != null) bits.push(`Maximum ${a.max} years${a.as_on ? ` as on ${fmtDate(a.as_on)}` : ''}`);
+  if (a.dob_from && a.dob_to) bits.push(`Born between ${fmtDate(a.dob_from)} and ${fmtDate(a.dob_to)} (both dates included)`);
+  else if (a.dob_from) bits.push(`Born on or after ${fmtDate(a.dob_from)}`);
+  return bits.join('. ');
+};
+const ageKey = e.evidence['age.max'] ? 'age.max' : e.evidence['age.dob_from'] ? 'age.dob_from' : null;
+const rows: { th: string; td: string; key?: string | null; note?: string | null }[] = [];
+if (e.notice_no && e.notice_no !== 'NA') rows.push({ th: 'Notice number', td: e.notice_no });
+rows.push({ th: 'Notification date', td: fmtDate(D.notification), key: 'dates.notification' });
+rows.push({ th: 'Applications open', td: fmtDate(D.apply_start), key: 'dates.apply_start' });
+rows.push({ th: 'Last date to apply', td: D.apply_end ? `${fmtDate(D.apply_end)}${e.evidence['dates.apply_end'] ? '' : ''}` : 'Not stated', key: 'dates.apply_end' });
+rows.push({ th: 'Exam date', td: fmtDate(D.exam), key: 'dates.exam', note: 'The notice allows the Commission to change this date.' });
+rows.push({ th: 'Application fee', td: e.fee.length ? e.fee.map((f) => `Rs. ${f.amount_inr}`).join(', ') : 'Not stated in the notification', key: e.fee.length ? 'fee.0' : null, note: e.fee_note });
+rows.push({ th: 'Age limit', td: fmtAge() || 'See posts below or the notification', key: ageKey, note: e.age.relaxation_note });
+rows.push({ th: 'Total vacancies', td: e.total_vacancies != null ? String(e.total_vacancies) : 'Not stated in the notification', key: e.total_vacancies != null ? 'total_vacancies' : null });
+const stagesRow = e.selection_stages.length ? e.selection_stages : null;
+const ld = examGraph(e);
+---
+<Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/jobs/">Jobs</a> / {e.org.short}</nav>
+  <article>
+    <h1>{e.title_en}</h1>
+    <p class="meta">
+      <span class={`chip ${chip.kind}`}>{chip.text}</span>
+      <span class="verified">Last verified: <time datetime={isoDate(e.last_verified)}>{fmtDate(e.last_verified)}</time></span>
+    </p>
+    <p class="meta">Published by {e.org.name}. Status is calculated when this page is built ({fmtDate(buildDate.toISOString())}); always confirm on the official site.</p>
+    <div class="actions">
+      <a class="btn" href={e.links.notification_pdf ?? e.links.official_page} rel="noopener" target="_blank">Official notification (PDF)</a>
+      {e.links.apply && <a class="btn secondary" href={e.links.apply} rel="noopener" target="_blank">Apply on official portal</a>}
+      {e.links.official_page && <a class="btn secondary" href={e.links.official_page} rel="noopener" target="_blank">Official page</a>}
+    </div>
+
+    <div class="answer"><p>{answer}</p></div>
+
+    {e.partial && <p class="notice">Details have not been fully extracted yet. See the official notice for the full information.</p>}
+
+    <h2>Timeline</h2>
+    <ol class="timeline">
+      {steps.map((s, i) => (
+        <li class={s.date && daysUntil(s.date) < 0 ? 'done' : i === nextIdx ? 'next' : ''}>
+          <b>{s.label}</b>
+          {s.date ? <time datetime={s.date}>{fmtDate(s.date)}</time> : <span class="meta">Not announced</span>}
+          {s.date && src(s.key) && <> <a class="src" href={src(s.key)!}>source</a></>}
+        </li>
+      ))}
+    </ol>
+
+    <AdSlot id="after-timeline" />
+
+    <h2>Key facts</h2>
+    <table class="stack">
+      <caption>Key facts for {e.title_en}, from the official notification</caption>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.th}</th>
+            <td>
+              {r.td}
+              {r.key && src(r.key) && <> <a class="src" href={src(r.key)!}>source</a></>}
+              {r.note && <div class="meta">{r.note}</div>}
+            </td>
+          </tr>
+        ))}
+        {stagesRow && (
+          <tr><th scope="row">Selection stages</th><td>
+            <ol>{stagesRow.map((s) => <li>{s}</li>)}</ol>
+            {src('selection_stages') && <a class="src" href={src('selection_stages')!}>source</a>}
+          </td></tr>
+        )}
+      </tbody>
+    </table>
+
+    {e.posts.length > 0 && (
+      <>
+        <h2>Posts and vacancies</h2>
+        <table class="stack">
+          <caption>Vacancies by post or course, as stated in the notification</caption>
+          <thead><tr><th scope="col">Post or course</th><th scope="col">Vacancies</th></tr></thead>
+          <tbody>
+            {e.posts.map((p, i) => (
+              <tr>
+                <th scope="row">{p.name}</th>
+                <td data-label="Vacancies">
+                  {p.vacancies ?? 'Not stated'}
+                  {src(`posts.${i}.vacancies`) && <> <a class="src" href={src(`posts.${i}.vacancies`)!}>source</a></>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>Who can apply</h2>
+        <p class="meta">Copied from the notification. Read the full eligibility conditions in the official PDF before applying.</p>
+        {e.posts.map((p, i) => (p.eligibility || p.age_note) && (
+          <details open={e.posts.length <= 2}>
+            <summary>{p.name}</summary>
+            {p.eligibility && <p><b>Qualification:</b> {p.eligibility} {src(`posts.${i}.eligibility`) && <a class="src" href={src(`posts.${i}.eligibility`)!}>source</a>}</p>}
+            {p.age_note && <p><b>Age:</b> {p.age_note} {src(`posts.${i}.age_note`) && <a class="src" href={src(`posts.${i}.age_note`)!}>source</a>}</p>}
+          </details>
+        ))}
+      </>
+    )}
+
+    <AdSlot id="mid-content" />
+
+    {e.caveats.length > 0 && (
+      <>
+        <h2>Conditions stated in the notice</h2>
+        <ul>
+          {e.caveats.map((c, i) => <li>{c} {src(`caveats.${i}`) && <a class="src" href={src(`caveats.${i}`)!}>source</a>}</li>)}
+        </ul>
+      </>
+    )}
+
+    {e.links.apply && (
+      <>
+        <h2>How to apply</h2>
+        <p>The notification directs candidates to apply online at the official portal ({new URL(e.links.apply).hostname}). Use the button at the top of this page. We do not take applications and do not ask for fees.</p>
+      </>
+    )}
+
+    <h2>Official links</h2>
+    <table class="stack">
+      <caption>Official links for this notification</caption>
+      <tbody>
+        <tr><th scope="row">Official site</th><td><a href={e.links.official_site} rel="noopener">{new URL(e.links.official_site).hostname}</a></td></tr>
+        {e.links.official_page && <tr><th scope="row">Official page</th><td><a href={e.links.official_page} rel="noopener">{new URL(e.links.official_page).hostname}{new URL(e.links.official_page).pathname}</a></td></tr>}
+        {e.links.notification_pdf && <tr><th scope="row">Notification (English PDF)</th><td><a href={e.links.notification_pdf} rel="noopener">{e.links.notification_pdf.split('/').pop()}</a></td></tr>}
+        {e.links.notification_pdf_hi && <tr><th scope="row">Notification (Hindi PDF)</th><td><a href={e.links.notification_pdf_hi} rel="noopener">{e.links.notification_pdf_hi.split('/').pop()}</a></td></tr>}
+        {e.links.apply && <tr><th scope="row">Apply online</th><td><a href={e.links.apply} rel="noopener">{new URL(e.links.apply).hostname}</a></td></tr>}
+      </tbody>
+    </table>
+
+    <h2>Questions</h2>
+    {questions.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <h2>Corrections</h2>
+    {e.corrections.length
+      ? <ul>{e.corrections.map((c) => <li><time datetime={c.date}>{fmtDate(c.date)}</time>: {c.note}</li>)}</ul>
+      : <p>No corrections so far. See our <a href="/corrections/">corrections policy</a>.</p>}
+
+    <h2 id="evidence">Evidence from the notification</h2>
+    <p class="meta">Each value above comes from these exact words in the official source.</p>
+    {Object.entries(e.evidence).map(([k, ev]) => (
+      <div id={evId(k)}>
+        <p class="meta"><b>{k}</b>{ev.page ? `, page ${ev.page}` : ', official web page'}
+          {evPdf(k) && <> (<a href={evPdf(k)!} rel="noopener">open PDF at that page</a>)</>}</p>
+        <blockquote class="ev">{ev.quote}</blockquote>
+      </div>
+    ))}
+
+    <p class="meta">Review status: {e.review.status === 'approved' ? 'checked by an editor' : 'checked by an automated comparison with the source text; editor review pending'}. Extraction: {e.review.extractor}.</p>
+    <p class="meta"><b>Disclaimer:</b> {`SetuJobs`} is not a government website. Information is summarised from the official notification and can change. Confirm on the official source before applying.</p>
+  </article>
+</Base>

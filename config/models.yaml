@@ -1,0 +1,11 @@
+# Free-tier limits change. Edit here, never in code (design.md section 5).
+# requests_per_day values are the owner's reported numbers, not verified from Google docs.
+default_model: gemini-2.5-flash-lite
+second_opinion_model: gemini-2.5-flash
+safety_margin: 0.10
+daily_new_page_cap: 15
+models:
+  gemini-2.5-flash-lite:
+    requests_per_day: 500
+  gemini-2.5-flash:
+    requests_per_day: 20

@@ -1,0 +1,216 @@
+{
+  "id": "upsc-cds-exam-i-2027",
+  "org": {
+    "name": "Union Public Service Commission",
+    "short": "UPSC",
+    "official_site": "https://upsc.gov.in"
+  },
+  "title_en": "Combined Defence Services Examination (I), 2027",
+  "notice_no": "4/2027-CDS-I",
+  "level": "defence",
+  "qualification_tags": [
+    "graduate"
+  ],
+  "total_vacancies": 451,
+  "posts": [
+    {
+      "name": "Indian Military Academy, Dehradun (164th DE Course, January 2028)",
+      "vacancies": 100,
+      "eligibility": "Degree of a recognised University or equivalent.",
+      "age_note": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible."
+    },
+    {
+      "name": "Indian Naval Academy, Ezhimala (Executive Branch, January 2028)",
+      "vacancies": 26,
+      "eligibility": "A degree in Engineering or B.Sc. with Physics as core or elective subject from recognised University/ Institution (with Physics and Mathematics in 10+2 level).",
+      "age_note": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible."
+    },
+    {
+      "name": "Air Force Academy, Hyderabad (Pre-Flying Training Course, January 2028)",
+      "vacancies": 32,
+      "eligibility": "Degree of a recognised University (with Physics and Mathematics at 10+2 level) or Bachelor of Engineering.",
+      "age_note": "Age: 20 to 24 years as on 1st January, 2028 i.e. born not earlier than 1st January, 2004 and not later than 1st January, 2008."
+    },
+    {
+      "name": "Officers' Training Academy, Chennai: SSC (Men) (Non-Technical) (UPSC) course, April 2028",
+      "vacancies": 275,
+      "eligibility": "Degree of a recognised University or equivalent.",
+      "age_note": "Age: 19 to 25 years. Unmarried male candidate born not earlier than 1st January, 2003 and not later than 1st January, 2009 only are eligible."
+    },
+    {
+      "name": "Officers' Training Academy, Chennai: SSC Women (Non-Technical) (UPSC) course, April 2028",
+      "vacancies": 18,
+      "eligibility": "Degree of a recognised University or equivalent.",
+      "age_note": "Age: 19 to 25 years. Unmarried women, issueless widows who have not remarried and issueless divorcees (in possession of divorce documents) who have not remarried are eligible. They should have been born not earlier than 1st January, 2003 and not later than 1st January, 2009."
+    }
+  ],
+  "dates": {
+    "notification": "2026-12-02",
+    "apply_start": "2026-12-02",
+    "apply_end": "2026-12-22",
+    "exam": "2027-04-11"
+  },
+  "fee": [
+    {
+      "category": "Fee payable by candidates who are not exempt (see notice)",
+      "amount_inr": 200
+    }
+  ],
+  "fee_note": "All female candidates and candidates belonging to Scheduled Castes/Scheduled Tribes are not required to pay any fee.",
+  "caveats": [
+    "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission.",
+    "The number of vacancies given above is tentative and may be changed at any stage of selection process by Services H. Q. as per organisation requirement at that point of time."
+  ],
+  "age": {},
+  "selection_stages": [
+    "Written examination conducted by the Union Public Service Commission",
+    "Intelligence and personality test by the Services Selection Board"
+  ],
+  "links": {
+    "notification_pdf": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+    "notification_pdf_hi": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Hindi-02122027.pdf",
+    "apply": "https://upsconline.nic.in/",
+    "official_page": "https://upsc.gov.in/active-examinations/combined-defence-services-examination-i-2027/",
+    "official_site": "https://upsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Date of Notification of Examination 02.12.2026",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "dates.apply_end": {
+      "quote": "Last date for filling up of Application 22.12.2026",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "dates.exam": {
+      "quote": "Date of Examination 11.04.2027",
+      "page": 1,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "dates.apply_start": {
+      "quote": "Application Window i.e. from 02.12.2026 to 22.12.2026",
+      "page": 4,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "fee.0": {
+      "quote": "fee of Rs. 200/-",
+      "page": 11,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "total_vacancies": {
+      "quote": "Total 451",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.0.vacancies": {
+      "quote": "Indian Military Academy, Dehradun –164th 100",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.0.eligibility": {
+      "quote": "For I.M.A. and Officers’ Training Academy, Chennai — Degree of a recognised University or equivalent.",
+      "page": 10,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.0.age_note": {
+      "quote": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.1.vacancies": {
+      "quote": "26 Indian Naval Academy, Ezhimala - Course",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.1.eligibility": {
+      "quote": "A degree in Engineering or B.Sc. with Physics as core or elective subject from recognised University/ Institution (with Physics and Mathematics in 10+2 level).",
+      "page": 10,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.1.age_note": {
+      "quote": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.2.vacancies": {
+      "quote": "32 Air Force Academy, Hyderabad - (Pre-",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.2.eligibility": {
+      "quote": "Degree of a recognised University (with Physics and Mathematics at 10+2 level) or Bachelor of Engineering.",
+      "page": 10,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.2.age_note": {
+      "quote": "Age: 20 to 24 years as on 1st January, 2028 i.e. born not earlier than 1st January, 2004 and not later than 1st January, 2008.",
+      "page": 8,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.3.vacancies": {
+      "quote": "127th SSC (Men) (NT) (UPSC) 275",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.3.eligibility": {
+      "quote": "For I.M.A. and Officers’ Training Academy, Chennai — Degree of a recognised University or equivalent.",
+      "page": 10,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.3.age_note": {
+      "quote": "Age: 19 to 25 years. Unmarried male candidate born not earlier than 1st January, 2003 and not later than 1st January, 2009 only are eligible.",
+      "page": 9,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.4.vacancies": {
+      "quote": "127th SSC Women (NT) (UPSC) 18",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.4.eligibility": {
+      "quote": "For I.M.A. and Officers’ Training Academy, Chennai — Degree of a recognised University or equivalent.",
+      "page": 10,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "posts.4.age_note": {
+      "quote": "Age: 19 to 25 years. Unmarried women, issueless widows who have not remarried and issueless divorcees (in possession of divorce documents) who have not remarried are eligible. They should have been born not earlier than 1st January, 2003 and not later than 1st January, 2009.",
+      "page": 9,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "fee_note": {
+      "quote": "ALL FEMALE CANDIDATES AND CANDIDATES BELONGING TO SCHEDULED CASTES/SCHEDULED TRIBES ARE NOT REQUIRED TO PAY ANY FEE.",
+      "page": 11,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "selection_stages": {
+      "quote": "be conducted by the Commission followed by intelligence and personality test by the Services Selection Board of candidates who qualify in the written examination.",
+      "page": 7,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "caveats.0": {
+      "quote": "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission.",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    },
+    "caveats.1": {
+      "quote": "The number of vacancies given above is tentative and may be changed at any stage of selection process by Services H. Q. as per organisation requirement at that point of time.",
+      "page": 5,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf"
+    }
+  },
+  "status": "open",
+  "first_published": "2026-12-10T17:31:46Z",
+  "last_verified": "2026-12-10T17:33:59Z",
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "Build agent (seed). Owner review pending.",
+    "status": "seed-checked-against-source",
+    "reviewed_at": "2026-12-10T17:33:59Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "aff81357a540bfbc4d59fdc4fe1fc32a99929e3571dced0285cfa20a98b1c4f6"
+  }
+}

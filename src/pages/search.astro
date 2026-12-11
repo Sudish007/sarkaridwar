@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search government job notifications by title, organisation or qualification." path="/search/" searchable={false}>
+  <h1>Search</h1>
+  <p class="meta">Search runs in your browser on a prebuilt index. It needs JavaScript.</p>
+  <div id="search"></div>
+  <p>Prefer to browse? Open the <a href="/jobs/">jobs list</a>, or read <a href="/how-we-verify/">how we verify</a> each entry against the official notice.</p>
+  <noscript><p class="notice">Search needs JavaScript. You can browse the <a href="/jobs/">jobs list</a> instead.</p></noscript>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (!window.PagefindUI) { document.getElementById('search').innerHTML = '<p class="notice">Search is not available right now. Browse the <a href="/jobs/">jobs list</a>.</p>'; return; }
+      new PagefindUI({ element: '#search', showSubResults: false, resetStyles: false, autofocus: false, translations: { placeholder: 'Search, for example NDA or CDS' } });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) { var i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); } }
+    });
+  </script>
+</Base>
+<style is:global>
+  #search { --pagefind-ui-font: var(--font); --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--surface); --pagefind-ui-border: var(--line); --pagefind-ui-scale: 1.1; }
+</style>

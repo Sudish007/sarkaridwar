@@ -1,0 +1,40 @@
+# SetuJobs (working name)
+
+Static-first portal for Indian central government job notifications. Astro 5 site, Python pipeline, no database, no server code.
+Design: `docs/design.md`. Research: `docs/research.md`. Test results: `docs/verification.md`.
+
+Nothing here is pushed or deployed. The workflow files in `.github/workflows` are written but not pushed.
+
+## Run it
+
+```
+npm install
+npm run build          # astro build + pagefind index into dist/
+npm run preview        # http://127.0.0.1:4321
+npm run test:jsonld    # JSON-LD structure + markup-vs-visible-text check (needs a build)
+npm run lighthouse     # mobile Lighthouse against the preview server
+```
+
+Pipeline (Python 3.12+):
+
+```
+pip install -r pipeline/requirements.txt
+python -m pipeline run --only upsc-active --max 3   # fetch -> extract -> validate -> data/pending
+python -m pipeline amend <id> patch.json --who "name"   # reviewer edits, re-validated against the source text
+python -m pipeline publish <id> --reviewer "name" --status approved
+python -m pipeline check      # validates every published record
+python -m pipeline status     # LLM calls used today vs allowed
+python -m pytest tests -q
+```
+
+`GEMINI_API_KEY` is optional. Without it, or when the free quota is used up, the rule-based fallback extractor runs and the site stays correct, only thinner.
+
+## Layout
+
+- `src/` Astro pages, layouts, components (`AdSlot` renders nothing until `config/site.json` ads are enabled)
+- `data/exams/` published records (build input), `data/pending/` review queue, `data/sources.yaml` source registry
+- `pipeline/` monitor, fetch, parse, extract, validate, budget, publish
+- `config/models.yaml` model names and free-tier limits (edit here when Google changes them)
+- `scripts/` JSON-LD validator and Lighthouse runner
+
+The Astro project sits at the repository root instead of `/site` (design.md section 9) to keep the toolchain simple.

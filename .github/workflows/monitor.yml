@@ -1,0 +1,46 @@
+name: monitor
+# Hourly source check. Queues candidates in data/pending and opens/updates ONE review pull request.
+# Nothing is auto-published. If Gemini's free quota is gone, the rule-based fallback runs and the job stays green.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Run pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m pipeline run | tee run-summary.json
+      - name: Open or update review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain data/pending data/state data/budget)" ]; then echo "nothing new"; exit 0; fi
+          branch="review/$(date -u +%F)"
+          git config user.name "setujobs-bot"
+          git config user.email "setujobs-bot@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/pending data/state data/budget
+          git commit -m "chore: queue candidates for review ($(date -u +%FT%TZ))"
+          git push --force-with-lease origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --title "Review: $(date -u +%F)" \
+            --body "Pending records with source quotes are in data/pending/*.md. Merge only records you checked. See docs/design.md section 5." --base main --head "$branch"

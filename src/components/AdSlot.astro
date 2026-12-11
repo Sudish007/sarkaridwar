@@ -1,0 +1,15 @@
+---
+// Placeholder until AdSense is approved. With ads.enabled=false (config/site.json) this renders nothing,
+// so no space is reserved and nothing loads. See docs/design.md section 7.
+import { SITE } from '../lib/data';
+interface Props { id: 'after-timeline' | 'mid-content' | 'before-footer' | 'hub-mid' | 'home-mid' }
+const { id } = Astro.props;
+const cfg = SITE.ads as { enabled: boolean; client: string; slots: Record<string, string> };
+const on = cfg.enabled && !!cfg.client && !!cfg.slots[id];
+---
+{on && (
+  <aside class="ad" data-ad-slot={id} aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={cfg.client} data-ad-slot={cfg.slots[id]} data-full-width-responsive="false"></ins>
+  </aside>
+)}

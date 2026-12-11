@@ -1,0 +1,51 @@
+{
+  "level": "defence",
+  "qualification_tags": ["graduate"],
+  "posts": [
+    {"name": "Indian Military Academy, Dehradun (164th DE Course, January 2028)", "vacancies": 100,
+     "eligibility": "Degree of a recognised University or equivalent.",
+     "age_note": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible."},
+    {"name": "Indian Naval Academy, Ezhimala (Executive Branch, January 2028)", "vacancies": 26,
+     "eligibility": "A degree in Engineering or B.Sc. with Physics as core or elective subject from recognised University/ Institution (with Physics and Mathematics in 10+2 level).",
+     "age_note": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible."},
+    {"name": "Air Force Academy, Hyderabad (Pre-Flying Training Course, January 2028)", "vacancies": 32,
+     "eligibility": "Degree of a recognised University (with Physics and Mathematics at 10+2 level) or Bachelor of Engineering.",
+     "age_note": "Age: 20 to 24 years as on 1st January, 2028 i.e. born not earlier than 1st January, 2004 and not later than 1st January, 2008."},
+    {"name": "Officers' Training Academy, Chennai: SSC (Men) (Non-Technical) (UPSC) course, April 2028", "vacancies": 275,
+     "eligibility": "Degree of a recognised University or equivalent.",
+     "age_note": "Age: 19 to 25 years. Unmarried male candidate born not earlier than 1st January, 2003 and not later than 1st January, 2009 only are eligible."},
+    {"name": "Officers' Training Academy, Chennai: SSC Women (Non-Technical) (UPSC) course, April 2028", "vacancies": 18,
+     "eligibility": "Degree of a recognised University or equivalent.",
+     "age_note": "Age: 19 to 25 years. Unmarried women, issueless widows who have not remarried and issueless divorcees (in possession of divorce documents) who have not remarried are eligible. They should have been born not earlier than 1st January, 2003 and not later than 1st January, 2009."}
+  ],
+  "fee_note": "All female candidates and candidates belonging to Scheduled Castes/Scheduled Tribes are not required to pay any fee.",
+  "selection_stages": [
+    "Written examination conducted by the Union Public Service Commission",
+    "Intelligence and personality test by the Services Selection Board"
+  ],
+  "caveats": [
+    "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission.",
+    "The number of vacancies given above is tentative and may be changed at any stage of selection process by Services H. Q. as per organisation requirement at that point of time."
+  ],
+  "evidence": {
+    "posts.0.vacancies": {"quote": "Indian Military Academy, Dehradun \u2013164th 100"},
+    "posts.0.eligibility": {"quote": "For I.M.A. and Officers\u2019 Training Academy, Chennai \u2014 Degree of a recognised University or equivalent."},
+    "posts.0.age_note": {"quote": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible."},
+    "posts.1.vacancies": {"quote": "26 Indian Naval Academy, Ezhimala - Course"},
+    "posts.1.eligibility": {"quote": "A degree in Engineering or B.Sc. with Physics as core or elective subject from recognised University/ Institution (with Physics and Mathematics in 10+2 level)."},
+    "posts.1.age_note": {"quote": "Age: 19 to 24 years. Unmarried male candidates born not earlier than 1st January, 2004 and not later than 1st January, 2009 only are eligible."},
+    "posts.2.vacancies": {"quote": "32 Air Force Academy, Hyderabad - (Pre-"},
+    "posts.2.eligibility": {"quote": "Degree of a recognised University (with Physics and Mathematics at 10+2 level) or Bachelor of Engineering."},
+    "posts.2.age_note": {"quote": "Age: 20 to 24 years as on 1st January, 2028 i.e. born not earlier than 1st January, 2004 and not later than 1st January, 2008."},
+    "posts.3.vacancies": {"quote": "127th SSC (Men) (NT) (UPSC) 275"},
+    "posts.3.eligibility": {"quote": "For I.M.A. and Officers\u2019 Training Academy, Chennai \u2014 Degree of a recognised University or equivalent."},
+    "posts.3.age_note": {"quote": "Age: 19 to 25 years. Unmarried male candidate born not earlier than 1st January, 2003 and not later than 1st January, 2009 only are eligible."},
+    "posts.4.vacancies": {"quote": "127th SSC Women (NT) (UPSC) 18"},
+    "posts.4.eligibility": {"quote": "For I.M.A. and Officers\u2019 Training Academy, Chennai \u2014 Degree of a recognised University or equivalent."},
+    "posts.4.age_note": {"quote": "Age: 19 to 25 years. Unmarried women, issueless widows who have not remarried and issueless divorcees (in possession of divorce documents) who have not remarried are eligible. They should have been born not earlier than 1st January, 2003 and not later than 1st January, 2009."},
+    "fee_note": {"quote": "ALL FEMALE CANDIDATES AND CANDIDATES BELONGING TO SCHEDULED CASTES/SCHEDULED TRIBES ARE NOT REQUIRED TO PAY ANY FEE."},
+    "selection_stages": {"quote": "be conducted by the Commission followed by intelligence and personality test by the Services Selection Board of candidates who qualify in the written examination."},
+    "caveats.0": {"quote": "The date of holding the examination as mentioned above may be changed, if so required, at the discretion of the Commission."},
+    "caveats.1": {"quote": "The number of vacancies given above is tentative and may be changed at any stage of selection process by Services H. Q. as per organisation requirement at that point of time."}
+  }
+}

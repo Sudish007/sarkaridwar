@@ -1,0 +1,106 @@
+"""Polite fetcher: robots.txt, conditional GET, per-host delay, retries."""
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from urllib import robotparser
+from urllib.parse import urlparse
+
+import httpx
+
+log = logging.getLogger("pipeline.fetch")
+ROOT = Path(__file__).resolve().parent.parent
+STATE = ROOT / "data" / "state"
+UA = "SetuJobsBot/1.0 (+https://setujobs.pages.dev/how-we-verify/)"
+HOST_DELAY = 3.0
+
+
+@dataclass
+class Fetched:
+    url: str
+    status: int
+    content: bytes
+    content_type: str
+    etag: str | None
+    sha256: str
+    not_modified: bool = False
+
+
+class Blocked(Exception):
+    """robots.txt disallows, or the host returned 403 (possible geo-block)."""
+
+
+class Fetcher:
+    def __init__(self, delay: float = HOST_DELAY, client: httpx.Client | None = None):
+        self.delay = delay
+        self.client = client or httpx.Client(headers={"User-Agent": UA}, timeout=40, follow_redirects=True)
+        self._last: dict[str, float] = {}
+        self._robots: dict[str, robotparser.RobotFileParser | None] = {}
+
+    def _wait(self, host: str) -> None:
+        gap = time.monotonic() - self._last.get(host, 0)
+        if gap < self.delay:
+            time.sleep(self.delay - gap)
+        self._last[host] = time.monotonic()
+
+    def _allowed(self, url: str, ua: str | None = None) -> bool:
+        p = urlparse(url)
+        base = f"{p.scheme}://{p.netloc}"
+        if base not in self._robots:
+            rp = robotparser.RobotFileParser()
+            try:
+                self._wait(p.netloc)
+                r = self.client.get(base + "/robots.txt", headers={"User-Agent": ua or UA})
+                if r.status_code == 200 and "text/plain" in r.headers.get("content-type", ""):
+                    rp.parse(r.text.splitlines())
+                    self._robots[base] = rp
+                else:
+                    self._robots[base] = None  # no robots file means allowed
+            except httpx.HTTPError as e:
+                log.warning("robots.txt fetch failed for %s: %s", base, e)
+                self._robots[base] = None
+        rp = self._robots[base]
+        return True if rp is None else rp.can_fetch(ua or UA, url)
+
+    def get(self, url: str, etag: str | None = None, ua: str | None = None) -> Fetched:
+        if not self._allowed(url, ua):
+            raise Blocked(f"robots.txt disallows {url}")
+        host = urlparse(url).netloc
+        headers = {"If-None-Match": etag} if etag else {}
+        if ua:
+            headers["User-Agent"] = ua
+        last_err: Exception | None = None
+        for attempt in range(3):
+            self._wait(host)
+            try:
+                r = self.client.get(url, headers=headers)
+            except httpx.HTTPError as e:
+                last_err = e
+                time.sleep(2 ** attempt)
+                continue
+            if r.status_code == 304:
+                return Fetched(url, 304, b"", "", etag, "", True)
+            if r.status_code == 403:
+                raise Blocked(f"403 from {host} (possible geo-block; mark needs_proxy)")
+            if r.status_code in (429, 500, 502, 503, 504):
+                last_err = RuntimeError(f"HTTP {r.status_code}")
+                time.sleep(2 ** attempt)
+                continue
+            r.raise_for_status()
+            return Fetched(url, r.status_code, r.content, r.headers.get("content-type", ""),
+                           r.headers.get("etag"), hashlib.sha256(r.content).hexdigest())
+        raise RuntimeError(f"fetch failed after 3 tries: {url}: {last_err}")
+
+
+def load_state(source_id: str) -> dict:
+    f = STATE / f"{source_id}.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def save_state(source_id: str, state: dict) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / f"{source_id}.json").write_text(json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8")

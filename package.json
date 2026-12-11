@@ -1,0 +1,20 @@
+{
+  "name": "setujobs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "test:jsonld": "node scripts/validate-jsonld.mjs",
+    "lighthouse": "node scripts/run-lighthouse.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.14.0"
+  },
+  "devDependencies": {
+    "lighthouse": "^12.8.0",
+    "pagefind": "^1.4.0"
+  }
+}
