@@ -174,3 +174,25 @@ def test_caps_env_override_for_backfill(monkeypatch):
     cfg = ap.load_config()
     assert cfg["caps"]["per_run"] == 120 and cfg["caps"]["per_hour"] >= 120 and cfg["caps"]["per_day"] == 200
     assert cfg["threshold"] == 0.60
+
+
+# ----------------------------------------------------------------------- guides and stats
+def test_guides_validate_and_bad_guide_is_caught(tmp_path):
+    import json as _j
+    from pipeline import guides
+    assert guides.check_all() == []
+    assert len(list(guides.GUIDES.glob('*.json'))) >= 12
+    g = _j.loads((guides.GUIDES / 'caste-certificate.json').read_text(encoding='utf-8'))
+    g['official_links'] = [{'label': 'x', 'url': 'https://example.com/'}]
+    g['summary_en'] = 'word ' * 70
+    errs = guides.check_guide(g, 'caste-certificate.json')
+    assert any('allow-list' in e for e in errs) and any('60 words' in e for e in errs)
+
+
+def test_stats_counts_match_data():
+    from pipeline import stats
+    d = stats.collect()
+    n = len(list((stats.ROOT / 'data' / 'exams').glob('*.json')))
+    assert d['published'] == n == sum(d['by_kind'].values()) == sum(d['by_source'].values())
+    assert d['guides'] >= 12 and d['sources_registered'] >= 100
+

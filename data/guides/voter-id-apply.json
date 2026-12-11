@@ -1,0 +1,38 @@
+{
+  "id": "voter-id-apply",
+  "title_en": "How to apply for a voter ID card",
+  "summary_en": "Apply for a new voter ID, EPIC, with Form 6 on the Election Commission voter portal. You need to be 18 or older and a resident of the constituency. After the booth level officer verifies your details, your name is added to the roll and you can download the e-EPIC.",
+  "steps": [
+    "Open the voter services portal and log in with your mobile number.",
+    "Select the new voter registration service and fill in Form 6.",
+    "Upload a photograph and age and address proof.",
+    "Submit and note the reference number.",
+    "A booth level officer may visit to verify your details.",
+    "Check your name on the roll and download the e-EPIC when it is ready."
+  ],
+  "documents_needed": [
+    "Passport size photograph",
+    "Proof of age such as a birth certificate or school certificate",
+    "Proof of address",
+    "Aadhaar number, if you choose to provide it"
+  ],
+  "fee_note": "The Election Commission does not charge for registration on the official portal. Be careful with websites that ask for money.",
+  "official_links": [
+    {
+      "label": "Voter services portal",
+      "url": "https://voters.eci.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Which form is for a new voter?",
+      "a": "Form 6. The portal also has forms for corrections and for moving to another address."
+    },
+    {
+      "q": "Can I track my application?",
+      "a": "Yes. Use the reference number on the voter portal."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

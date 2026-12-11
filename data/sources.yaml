@@ -133,6 +133,8 @@ sources:
     list_url: https://www.jpsc.gov.in/
     org: {name: Jharkhand Public Service Commission, short: JPSC, official_site: https://www.jpsc.gov.in}
     level: state
+    dept: state-psc
+    state: Jharkhand
   - id: bssc
     enabled: false
     reason: TLS validation fails (unable to get local issuer certificate); not fetched.
@@ -149,6 +151,8 @@ sources:
     list_url: https://www.hssc.gov.in/
     org: {name: Haryana Staff Selection Commission, short: HSSC, official_site: https://www.hssc.gov.in}
     level: state
+    dept: state-psc
+    state: Haryana
   - id: uksssc
     enabled: true
     default_kind: job
@@ -158,6 +162,8 @@ sources:
     list_url: https://sssc.uk.gov.in/
     org: {name: Uttarakhand Subordinate Service Selection Commission, short: UKSSSC, official_site: https://sssc.uk.gov.in}
     level: state
+    dept: state-psc
+    state: Uttarakhand
   - id: cgpsc
     enabled: false
     reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed per RFC 9309). No TLS or UA workaround is used.
@@ -207,6 +213,7 @@ sources:
     list_url: https://www.isro.gov.in/Careers.html
     org: {name: Indian Space Research Organisation, short: ISRO, official_site: https://www.isro.gov.in}
     level: autonomous
+    dept: psu
   - id: sbi-careers
     enabled: false
     reason: Careers list URL answers 404 and the openings page is script-rendered; no notice rows to parse.
@@ -275,6 +282,7 @@ sources:
     list_url: https://www.icmr.gov.in/
     org: {name: Indian Council of Medical Research, short: ICMR, official_site: https://www.icmr.gov.in}
     level: central
+    dept: health
   - id: gpsc
     enabled: false
     reason: Network unreachable from the Actions runner (probe run 48735223517).
@@ -385,3 +393,1329 @@ sources:
     list_url: https://ncert.nic.in/vacancies.php
     org: {name: National Council of Educational Research and Training, short: NCERT, official_site: https://ncert.nic.in}
     level: central
+  - id: ssc-sr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sscsr.gov.in/
+    org: {name: "Staff Selection Commission Southern Region", short: "SSC SR", official_site: "https://sscsr.gov.in"}
+    level: central
+    dept: ssc
+  - id: ssc-kkr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ssckkr.kar.nic.in/
+    org: {name: "Staff Selection Commission Karnataka Kerala Region", short: "SSC KKR", official_site: "https://ssckkr.kar.nic.in"}
+    level: central
+    dept: ssc
+  - id: ssc-er
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sscer.org/
+    org: {name: "Staff Selection Commission Eastern Region", short: "SSC ER", official_site: "https://sscer.org"}
+    level: central
+    dept: ssc
+  - id: ssc-wr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sscwr.net/
+    org: {name: "Staff Selection Commission Western Region", short: "SSC WR", official_site: "https://sscwr.net"}
+    level: central
+    dept: ssc
+  - id: ssc-nwr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots disallows SarkariDwarBot. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sscnwr.org/
+    org: {name: "Staff Selection Commission North Western Region", short: "SSC NWR", official_site: "https://sscnwr.org"}
+    level: central
+    dept: ssc
+  - id: ssc-mpr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sscmpr.org/
+    org: {name: "Staff Selection Commission Madhya Pradesh Region", short: "SSC MPR", official_site: "https://sscmpr.org"}
+    level: central
+    dept: ssc
+  - id: rrb-ahmedabad
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbahmedabad.gov.in/
+    org: {name: "Railway Recruitment Board Ahmedabad", short: "RRB Ahmedabad", official_site: "https://rrbahmedabad.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-ajmer
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbajmer.gov.in/
+    org: {name: "Railway Recruitment Board Ajmer", short: "RRB Ajmer", official_site: "https://rrbajmer.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-bhopal
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbbhopal.gov.in/
+    org: {name: "Railway Recruitment Board Bhopal", short: "RRB Bhopal", official_site: "https://rrbbhopal.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-bilaspur
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbbilaspur.gov.in/
+    org: {name: "Railway Recruitment Board Bilaspur", short: "RRB Bilaspur", official_site: "https://rrbbilaspur.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-chennai
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbchennai.gov.in/
+    org: {name: "Railway Recruitment Board Chennai", short: "RRB Chennai", official_site: "https://rrbchennai.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-gorakhpur
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbgkp.gov.in/
+    org: {name: "Railway Recruitment Board Gorakhpur", short: "RRB Gorakhpur", official_site: "https://rrbgkp.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-guwahati
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbguwahati.gov.in/
+    org: {name: "Railway Recruitment Board Guwahati", short: "RRB Guwahati", official_site: "https://rrbguwahati.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-kolkata
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbkolkata.gov.in/
+    org: {name: "Railway Recruitment Board Kolkata", short: "RRB Kolkata", official_site: "https://rrbkolkata.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-mumbai
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS handshake failure. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbmumbai.gov.in/
+    org: {name: "Railway Recruitment Board Mumbai", short: "RRB Mumbai", official_site: "https://rrbmumbai.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-muzaffarpur
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbmuzaffarpur.gov.in/
+    org: {name: "Railway Recruitment Board Muzaffarpur", short: "RRB Muzaffarpur", official_site: "https://rrbmuzaffarpur.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-secunderabad
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbsecunderabad.nic.in/
+    org: {name: "Railway Recruitment Board Secunderabad", short: "RRB Secunderabad", official_site: "https://rrbsecunderabad.nic.in"}
+    level: railway
+    dept: railway
+  - id: rrb-trivandrum
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbthiruvananthapuram.gov.in/
+    org: {name: "Railway Recruitment Board Thiruvananthapuram", short: "RRB Thiruvananthapuram", official_site: "https://rrbthiruvananthapuram.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrb-jammu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbjammu.nic.in/
+    org: {name: "Railway Recruitment Board Jammu Srinagar", short: "RRB Jammu", official_site: "https://rrbjammu.nic.in"}
+    level: railway
+    dept: railway
+  - id: rrb-malda
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrbmalda.gov.in/
+    org: {name: "Railway Recruitment Board Malda", short: "RRB Malda", official_site: "https://rrbmalda.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrc-nr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from rrcnr.org (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrcnr.org/
+    org: {name: "Railway Recruitment Cell Northern Railway", short: "RRC NR", official_site: "https://rrcnr.org"}
+    level: railway
+    dept: railway
+  - id: rrc-cr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 1 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrccr.com/
+    org: {name: "Railway Recruitment Cell Central Railway", short: "RRC CR", official_site: "https://rrccr.com"}
+    level: railway
+    dept: railway
+  - id: rrc-wr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrc-wr.com/
+    org: {name: "Railway Recruitment Cell Western Railway", short: "RRC WR", official_site: "https://rrc-wr.com"}
+    level: railway
+    dept: railway
+  - id: rrc-ser
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrcser.co.in/
+    org: {name: "Railway Recruitment Cell South Eastern Railway", short: "RRC SER", official_site: "https://rrcser.co.in"}
+    level: railway
+    dept: railway
+  - id: rrc-ecr
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrcecr.gov.in/
+    org: {name: "Railway Recruitment Cell East Central Railway", short: "RRC ECR", official_site: "https://rrcecr.gov.in"}
+    level: railway
+    dept: railway
+  - id: rrc-pryj
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from rrcpryj.org (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rrcpryj.org/
+    org: {name: "Railway Recruitment Cell North Central Railway", short: "RRC NCR", official_site: "https://rrcpryj.org"}
+    level: railway
+    dept: railway
+  - id: sbi-careers-legacy
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (HTTP 404). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sbi.co.in/web/careers/current-openings
+    org: {name: "State Bank of India", short: "SBI", official_site: "https://sbi.co.in"}
+    level: bank
+    dept: bank
+  - id: rbi-opportunities
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://opportunities.rbi.org.in/Scripts/Vacancies.aspx
+    org: {name: "Reserve Bank of India", short: "RBI", official_site: "https://opportunities.rbi.org.in"}
+    level: bank
+    dept: bank
+  - id: nabard-careers
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.nabard.org/careers-notices.aspx
+    org: {name: "National Bank for Agriculture and Rural Development", short: "NABARD", official_site: "https://www.nabard.org"}
+    level: bank
+    dept: bank
+  - id: nta-ugcnet
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 14 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ugcnet.nta.ac.in/
+    org: {name: "National Testing Agency UGC NET", short: "NTA UGC NET", official_site: "https://ugcnet.nta.ac.in"}
+    level: central
+    dept: university
+  - id: nta-neet
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from neet.nta.nic.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://neet.nta.nic.in/
+    org: {name: "National Testing Agency NEET UG", short: "NTA NEET", official_site: "https://neet.nta.nic.in"}
+    level: central
+    dept: university
+  - id: nta-cuet
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 12 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://cuet.nta.nic.in/
+    org: {name: "National Testing Agency CUET", short: "NTA CUET", official_site: "https://cuet.nta.nic.in"}
+    level: central
+    dept: university
+  - id: nta-jeemain
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from jeemain.nta.nic.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://jeemain.nta.nic.in/
+    org: {name: "National Testing Agency JEE Main", short: "NTA JEE Main", official_site: "https://jeemain.nta.nic.in"}
+    level: central
+    dept: university
+  - id: nios
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.nios.ac.in/
+    org: {name: "National Institute of Open Schooling", short: "NIOS", official_site: "https://www.nios.ac.in"}
+    level: central
+    dept: board
+  - id: cisce
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from cisce.org (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://cisce.org/
+    org: {name: "Council for the Indian School Certificate Examinations", short: "CISCE", official_site: "https://cisce.org"}
+    level: central
+    dept: board
+  - id: ncs-portal
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 3 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.ncs.gov.in/
+    org: {name: "National Career Service", short: "NCS", official_site: "https://www.ncs.gov.in"}
+    level: central
+    dept: other
+  - id: dopt-recruitment
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://dopt.gov.in/
+    org: {name: "Department of Personnel and Training", short: "DoPT", official_site: "https://dopt.gov.in"}
+    level: central
+    dept: other
+  - id: upsssc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://upsssc.gov.in/
+    org: {name: "Uttar Pradesh Subordinate Service Selection Commission", short: "UPSSSC", official_site: "https://upsssc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Uttar Pradesh
+  - id: uppbpb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 5 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://uppbpb.gov.in/
+    org: {name: "Uttar Pradesh Police Recruitment and Promotion Board", short: "UPPBPB", official_site: "https://uppbpb.gov.in"}
+    level: state
+    dept: police
+    state: Uttar Pradesh
+  - id: upmsp
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://upmsp.edu.in/
+    org: {name: "Uttar Pradesh Madhyamik Shiksha Parishad", short: "UP Board", official_site: "https://upmsp.edu.in"}
+    level: state
+    dept: board
+    state: Uttar Pradesh
+  - id: up-scholarship
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://scholarship.up.gov.in/
+    org: {name: "Uttar Pradesh Scholarship and Fee Reimbursement", short: "UP Scholarship", official_site: "https://scholarship.up.gov.in"}
+    level: state
+    dept: other
+    state: Uttar Pradesh
+  - id: uphesc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection reset. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://uphesc.org/
+    org: {name: "Uttar Pradesh Higher Education Services Commission", short: "UPHESC", official_site: "https://uphesc.org"}
+    level: state
+    dept: teaching
+    state: Uttar Pradesh
+  - id: ccsu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.ccsuniversity.ac.in/
+    org: {name: "Chaudhary Charan Singh University", short: "CCS University", official_site: "https://www.ccsuniversity.ac.in"}
+    level: university
+    dept: university
+    state: Uttar Pradesh
+  - id: allduniv
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 36 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.allduniv.ac.in/
+    org: {name: "University of Allahabad", short: "Allahabad University", official_site: "https://www.allduniv.ac.in"}
+    level: university
+    dept: university
+    state: Uttar Pradesh
+  - id: bhu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.bhu.ac.in/
+    org: {name: "Banaras Hindu University", short: "BHU", official_site: "https://www.bhu.ac.in"}
+    level: university
+    dept: university
+    state: Uttar Pradesh
+  - id: csbc-bihar
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://csbc.bihar.gov.in/
+    org: {name: "Central Selection Board of Constable Bihar", short: "CSBC Bihar", official_site: "https://csbc.bihar.gov.in"}
+    level: state
+    dept: police
+    state: Bihar
+  - id: bseb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection reset. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://biharboardonline.bihar.gov.in/
+    org: {name: "Bihar School Examination Board", short: "BSEB", official_site: "https://biharboardonline.bihar.gov.in"}
+    level: state
+    dept: board
+    state: Bihar
+  - id: bihar-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://police.bihar.gov.in/
+    org: {name: "Bihar Police", short: "Bihar Police", official_site: "https://police.bihar.gov.in"}
+    level: state
+    dept: police
+    state: Bihar
+  - id: btsc-bihar
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://btsc.bihar.gov.in/
+    org: {name: "Bihar Technical Service Commission", short: "BTSC", official_site: "https://btsc.bihar.gov.in"}
+    level: state
+    dept: state-psc
+    state: Bihar
+  - id: bihar-pms
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://pmsonline.bih.nic.in/
+    org: {name: "Bihar Post Matric Scholarship Portal", short: "Bihar Scholarship", official_site: "https://pmsonline.bih.nic.in"}
+    level: state
+    dept: other
+    state: Bihar
+  - id: patna-univ
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://patnauniversity.ac.in/
+    org: {name: "Patna University", short: "Patna University", official_site: "https://patnauniversity.ac.in"}
+    level: university
+    dept: university
+    state: Bihar
+  - id: lnmu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from www.lnmu.ac.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.lnmu.ac.in/
+    org: {name: "Lalit Narayan Mithila University", short: "LNMU", official_site: "https://www.lnmu.ac.in"}
+    level: university
+    dept: university
+    state: Bihar
+  - id: mpesb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://esb.mp.gov.in/
+    org: {name: "Madhya Pradesh Employees Selection Board", short: "MPESB", official_site: "https://esb.mp.gov.in"}
+    level: state
+    dept: state-psc
+    state: Madhya Pradesh
+  - id: mp-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://mppolice.gov.in/
+    org: {name: "Madhya Pradesh Police", short: "MP Police", official_site: "https://mppolice.gov.in"}
+    level: state
+    dept: police
+    state: Madhya Pradesh
+  - id: mpbse
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://mpbse.nic.in/
+    org: {name: "Madhya Pradesh Board of Secondary Education", short: "MPBSE", official_site: "https://mpbse.nic.in"}
+    level: state
+    dept: board
+    state: Madhya Pradesh
+  - id: mp-scholarship
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://scholarshipportal.mp.nic.in/
+    org: {name: "Madhya Pradesh Scholarship Portal", short: "MP Scholarship", official_site: "https://scholarshipportal.mp.nic.in"}
+    level: state
+    dept: other
+    state: Madhya Pradesh
+  - id: rssb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rssb.rajasthan.gov.in/
+    org: {name: "Rajasthan Staff Selection Board", short: "RSSB", official_site: "https://rssb.rajasthan.gov.in"}
+    level: state
+    dept: state-psc
+    state: Rajasthan
+  - id: rajasthan-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://police.rajasthan.gov.in/
+    org: {name: "Rajasthan Police", short: "Rajasthan Police", official_site: "https://police.rajasthan.gov.in"}
+    level: state
+    dept: police
+    state: Rajasthan
+  - id: rbse
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rajeduboard.rajasthan.gov.in/
+    org: {name: "Rajasthan Board of Secondary Education", short: "RBSE", official_site: "https://rajeduboard.rajasthan.gov.in"}
+    level: state
+    dept: board
+    state: Rajasthan
+  - id: uniraj
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://uniraj.ac.in/
+    org: {name: "University of Rajasthan", short: "Uniraj", official_site: "https://uniraj.ac.in"}
+    level: university
+    dept: university
+    state: Rajasthan
+  - id: jssc-gov
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.jssc.gov.in/
+    org: {name: "Jharkhand Staff Selection Commission", short: "JSSC", official_site: "https://www.jssc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Jharkhand
+  - id: jac
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://jac.jharkhand.gov.in/
+    org: {name: "Jharkhand Academic Council", short: "JAC", official_site: "https://jac.jharkhand.gov.in"}
+    level: state
+    dept: board
+    state: Jharkhand
+  - id: jharkhand-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://jhpolice.gov.in/
+    org: {name: "Jharkhand Police", short: "Jharkhand Police", official_site: "https://jhpolice.gov.in"}
+    level: state
+    dept: police
+    state: Jharkhand
+  - id: hpsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 22 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://hpsc.gov.in/
+    org: {name: "Haryana Public Service Commission", short: "HPSC", official_site: "https://hpsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Haryana
+  - id: haryana-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 1 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://haryanapolice.gov.in/
+    org: {name: "Haryana Police", short: "Haryana Police", official_site: "https://haryanapolice.gov.in"}
+    level: state
+    dept: police
+    state: Haryana
+  - id: bseh
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://bseh.org.in/
+    org: {name: "Board of School Education Haryana", short: "BSEH", official_site: "https://bseh.org.in"}
+    level: state
+    dept: board
+    state: Haryana
+  - id: mdu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://mdu.ac.in/
+    org: {name: "Maharshi Dayanand University", short: "MDU Rohtak", official_site: "https://mdu.ac.in"}
+    level: university
+    dept: university
+    state: Haryana
+  - id: ukpsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ukpsc.gov.in/
+    org: {name: "Uttarakhand Public Service Commission", short: "UKPSC", official_site: "https://ukpsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Uttarakhand
+  - id: uk-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://uttarakhandpolice.uk.gov.in/
+    org: {name: "Uttarakhand Police", short: "Uttarakhand Police", official_site: "https://uttarakhandpolice.uk.gov.in"}
+    level: state
+    dept: police
+    state: Uttarakhand
+  - id: ubse
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ubse.uk.gov.in/
+    org: {name: "Uttarakhand Board of School Education", short: "UBSE", official_site: "https://ubse.uk.gov.in"}
+    level: state
+    dept: board
+    state: Uttarakhand
+  - id: dsssb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://dsssb.delhi.gov.in/
+    org: {name: "Delhi Subordinate Services Selection Board", short: "DSSSB", official_site: "https://dsssb.delhi.gov.in"}
+    level: state
+    dept: state-psc
+    state: Delhi
+  - id: delhi-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://delhipolice.gov.in/
+    org: {name: "Delhi Police", short: "Delhi Police", official_site: "https://delhipolice.gov.in"}
+    level: state
+    dept: police
+    state: Delhi
+  - id: du
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 14 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.du.ac.in/
+    org: {name: "University of Delhi", short: "Delhi University", official_site: "https://www.du.ac.in"}
+    level: university
+    dept: university
+    state: Delhi
+  - id: edudel
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://edudel.nic.in/
+    org: {name: "Directorate of Education Delhi", short: "Delhi Education", official_site: "https://edudel.nic.in"}
+    level: state
+    dept: teaching
+    state: Delhi
+  - id: ppsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ppsc.gov.in/
+    org: {name: "Punjab Public Service Commission", short: "PPSC", official_site: "https://ppsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Punjab
+  - id: psssb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://sssb.punjab.gov.in/
+    org: {name: "Punjab Subordinate Services Selection Board", short: "PSSSB", official_site: "https://sssb.punjab.gov.in"}
+    level: state
+    dept: state-psc
+    state: Punjab
+  - id: punjab-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://punjabpolice.gov.in/
+    org: {name: "Punjab Police", short: "Punjab Police", official_site: "https://punjabpolice.gov.in"}
+    level: state
+    dept: police
+    state: Punjab
+  - id: pseb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from www.pseb.ac.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.pseb.ac.in/
+    org: {name: "Punjab School Education Board", short: "PSEB", official_site: "https://www.pseb.ac.in"}
+    level: state
+    dept: board
+    state: Punjab
+  - id: gsssb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://gsssb.gujarat.gov.in/
+    org: {name: "Gujarat Subordinate Service Selection Board", short: "GSSSB", official_site: "https://gsssb.gujarat.gov.in"}
+    level: state
+    dept: state-psc
+    state: Gujarat
+  - id: ojas-gujarat
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 15 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ojas.gujarat.gov.in/
+    org: {name: "Gujarat OJAS recruitment portal", short: "OJAS", official_site: "https://ojas.gujarat.gov.in"}
+    level: state
+    dept: state-psc
+    state: Gujarat
+  - id: gseb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://gseb.org/
+    org: {name: "Gujarat Secondary and Higher Secondary Education Board", short: "GSEB", official_site: "https://gseb.org"}
+    level: state
+    dept: board
+    state: Gujarat
+  - id: mpsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://mpsc.gov.in/
+    org: {name: "Maharashtra Public Service Commission", short: "MPSC", official_site: "https://mpsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Maharashtra
+  - id: maha-police
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://mahapolice.gov.in/
+    org: {name: "Maharashtra Police", short: "Maharashtra Police", official_site: "https://mahapolice.gov.in"}
+    level: state
+    dept: police
+    state: Maharashtra
+  - id: mahahsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.mahahsscboard.in/
+    org: {name: "Maharashtra State Board of Secondary and Higher Secondary Education", short: "Maharashtra Board", official_site: "https://www.mahahsscboard.in"}
+    level: state
+    dept: board
+    state: Maharashtra
+  - id: opsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://opsc.gov.in/
+    org: {name: "Odisha Public Service Commission", short: "OPSC", official_site: "https://opsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Odisha
+  - id: ossc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ossc.gov.in/
+    org: {name: "Odisha Staff Selection Commission", short: "OSSC", official_site: "https://ossc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Odisha
+  - id: kpsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: malformed HTTP headers. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://kpsc.kar.nic.in/
+    org: {name: "Karnataka Public Service Commission", short: "KPSC", official_site: "https://kpsc.kar.nic.in"}
+    level: state
+    dept: state-psc
+    state: Karnataka
+  - id: keralapsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 4 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.keralapsc.gov.in/
+    org: {name: "Kerala Public Service Commission", short: "Kerala PSC", official_site: "https://www.keralapsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Kerala
+  - id: wbpsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://wbpsc.gov.in/
+    org: {name: "West Bengal Public Service Commission", short: "WBPSC", official_site: "https://wbpsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: West Bengal
+  - id: wbssc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://wbssc.gov.in/
+    org: {name: "West Bengal School Service Commission", short: "WBSSC", official_site: "https://wbssc.gov.in"}
+    level: state
+    dept: teaching
+    state: West Bengal
+  - id: tspsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.tspsc.gov.in/
+    org: {name: "Telangana State Public Service Commission", short: "TSPSC", official_site: "https://www.tspsc.gov.in"}
+    level: state
+    dept: state-psc
+    state: Telangana
+  - id: appsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://psc.ap.gov.in/
+    org: {name: "Andhra Pradesh Public Service Commission", short: "APPSC", official_site: "https://psc.ap.gov.in"}
+    level: state
+    dept: state-psc
+    state: Andhra Pradesh
+  - id: hppsc
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: server needs unsafe TLS renegotiation. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.hppsc.hp.gov.in/
+    org: {name: "Himachal Pradesh Public Service Commission", short: "HPPSC", official_site: "https://www.hppsc.hp.gov.in"}
+    level: state
+    dept: state-psc
+    state: Himachal Pradesh
+  - id: hpsssb
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from hpsssb.hp.gov.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://hpsssb.hp.gov.in/
+    org: {name: "Himachal Pradesh Staff Selection Commission", short: "HPSSSB", official_site: "https://hpsssb.hp.gov.in"}
+    level: state
+    dept: state-psc
+    state: Himachal Pradesh
+  - id: cg-vyapam
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://vyapam.cgstate.gov.in/
+    org: {name: "Chhattisgarh Professional Examination Board", short: "CG Vyapam", official_site: "https://vyapam.cgstate.gov.in"}
+    level: state
+    dept: state-psc
+    state: Chhattisgarh
+  - id: joinindiannavy
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.joinindiannavy.gov.in/
+    org: {name: "Indian Navy recruitment", short: "Indian Navy", official_site: "https://www.joinindiannavy.gov.in"}
+    level: defence
+    dept: defence
+  - id: crpf
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://crpf.gov.in/
+    org: {name: "Central Reserve Police Force", short: "CRPF", official_site: "https://crpf.gov.in"}
+    level: defence
+    dept: defence
+  - id: bsf-rectt
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 1 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://rectt.bsf.gov.in/
+    org: {name: "Border Security Force recruitment", short: "BSF", official_site: "https://rectt.bsf.gov.in"}
+    level: defence
+    dept: defence
+  - id: cisf-rectt
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate does not match the host. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.cisfrectt.cisf.gov.in/
+    org: {name: "Central Industrial Security Force recruitment", short: "CISF", official_site: "https://www.cisfrectt.cisf.gov.in"}
+    level: defence
+    dept: defence
+  - id: itbp-rectt
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://recruitment.itbpolice.nic.in/
+    org: {name: "Indo-Tibetan Border Police recruitment", short: "ITBP", official_site: "https://recruitment.itbpolice.nic.in"}
+    level: defence
+    dept: defence
+  - id: ssb-rectt
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ssb.nic.in/
+    org: {name: "Sashastra Seema Bal", short: "SSB", official_site: "https://ssb.nic.in"}
+    level: defence
+    dept: defence
+  - id: assam-rifles
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: connection timed out. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://assamrifles.gov.in/
+    org: {name: "Assam Rifles recruitment", short: "Assam Rifles", official_site: "https://assamrifles.gov.in"}
+    level: defence
+    dept: defence
+  - id: indiapost-gds
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 40 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://indiapostgdsonline.gov.in/
+    org: {name: "India Post Gramin Dak Sevak", short: "India Post GDS", official_site: "https://indiapostgdsonline.gov.in"}
+    level: central
+    dept: postal
+  - id: dop-gov
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 16 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://dop.gov.in/
+    org: {name: "Department of Posts", short: "Dept of Posts", official_site: "https://dop.gov.in"}
+    level: central
+    dept: postal
+  - id: wcd-central
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://wcd.nic.in/
+    org: {name: "Ministry of Women and Child Development", short: "WCD", official_site: "https://wcd.nic.in"}
+    level: central
+    dept: other
+  - id: wcd-bihar
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://wcd.bih.nic.in/
+    org: {name: "Bihar Social Welfare Department (Anganwadi)", short: "WCD Bihar", official_site: "https://wcd.bih.nic.in"}
+    level: state
+    dept: other
+    state: Bihar
+  - id: wcd-up
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: host does not resolve. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://wcd.up.nic.in/
+    org: {name: "Uttar Pradesh Women and Child Development (Anganwadi)", short: "WCD UP", official_site: "https://wcd.up.nic.in"}
+    level: state
+    dept: other
+    state: Uttar Pradesh
+  - id: nsp
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 2 items parsed (0 items). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://scholarships.gov.in/
+    org: {name: "National Scholarship Portal", short: "NSP", official_site: "https://scholarships.gov.in"}
+    level: central
+    dept: other
+  - id: minority-affairs
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://minorityaffairs.gov.in/
+    org: {name: "Ministry of Minority Affairs", short: "Minority Affairs", official_site: "https://minorityaffairs.gov.in"}
+    level: central
+    dept: other
+  - id: pmkisan
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): unreachable: TLS certificate not trusted. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://pmkisan.gov.in/
+    org: {name: "PM-KISAN", short: "PM-KISAN", official_site: "https://pmkisan.gov.in"}
+    level: central
+    dept: other
+  - id: myscheme
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (zero notice rows parsed). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.myscheme.gov.in/
+    org: {name: "myScheme national scheme portal", short: "myScheme", official_site: "https://www.myscheme.gov.in"}
+    level: central
+    dept: other
+  - id: pmindia
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 0 items parsed (blocked: 403 from www.pmindia.gov.in (possible geo-block; mark needs_proxy)). Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.pmindia.gov.in/
+    org: {name: "Prime Minister's Office", short: "PMO", official_site: "https://www.pmindia.gov.in"}
+    level: central
+    dept: other
+  - id: ignou
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 3 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.ignou.ac.in/
+    org: {name: "Indira Gandhi National Open University", short: "IGNOU", official_site: "https://www.ignou.ac.in"}
+    level: university
+    dept: university
+  - id: jnu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 29 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://jnu.ac.in/
+    org: {name: "Jawaharlal Nehru University", short: "JNU", official_site: "https://jnu.ac.in"}
+    level: university
+    dept: university
+  - id: aktu
+    enabled: false
+    reason: "Local pre-screen from a laptop (not evidence): robots allowed, 16 items parsed. Runner probe pending; do not enable before it passes and the terms are read."
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://aktu.ac.in/
+    org: {name: "Dr. A.P.J. Abdul Kalam Technical University", short: "AKTU", official_site: "https://aktu.ac.in"}
+    level: university
+    dept: university
+    state: Uttar Pradesh

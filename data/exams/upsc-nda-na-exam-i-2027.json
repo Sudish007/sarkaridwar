@@ -216,5 +216,7 @@
     "reviewed_at": "2026-12-10T17:33:57Z",
     "extractor": "rules-fallback",
     "source_sha256": "6afd06e833c9482eb091cbf9aa856410db8a34d7bb9c78dba4daf3c6b6324698"
-  }
+  },
+  "state": null,
+  "dept": "upsc"
 }

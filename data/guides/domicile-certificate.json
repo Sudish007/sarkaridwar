@@ -1,0 +1,38 @@
+{
+  "id": "domicile-certificate",
+  "title_en": "How to apply for a domicile (residence) certificate",
+  "summary_en": "A domicile or residence certificate proves you live in a state. Your state revenue department issues it after you apply on its e-District portal with address and residence proof. Many state jobs and admissions ask for it.",
+  "steps": [
+    "Open your state e-District portal and log in.",
+    "Choose the domicile, residence or nativity certificate service.",
+    "Fill in the form with your permanent address and years of residence.",
+    "Upload identity, address and residence proof.",
+    "Submit, note the application number and wait for verification.",
+    "Download the certificate when it is issued."
+  ],
+  "documents_needed": [
+    "Aadhaar or voter ID",
+    "School leaving or mark sheet showing the state",
+    "Electricity bill, ration card or property paper",
+    "Parent's domicile certificate, if asked"
+  ],
+  "fee_note": "Set by each state. Check the portal.",
+  "official_links": [
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Who needs a domicile certificate?",
+      "a": "Candidates for state government jobs, state quota admissions and some scholarships."
+    },
+    {
+      "q": "Is the residence period fixed?",
+      "a": "Each state sets its own minimum period of residence. Read your state's rule."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

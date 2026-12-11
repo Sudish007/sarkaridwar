@@ -1,0 +1,43 @@
+{
+  "id": "caste-certificate",
+  "title_en": "How to apply for a caste certificate",
+  "summary_en": "A caste certificate is issued by your state government, usually through its e-District portal or a Common Service Centre. You apply with an identity proof, address proof and a self-declaration, then the revenue office verifies the details and issues a digital certificate.",
+  "steps": [
+    "Open your state's e-District or citizen service portal and register with your mobile number.",
+    "Choose the caste (SC, ST or OBC) certificate service and fill in the form.",
+    "Upload the documents and the self-declaration the portal asks for.",
+    "Pay the fee if your state charges one and note the application number.",
+    "Track the application. The revenue officer verifies it and the certificate is released for download.",
+    "Save the PDF and keep a copy in DigiLocker if your state supports it."
+  ],
+  "documents_needed": [
+    "Aadhaar or another photo identity proof",
+    "Address proof",
+    "Passport size photograph",
+    "Self-declaration or affidavit as asked by the state",
+    "Caste certificate of a parent or relative, if available"
+  ],
+  "fee_note": "Fee and validity are set by each state. Check the service page before paying.",
+  "official_links": [
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Is a caste certificate from one state valid in another?",
+      "a": "Usually it is valid for reservation only in the state that issued it. For central government jobs the central format applies. Read the job notice for the exact format."
+    },
+    {
+      "q": "Can I apply without going to an office?",
+      "a": "Many states accept online applications and issue a digital certificate. Some still ask for a visit during verification."
+    },
+    {
+      "q": "What if my application is rejected?",
+      "a": "The portal shows the reason. Correct the document or detail and apply again, or appeal to the officer named in the rejection order."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

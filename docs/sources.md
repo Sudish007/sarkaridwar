@@ -58,3 +58,139 @@ A source is enabled only when robots.txt allows `SarkariDwarBot/1.0` for the lis
 - job: [Extension of time for receipt of applications to the post of Accounts Officer (Finance) - ](https://www.isro.gov.in/DOSRecruitment11.html)
 - admit-card: [Advt No.ISTRAC:02:2026 dated 27.06.2026 - Download Skill Test Admit Card for shortlisted c](https://www.isro.gov.in/ISTRACRecruitment4.html)
 
+## Rework v2 candidates: local pre-screen
+
+Added in rework v2 (plan A3). Checked once from a developer laptop with the honest `SarkariDwarBot` user agent, robots.txt honoured and TLS verified. This is **not** enabling evidence (a laptop is not the Actions runner); every candidate below stays `enabled: false` until `probe.yml` passes on the runner and its terms page has been read. 'Items parsed' uses the generic `notice-table` adapter with a PDF link pattern, so a low count can also mean the list needs a tuned pattern or a JavaScript-free page.
+
+| Source | Dept | State | Local pre-screen | Enabled |
+|---|---|---|---|---|
+| [ssc-sr](https://sscsr.gov.in/) (SSC SR) | ssc |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [ssc-kkr](https://ssckkr.kar.nic.in/) (SSC KKR) | ssc |  | unreachable: TLS certificate not trusted | no |
+| [ssc-er](https://sscer.org/) (SSC ER) | ssc |  | robots allowed, 40 items parsed | no |
+| [ssc-wr](https://sscwr.net/) (SSC WR) | ssc |  | robots allowed, 40 items parsed | no |
+| [ssc-nwr](https://sscnwr.org/) (SSC NWR) | ssc |  | robots disallows SarkariDwarBot | no |
+| [ssc-mpr](https://sscmpr.org/) (SSC MPR) | ssc |  | unreachable: TLS certificate does not match the host | no |
+| [rrb-ahmedabad](https://rrbahmedabad.gov.in/) (RRB Ahmedabad) | railway |  | unreachable: connection timed out | no |
+| [rrb-ajmer](https://rrbajmer.gov.in/) (RRB Ajmer) | railway |  | unreachable: connection timed out | no |
+| [rrb-bhopal](https://rrbbhopal.gov.in/) (RRB Bhopal) | railway |  | unreachable: host does not resolve | no |
+| [rrb-bilaspur](https://rrbbilaspur.gov.in/) (RRB Bilaspur) | railway |  | unreachable: connection timed out | no |
+| [rrb-chennai](https://rrbchennai.gov.in/) (RRB Chennai) | railway |  | unreachable: TLS handshake failure | no |
+| [rrb-gorakhpur](https://rrbgkp.gov.in/) (RRB Gorakhpur) | railway |  | unreachable: TLS handshake failure | no |
+| [rrb-guwahati](https://rrbguwahati.gov.in/) (RRB Guwahati) | railway |  | unreachable: connection timed out | no |
+| [rrb-kolkata](https://rrbkolkata.gov.in/) (RRB Kolkata) | railway |  | unreachable: TLS handshake failure | no |
+| [rrb-mumbai](https://rrbmumbai.gov.in/) (RRB Mumbai) | railway |  | unreachable: TLS handshake failure | no |
+| [rrb-muzaffarpur](https://rrbmuzaffarpur.gov.in/) (RRB Muzaffarpur) | railway |  | unreachable: TLS certificate not trusted | no |
+| [rrb-secunderabad](https://rrbsecunderabad.nic.in/) (RRB Secunderabad) | railway |  | unreachable: connection timed out | no |
+| [rrb-trivandrum](https://rrbthiruvananthapuram.gov.in/) (RRB Thiruvananthapuram) | railway |  | unreachable: host does not resolve | no |
+| [rrb-jammu](https://rrbjammu.nic.in/) (RRB Jammu) | railway |  | unreachable: connection timed out | no |
+| [rrb-malda](https://rrbmalda.gov.in/) (RRB Malda) | railway |  | unreachable: TLS certificate not trusted | no |
+| [rrc-nr](https://rrcnr.org/) (RRC NR) | railway |  | robots allowed, 0 items parsed (blocked: 403 from rrcnr.org (possible geo-block; mark needs_proxy)) | no |
+| [rrc-cr](https://rrccr.com/) (RRC CR) | railway |  | robots allowed, 1 items parsed (0 items) | no |
+| [rrc-wr](https://rrc-wr.com/) (RRC WR) | railway |  | robots allowed, 40 items parsed | no |
+| [rrc-ser](https://rrcser.co.in/) (RRC SER) | railway |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [rrc-ecr](https://rrcecr.gov.in/) (RRC ECR) | railway |  | unreachable: connection timed out | no |
+| [rrc-pryj](https://rrcpryj.org/) (RRC NCR) | railway |  | robots allowed, 0 items parsed (blocked: 403 from rrcpryj.org (possible geo-block; mark needs_proxy)) | no |
+| [sbi-careers-legacy](https://sbi.co.in/web/careers/current-openings) (SBI) | bank |  | robots allowed, 0 items parsed (HTTP 404) | no |
+| [rbi-opportunities](https://opportunities.rbi.org.in/Scripts/Vacancies.aspx) (RBI) | bank |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [nabard-careers](https://www.nabard.org/careers-notices.aspx) (NABARD) | bank |  | unreachable: TLS certificate not trusted | no |
+| [nta-ugcnet](https://ugcnet.nta.ac.in/) (NTA UGC NET) | university |  | robots allowed, 14 items parsed | no |
+| [nta-neet](https://neet.nta.nic.in/) (NTA NEET) | university |  | robots allowed, 0 items parsed (blocked: 403 from neet.nta.nic.in (possible geo-block; mark needs_proxy)) | no |
+| [nta-cuet](https://cuet.nta.nic.in/) (NTA CUET) | university |  | robots allowed, 12 items parsed | no |
+| [nta-jeemain](https://jeemain.nta.nic.in/) (NTA JEE Main) | university |  | robots allowed, 0 items parsed (blocked: 403 from jeemain.nta.nic.in (possible geo-block; mark needs_proxy)) | no |
+| [nios](https://www.nios.ac.in/) (NIOS) | board |  | robots allowed, 2 items parsed (0 items) | no |
+| [cisce](https://cisce.org/) (CISCE) | board |  | robots allowed, 0 items parsed (blocked: 403 from cisce.org (possible geo-block; mark needs_proxy)) | no |
+| [ncs-portal](https://www.ncs.gov.in/) (NCS) | other |  | robots allowed, 3 items parsed | no |
+| [dopt-recruitment](https://dopt.gov.in/) (DoPT) | other |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [upsssc](https://upsssc.gov.in/) (UPSSSC) | state-psc | Uttar Pradesh | unreachable: server needs unsafe TLS renegotiation | no |
+| [uppbpb](https://uppbpb.gov.in/) (UPPBPB) | police | Uttar Pradesh | robots allowed, 5 items parsed | no |
+| [upmsp](https://upmsp.edu.in/) (UP Board) | board | Uttar Pradesh | robots allowed, 40 items parsed | no |
+| [up-scholarship](https://scholarship.up.gov.in/) (UP Scholarship) | other | Uttar Pradesh | unreachable: server needs unsafe TLS renegotiation | no |
+| [uphesc](https://uphesc.org/) (UPHESC) | teaching | Uttar Pradesh | unreachable: connection reset | no |
+| [ccsu](https://www.ccsuniversity.ac.in/) (CCS University) | university | Uttar Pradesh | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [allduniv](https://www.allduniv.ac.in/) (Allahabad University) | university | Uttar Pradesh | robots allowed, 36 items parsed | no |
+| [bhu](https://www.bhu.ac.in/) (BHU) | university | Uttar Pradesh | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [csbc-bihar](https://csbc.bihar.gov.in/) (CSBC Bihar) | police | Bihar | robots allowed, 40 items parsed | no |
+| [bseb](https://biharboardonline.bihar.gov.in/) (BSEB) | board | Bihar | unreachable: connection reset | no |
+| [bihar-police](https://police.bihar.gov.in/) (Bihar Police) | police | Bihar | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [btsc-bihar](https://btsc.bihar.gov.in/) (BTSC) | state-psc | Bihar | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [bihar-pms](https://pmsonline.bih.nic.in/) (Bihar Scholarship) | other | Bihar | unreachable: connection timed out | no |
+| [patna-univ](https://patnauniversity.ac.in/) (Patna University) | university | Bihar | unreachable: TLS certificate does not match the host | no |
+| [lnmu](https://www.lnmu.ac.in/) (LNMU) | university | Bihar | robots allowed, 0 items parsed (blocked: 403 from www.lnmu.ac.in (possible geo-block; mark needs_proxy)) | no |
+| [mpesb](https://esb.mp.gov.in/) (MPESB) | state-psc | Madhya Pradesh | unreachable: server needs unsafe TLS renegotiation | no |
+| [mp-police](https://mppolice.gov.in/) (MP Police) | police | Madhya Pradesh | unreachable: TLS certificate not trusted | no |
+| [mpbse](https://mpbse.nic.in/) (MPBSE) | board | Madhya Pradesh | unreachable: TLS certificate not trusted | no |
+| [mp-scholarship](https://scholarshipportal.mp.nic.in/) (MP Scholarship) | other | Madhya Pradesh | unreachable: host does not resolve | no |
+| [rssb](https://rssb.rajasthan.gov.in/) (RSSB) | state-psc | Rajasthan | unreachable: server needs unsafe TLS renegotiation | no |
+| [rajasthan-police](https://police.rajasthan.gov.in/) (Rajasthan Police) | police | Rajasthan | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [rbse](https://rajeduboard.rajasthan.gov.in/) (RBSE) | board | Rajasthan | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [uniraj](https://uniraj.ac.in/) (Uniraj) | university | Rajasthan | robots allowed, 40 items parsed | no |
+| [jssc-gov](https://www.jssc.gov.in/) (JSSC) | state-psc | Jharkhand | unreachable: host does not resolve | no |
+| [jac](https://jac.jharkhand.gov.in/) (JAC) | board | Jharkhand | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [jharkhand-police](https://jhpolice.gov.in/) (Jharkhand Police) | police | Jharkhand | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [hpsc](https://hpsc.gov.in/) (HPSC) | state-psc | Haryana | robots allowed, 22 items parsed | no |
+| [haryana-police](https://haryanapolice.gov.in/) (Haryana Police) | police | Haryana | robots allowed, 1 items parsed (0 items) | no |
+| [bseh](https://bseh.org.in/) (BSEH) | board | Haryana | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [mdu](https://mdu.ac.in/) (MDU Rohtak) | university | Haryana | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [ukpsc](https://ukpsc.gov.in/) (UKPSC) | state-psc | Uttarakhand | unreachable: host does not resolve | no |
+| [uk-police](https://uttarakhandpolice.uk.gov.in/) (Uttarakhand Police) | police | Uttarakhand | unreachable: server needs unsafe TLS renegotiation | no |
+| [ubse](https://ubse.uk.gov.in/) (UBSE) | board | Uttarakhand | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [dsssb](https://dsssb.delhi.gov.in/) (DSSSB) | state-psc | Delhi | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [delhi-police](https://delhipolice.gov.in/) (Delhi Police) | police | Delhi | robots allowed, 2 items parsed (0 items) | no |
+| [du](https://www.du.ac.in/) (Delhi University) | university | Delhi | robots allowed, 14 items parsed | no |
+| [edudel](https://edudel.nic.in/) (Delhi Education) | teaching | Delhi | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [ppsc](https://ppsc.gov.in/) (PPSC) | state-psc | Punjab | unreachable: TLS certificate not trusted | no |
+| [psssb](https://sssb.punjab.gov.in/) (PSSSB) | state-psc | Punjab | unreachable: server needs unsafe TLS renegotiation | no |
+| [punjab-police](https://punjabpolice.gov.in/) (Punjab Police) | police | Punjab | unreachable: server needs unsafe TLS renegotiation | no |
+| [pseb](https://www.pseb.ac.in/) (PSEB) | board | Punjab | robots allowed, 0 items parsed (blocked: 403 from www.pseb.ac.in (possible geo-block; mark needs_proxy)) | no |
+| [gsssb](https://gsssb.gujarat.gov.in/) (GSSSB) | state-psc | Gujarat | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [ojas-gujarat](https://ojas.gujarat.gov.in/) (OJAS) | state-psc | Gujarat | robots allowed, 15 items parsed | no |
+| [gseb](https://gseb.org/) (GSEB) | board | Gujarat | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [mpsc](https://mpsc.gov.in/) (MPSC) | state-psc | Maharashtra | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [maha-police](https://mahapolice.gov.in/) (Maharashtra Police) | police | Maharashtra | robots allowed, 40 items parsed | no |
+| [mahahsc](https://www.mahahsscboard.in/) (Maharashtra Board) | board | Maharashtra | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [opsc](https://opsc.gov.in/) (OPSC) | state-psc | Odisha | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [ossc](https://ossc.gov.in/) (OSSC) | state-psc | Odisha | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [kpsc](https://kpsc.kar.nic.in/) (KPSC) | state-psc | Karnataka | unreachable: malformed HTTP headers | no |
+| [keralapsc](https://www.keralapsc.gov.in/) (Kerala PSC) | state-psc | Kerala | robots allowed, 4 items parsed | no |
+| [wbpsc](https://wbpsc.gov.in/) (WBPSC) | state-psc | West Bengal | unreachable: connection timed out | no |
+| [wbssc](https://wbssc.gov.in/) (WBSSC) | teaching | West Bengal | unreachable: connection timed out | no |
+| [tspsc](https://www.tspsc.gov.in/) (TSPSC) | state-psc | Telangana | unreachable: host does not resolve | no |
+| [appsc](https://psc.ap.gov.in/) (APPSC) | state-psc | Andhra Pradesh | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [hppsc](https://www.hppsc.hp.gov.in/) (HPPSC) | state-psc | Himachal Pradesh | unreachable: server needs unsafe TLS renegotiation | no |
+| [hpsssb](https://hpsssb.hp.gov.in/) (HPSSSB) | state-psc | Himachal Pradesh | robots allowed, 0 items parsed (blocked: 403 from hpsssb.hp.gov.in (possible geo-block; mark needs_proxy)) | no |
+| [cg-vyapam](https://vyapam.cgstate.gov.in/) (CG Vyapam) | state-psc | Chhattisgarh | unreachable: connection timed out | no |
+| [joinindiannavy](https://www.joinindiannavy.gov.in/) (Indian Navy) | defence |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [crpf](https://crpf.gov.in/) (CRPF) | defence |  | unreachable: TLS certificate does not match the host | no |
+| [bsf-rectt](https://rectt.bsf.gov.in/) (BSF) | defence |  | robots allowed, 1 items parsed (0 items) | no |
+| [cisf-rectt](https://www.cisfrectt.cisf.gov.in/) (CISF) | defence |  | unreachable: TLS certificate does not match the host | no |
+| [itbp-rectt](https://recruitment.itbpolice.nic.in/) (ITBP) | defence |  | robots allowed, 2 items parsed (0 items) | no |
+| [ssb-rectt](https://ssb.nic.in/) (SSB) | defence |  | unreachable: host does not resolve | no |
+| [assam-rifles](https://assamrifles.gov.in/) (Assam Rifles) | defence |  | unreachable: connection timed out | no |
+| [indiapost-gds](https://indiapostgdsonline.gov.in/) (India Post GDS) | postal |  | robots allowed, 40 items parsed | no |
+| [dop-gov](https://dop.gov.in/) (Dept of Posts) | postal |  | robots allowed, 16 items parsed | no |
+| [wcd-central](https://wcd.nic.in/) (WCD) | other |  | unreachable: host does not resolve | no |
+| [wcd-bihar](https://wcd.bih.nic.in/) (WCD Bihar) | other | Bihar | unreachable: host does not resolve | no |
+| [wcd-up](https://wcd.up.nic.in/) (WCD UP) | other | Uttar Pradesh | unreachable: host does not resolve | no |
+| [nsp](https://scholarships.gov.in/) (NSP) | other |  | robots allowed, 2 items parsed (0 items) | no |
+| [minority-affairs](https://minorityaffairs.gov.in/) (Minority Affairs) | other |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [pmkisan](https://pmkisan.gov.in/) (PM-KISAN) | other |  | unreachable: TLS certificate not trusted | no |
+| [myscheme](https://www.myscheme.gov.in/) (myScheme) | other |  | robots allowed, 0 items parsed (zero notice rows parsed) | no |
+| [pmindia](https://www.pmindia.gov.in/) (PMO) | other |  | robots allowed, 0 items parsed (blocked: 403 from www.pmindia.gov.in (possible geo-block; mark needs_proxy)) | no |
+| [ignou](https://www.ignou.ac.in/) (IGNOU) | university |  | robots allowed, 3 items parsed | no |
+| [jnu](https://jnu.ac.in/) (JNU) | university |  | robots allowed, 29 items parsed | no |
+| [aktu](https://aktu.ac.in/) (AKTU) | university | Uttar Pradesh | robots allowed, 16 items parsed | no |
+
+Summary of the pre-screen: 115 candidates, 21 parse at least 3 items locally, 65 allow our user agent, 49 were unreachable (DNS, timeout or TLS), 1 disallow it.
+
+## Extractor and scoring replay (rework v2, A2)
+
+The threshold stays 0.60, the minimum title length (12) and the title-is-a-link gate are unchanged. What changed is extraction: the date a notice list shows next to a row is now recorded as the notification date with that text as its quote (only when it parses, falls in the date window and no later exam, result or admit-card date contradicts it), more date, vacancy, fee-table and age patterns, two-digit years, and cleaner list titles.
+
+Replay on 2026-12-11 against a copy of data/, laptop network, five enabled sources, no LLM (scripts/replay_quarantine.py; nothing in the repo changed):
+
+| | Before | After |
+|---|---|---|
+| Published | 30 | 38 |
+| Quarantined | 34 | 26 |
+
+8 of the 34 quarantined items (all JPSC press releases with a list date) now clear 0.60 on merit, each with a real title and a quoted date. The other 26 stay out: 18 score 0.50 with no readable PDF text and no date, 5 have no recognisable kind (ICMR notices), 1 is older than the date window, 2 score lower. 8 more candidates were deferred by the per-source share of 12 per run, and 9 ICMR PDFs on cdnbbsr.s3waas.gov.in are skipped because that host's robots.txt disallows them (respected, not worked around). The real post-backfill numbers come from the Actions run (see docs/counts.md).

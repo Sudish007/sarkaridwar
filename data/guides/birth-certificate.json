@@ -1,0 +1,37 @@
+{
+  "id": "birth-certificate",
+  "title_en": "How to get a birth certificate",
+  "summary_en": "Births must be registered with the local registrar within 21 days. The registrar issues the certificate, and many states let you apply online through the Civil Registration System. Late registration needs extra documents and an order from the competent authority.",
+  "steps": [
+    "Register the birth with the local registrar of the municipal body or village office, within 21 days.",
+    "Fill in the form given by the hospital or the registrar, or apply on the Civil Registration System if your state supports it.",
+    "Submit the hospital's birth report and identity proof of the parents.",
+    "Collect the certificate or download it from the portal.",
+    "For late registration, follow your state's late registration procedure and orders."
+  ],
+  "documents_needed": [
+    "Hospital birth report or discharge slip",
+    "Parents' identity proof",
+    "Address proof",
+    "Affidavit and other proof for late registration"
+  ],
+  "fee_note": "The first copy within the time limit is free in most places. Late registration may carry a fee set by the state.",
+  "official_links": [
+    {
+      "label": "Civil Registration System",
+      "url": "https://crsorgi.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Is the 21 day limit strict?",
+      "a": "It is the legal period. After it, the late registration rules of your state apply."
+    },
+    {
+      "q": "Can I correct a name?",
+      "a": "Yes. Ask the registrar for the correction procedure and bring supporting documents."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "digilocker-documents",
+  "title_en": "How to use DigiLocker for your documents",
+  "summary_en": "DigiLocker is a government service that stores digital copies of documents such as Aadhaar, driving licence and mark sheets. Documents issued into DigiLocker by the issuing department are accepted as valid copies under the IT rules, but check whether an office wants an original.",
+  "steps": [
+    "Sign up on DigiLocker with your mobile number and Aadhaar or a username.",
+    "Set a security PIN and link your Aadhaar for access to issued documents.",
+    "Open Issued Documents to fetch documents from issuers such as boards and the transport department.",
+    "Use Upload to store personal copies. These are not issued documents.",
+    "Share a document by link with an agency that accepts DigiLocker."
+  ],
+  "documents_needed": [
+    "Mobile number",
+    "Aadhaar number, to access issued documents"
+  ],
+  "fee_note": "DigiLocker is free to use.",
+  "official_links": [
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Is an uploaded document the same as an issued one?",
+      "a": "No. Only documents pushed by the issuing department are marked as issued. Your own uploads are just copies."
+    },
+    {
+      "q": "Is DigiLocker safe?",
+      "a": "Use a strong PIN, never share your OTP and log out on shared devices."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

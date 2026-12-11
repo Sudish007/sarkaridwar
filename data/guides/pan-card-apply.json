@@ -1,0 +1,35 @@
+{
+  "id": "pan-card-apply",
+  "title_en": "How to apply for a PAN card",
+  "summary_en": "Apply for a new PAN through the Income Tax Department e-filing portal using Aadhaar based e-KYC where eligible, or through an authorised service provider. After submission you get an acknowledgement number to track the application.",
+  "steps": [
+    "Open the Income Tax e-filing portal and find the instant e-PAN or new PAN service.",
+    "Enter your Aadhaar number and verify with the OTP on your linked mobile number.",
+    "Check the details that come from Aadhaar and add any missing ones.",
+    "Submit and note the acknowledgement number.",
+    "Download the e-PAN when it is issued, or wait for the physical card if you applied for one."
+  ],
+  "documents_needed": [
+    "Aadhaar number with a linked mobile number",
+    "Proof of identity, address and date of birth if applying without Aadhaar e-KYC"
+  ],
+  "fee_note": "A fee applies to physical cards or to applications through service providers. The portal shows the current amount.",
+  "official_links": [
+    {
+      "label": "Income Tax e-filing portal",
+      "url": "https://www.incometax.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Is an e-PAN valid?",
+      "a": "Yes. The Income Tax Department treats the e-PAN as a valid PAN document."
+    },
+    {
+      "q": "How do I correct a PAN detail?",
+      "a": "Use the PAN update or correction service on the official portal and follow its document list."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

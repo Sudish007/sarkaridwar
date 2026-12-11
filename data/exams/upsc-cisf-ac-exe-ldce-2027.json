@@ -140,5 +140,7 @@
     "reviewed_at": "2026-12-10T17:34:00Z",
     "extractor": "rules-fallback",
     "source_sha256": "04247310b2bec5aa826ef9fdda598cd4af040351b925c74919452707c53aecea"
-  }
+  },
+  "state": null,
+  "dept": "defence"
 }
