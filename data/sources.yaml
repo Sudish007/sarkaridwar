@@ -256,3 +256,12 @@ sources:
     list_url: https://www.cbse.gov.in/
     org: {name: Central Board of Secondary Education, short: CBSE, official_site: https://www.cbse.gov.in}
     level: central
+  - id: apsc
+    enabled: true
+    tos: {verdict: allowed, note: "APSC disclaimer page says content is maintained by APSC and may not be current; no clause forbids automated access. robots.txt is absent (404)."}
+    link_pattern: '(?i)apsc\.nic\.in/.*\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|rules|syllab|question|sample'
+    adapter: notice-table
+    list_url: https://apsc.nic.in/
+    org: {name: Assam Public Service Commission, short: APSC, official_site: https://apsc.nic.in}
+    level: state
