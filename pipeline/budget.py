@@ -12,10 +12,20 @@ USAGE = ROOT / "data" / "budget" / "usage.json"
 CONFIG = ROOT / "config" / "models.yaml"
 
 
+_RUN: dict[str, int] = {}
+_LIMITS: dict[str, int] = {}
 class BudgetExhausted(Exception):
     """Raised when no LLM calls remain for today (or a 429 was seen)."""
 
 
+def set_run_limits(limits: dict[str, int] | None) -> None:
+    """Per-run call caps (config/publish.yaml). Resets the per-run counters; pass {} to lift the caps."""
+    _LIMITS.clear()
+    _LIMITS.update(limits or {})
+    _RUN.clear()
+def run_remaining(model: str) -> int:
+    lim = _LIMITS.get(model)
+    return 10**9 if lim is None else max(lim - _RUN.get(model, 0), 0)
 def load_config() -> dict:
     return yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
 
@@ -56,6 +66,9 @@ def reserve(model: str, cfg: dict | None = None) -> None:
     """Count one call. Raises BudgetExhausted when the daily allowance is gone."""
     if remaining(model, cfg) <= 0:
         raise BudgetExhausted(f"budget exhausted for {model}")
+    if run_remaining(model) <= 0:
+        raise BudgetExhausted(f"per-run cap reached for {model}")
+    _RUN[model] = _RUN.get(model, 0) + 1
     data = _load()
     day = data.setdefault(_today(), {})
     day[model] = int(day.get(model, 0)) + 1

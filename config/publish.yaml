@@ -1,0 +1,17 @@
+# Auto-publish thresholds. Edit here, never in code (plan.md, Decisions).
+threshold: 0.60            # publish when the deterministic confidence score is at least this and no hard fail
+borderline_from: 0.45      # scores in [borderline_from, threshold) may get one Flash second opinion
+min_title_chars: 12
+date_window_years: {back: 1, forward: 3}   # core dates must fall in [year-back, year+forward]
+originality_run_words: 8   # a summary may not copy this many consecutive words from the source
+summary_max_words: 60
+caps:                      # new pages only; updates in place do not count
+  per_run: 8
+  per_hour: 12             # per UTC clock hour
+  per_day: 40              # per UTC day
+llm:
+  per_run_calls:           # per-run cap on top of the daily allowance in config/models.yaml
+    gemini-2.5-flash-lite: 60
+    gemini-2.5-flash: 2
+quarantine:
+  max_attempts: 3          # retries of a quarantined item whose failure may be transient, then abandoned: true

@@ -6,6 +6,7 @@ decides what gets published; validate.py checks every quote against the source.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -15,7 +16,8 @@ from datetime import date, datetime, timezone
 
 import httpx
 
-from . import budget
+from . import budget, classify
+from .gates import originality_ok
 from .validate import MONTHS, norm
 
 log = logging.getLogger("pipeline.extract")
@@ -168,16 +170,96 @@ def fallback_extract(b: SourceBundle) -> dict:
     return out
 
 
+# ------------------------------------------------------- generic rules (any site)
+_W = r"(?:(?!fee|payment)[A-Za-z]+\s*){0,6}"
+LABELS = {
+    "notification": r"(?:date of (?:notification|advertisement|publication)|(?:notification|advertisement|notice) date)",
+    "apply_start": r"(?:(?:online )?applications? (?:start|starts|begin|begins|open|opens|commence|commences)(?: on)?|start(?:ing)? date(?: of (?:online )?applications?)?|date of start of (?:online )?applications?|apply(?:ing)? (?:online )?from)",
+    "apply_end": rf"(?:last date(?: (?:to|for|of) {_W})?|closing date|(?:online )?applications? (?:close|closes|end|ends)(?: on)?)",
+    "exam": r"(?:date of (?:the )?(?:written |online |main |preliminary |computer based )?exam(?:ination)?|exam(?:ination)? date|exam(?:ination)? (?:will be|is to be) held on)",
+    "admit_card": r"(?:admit card(?: release| available| download)?(?: date)?|date of (?:release of )?admit card)",
+    "result": r"(?:result(?: declaration)?(?: date)?|date of (?:declaration of )?result)",
+}
+_AMOUNT = r"(?:Rs\.?|\u20b9|INR)\s*(\d[\d,]*)"
+
+
+def generic_extract(b: SourceBundle) -> dict:
+    """Site-independent rules: dated labels, one vacancy number, one fee amount, maximum age.
+    Every value carries the verbatim quote it came from; ambiguous text yields nothing."""
+    pdf = "\n".join(b.pdf_pages)
+    pools = [pdf, b.page_text] if pdf else [b.page_text]
+    out: dict = {"dates": {}, "evidence": {}, "fee": [], "posts": [], "age": {}}
+    ev = out["evidence"]
+    if b.title:
+        out["title_en"] = b.title
+
+    def note(path: str, quote: str):
+        ev[path] = {"quote": re.sub(r"\s+", " ", quote).strip()}
+
+    for text in pools:
+        flat = re.sub(r"[ \t]+", " ", text)
+        for key, label in LABELS.items():
+            if key in out["dates"]:
+                continue
+            m = re.search(rf"{label}\s*[:\-\u2013]?\s*(?:is\s+|on\s+)?({DATE_RE})", flat, re.I)
+            d = parse_date(m.group(1)) if m else None
+            if m and d:
+                out["dates"][key] = d.isoformat()
+                note(f"dates.{key}", m.group(0))
+        if "total_vacancies" not in out:
+            hits = [m for m in re.finditer(r"(\d[\d,]*)\s+(?:vacanc(?:y|ies)|posts?)\b|\b(?:vacanc(?:y|ies)|posts?)\s*[:\-]\s*(\d[\d,]*)", flat, re.I)]
+            vals = {int((m.group(1) or m.group(2)).replace(",", "")) for m in hits}
+            if len(vals) == 1 and 0 < next(iter(vals)) < 10_000_000:
+                out["total_vacancies"] = next(iter(vals))
+                note("total_vacancies", hits[0].group(0))
+        if not out["fee"]:
+            hits = list(re.finditer(rf"fee[^.\n]{{0,60}}?{_AMOUNT}", flat, re.I))
+            vals = {int(m.group(1).replace(",", "")) for m in hits}
+            if len(vals) == 1:
+                out["fee"].append({"category": "Application fee (see the notice for categories)", "amount_inr": next(iter(vals))})
+                note("fee.0", hits[0].group(0))
+        if "max" not in out["age"]:
+            m = re.search(r"not\s+(?:exceed|more than|be more than)\s+(\d{2})\s+years", flat, re.I)
+            if m:
+                out["age"]["max"] = int(m.group(1))
+                note("age.max", m.group(0))
+    return out
+
+
+def rules_extract(b: SourceBundle) -> dict:
+    """UPSC-phrased rules first, then the generic rules fill whatever those missed."""
+    out, gen = fallback_extract(b), generic_extract(b)
+    for k, v in gen["dates"].items():
+        if k not in out["dates"]:
+            out["dates"][k] = v
+            out["evidence"][f"dates.{k}"] = gen["evidence"][f"dates.{k}"]
+    if "total_vacancies" not in out and "total_vacancies" in gen:
+        out["total_vacancies"] = gen["total_vacancies"]
+        out["evidence"]["total_vacancies"] = gen["evidence"]["total_vacancies"]
+    if not out["fee"] and gen["fee"]:
+        out["fee"] = gen["fee"]
+        out["evidence"]["fee.0"] = gen["evidence"]["fee.0"]
+    for k, v in gen["age"].items():
+        if k not in out["age"]:
+            out["age"][k] = v
+            out["evidence"][f"age.{k}"] = gen["evidence"][f"age.{k}"]
+    out.setdefault("title_en", gen.get("title_en"))
+    return out
+
+
 # ------------------------------------------------------------------ Gemini
 PROMPT = """You extract facts from an Indian government recruitment/exam notification.
 Return ONLY JSON with this shape (use null or [] when the text does not state a field; never guess):
 {"title_en": str|null, "notice_no": str|null, "total_vacancies": int|null,
  "posts": [{"name": str, "vacancies": int|null, "eligibility": str|null}],
- "dates": {"notification": "YYYY-MM-DD"|null, "apply_start": ..., "apply_end": ..., "exam": ..., "receipt_last": ...},
+ "kind": "job"|"result"|"admit-card"|"answer-key"|"syllabus"|"admission"|null,
+ "summary_en": str|null,
+ "dates": {"notification": "YYYY-MM-DD"|null, "apply_start": ..., "apply_end": ..., "exam": ..., "admit_card": ..., "result": ..., "receipt_last": ...},
  "fee": [{"category": str, "amount_inr": int}], "fee_note": str|null,
  "age": {"min": int|null, "max": int|null, "as_on": "YYYY-MM-DD"|null, "dob_from": "YYYY-MM-DD"|null, "dob_to": "YYYY-MM-DD"|null},
  "selection_stages": [str], "qualification_tags": [one of "10th","12th","graduate","iti","diploma","btech"],
  "evidence": {"<field path e.g. dates.apply_end, total_vacancies, fee.0, age.max, posts.0.vacancies>": {"quote": "<exact verbatim text copied from the source that contains the value>"}}}
+"summary_en" is at most 60 words, in your own words, with no run of 8 or more consecutive words copied from the source.
 Every non-null date, fee, age and vacancy value MUST have an evidence entry whose quote is copied character for character from the source.
 SOURCE:
 """
@@ -223,17 +305,56 @@ def slugify(s: str) -> str:
     return re.sub(r"-{2,}", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 
 
-def make_id(org_short: str, title: str, abbrevs: dict[str, str] | None = None) -> str:
+def make_id(org_short: str, title: str, abbrevs: dict[str, str] | None = None, kind: str = "job",
+            notice_no: str | None = None) -> str:
+    """Stable id: slug(org + kind + title), kind omitted for jobs. A title with too little text falls back to
+    the notice number. Slugs over 70 chars are cut and get an 8-char hash of the full slug so ids stay unique."""
     t = title
     for long, short in (abbrevs or {}).items():
         t = re.sub(re.escape(long), short, t, flags=re.I)
-    return slugify(f"{org_short} {t}")[:70].strip("-")
+    body = t if len(slugify(t)) >= 8 or not notice_no else notice_no
+    full = slugify(f"{org_short} {kind if kind != 'job' else ''} {body}")
+    if len(full) <= 70:
+        return full
+    return f"{full[:61].strip('-')}-{hashlib.sha1(full.encode()).hexdigest()[:8]}"
 
 
-def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, today: date | None = None) -> dict:
+KIND_LEAD = {"job": "recruitment notice", "result": "result notice", "admit-card": "admit card notice",
+             "answer-key": "answer key notice", "syllabus": "syllabus notice", "admission": "admission notice"}
+
+
+def _long(d: str) -> str:
+    x = date.fromisoformat(d)
+    return f"{x.day} {x.strftime('%B %Y')}"
+
+
+def template_summary(rec: dict, max_words: int = 60) -> str:
+    """Original summary built only from the record's own facts (no source prose)."""
+    d = rec.get("dates") or {}
+    s = f"{rec['org']['name']} has published a {KIND_LEAD.get(rec.get('kind', 'job'), 'notice')}: {rec['title_en']}."
+    for key, text in (("apply_end", "Last date to apply is {}."), ("exam", "Exam date is {}."),
+                      ("admit_card", "Admit card date is {}."), ("result", "Result date is {}.")):
+        if d.get(key):
+            s += " " + text.format(_long(d[key]))
+    if rec.get("total_vacancies"):
+        s += f" Total vacancies: {rec['total_vacancies']}."
+    return " ".join(s.split()[:max_words])
+
+
+def choose_summary(llm_summary: str | None, source_text: str, rec: dict, max_words: int = 60, run: int = 8) -> str:
+    """The LLM summary only when short enough and not copied from the source; else the fact template."""
+    if llm_summary and len(llm_summary.split()) <= max_words and originality_ok(llm_summary, source_text, run):
+        return llm_summary.strip()
+    return template_summary(rec, max_words)
+
+
+def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, today: date | None = None,
+                 kind: str | None = None) -> dict:
     today = today or datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     title = extracted.get("title_en") or b.title
+    llm_kind = extracted.get("kind")
+    kind = kind or (llm_kind if llm_kind in classify.KINDS else None) or src.get("default_kind") or "job"
     dates = {k: v for k, v in (extracted.get("dates") or {}).items() if v}
     end = dates.get("apply_end")
     status = "upcoming"
@@ -244,13 +365,15 @@ def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, to
         q = (e or {}).get("quote")
         if q:
             evidence[path] = {"quote": q, "page": b.page_of(q), "source_url": b.url_of(q)}
+    notice_no = extracted.get("notice_no")
     rec = {
-        "id": make_id(src["org"]["short"], title, src.get("abbrevs")),
+        "id": make_id(src["org"]["short"], title, src.get("abbrevs"), kind, notice_no),
+        "kind": kind,
         "org": src["org"],
         "title_en": title,
-        "notice_no": extracted.get("notice_no"),
+        "notice_no": notice_no,
         "level": src.get("level", "central"),
-        "qualification_tags": extracted.get("qualification_tags") or [],
+        "qualification_tags": extracted.get("qualification_tags") or classify.qualification_tags(title),
         "total_vacancies": extracted.get("total_vacancies"),
         "posts": extracted.get("posts") or [],
         "dates": dates,
@@ -269,8 +392,9 @@ def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, to
         "status": status,
         "first_published": now,
         "last_verified": now,
-        "partial": not (dates.get("apply_end") or dates.get("exam")),
+        "partial": not any(dates.get(k) for k in ("apply_end", "exam", "admit_card", "result")),
         "review": {"reviewer": "unreviewed", "status": "pending", "extractor": extractor,
                    "source_sha256": b.pdf_sha256 or b.page_sha256},
     }
+    rec["summary_en"] = choose_summary(extracted.get("summary_en"), b.text, rec)
     return rec

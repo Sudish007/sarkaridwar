@@ -73,10 +73,16 @@ class Correction(BaseModel):
     note: str
 
 
+class Update(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    at: datetime
+    fields: list[str]
+
+
 class Review(BaseModel):
     model_config = ConfigDict(extra="forbid")
     reviewer: str
-    status: Literal["pending", "seed-checked-against-source", "approved"]
+    status: Literal["pending", "seed-checked-against-source", "approved", "auto-published"]
     reviewed_at: Optional[datetime] = None
     extractor: str
     source_sha256: str
@@ -89,7 +95,9 @@ class Exam(BaseModel):
     title_en: str
     title_hi: Optional[str] = None
     notice_no: Optional[str] = None
-    level: Literal["central", "psu", "bank", "defence", "railway", "university"]
+    kind: Literal["job", "result", "admit-card", "answer-key", "syllabus", "admission"] = "job"
+    level: Literal["central", "psu", "bank", "defence", "railway", "university", "state", "autonomous"]
+    summary_en: Optional[str] = None
     qualification_tags: list[str] = []
     total_vacancies: Optional[int] = None
     posts: list[Post] = []
@@ -104,6 +112,9 @@ class Exam(BaseModel):
     status: Literal["open", "closed", "upcoming"]
     first_published: datetime
     last_verified: datetime
+    last_updated: Optional[datetime] = None
+    confidence: Optional[float] = Field(default=None, ge=0, le=1)
+    updates: list[Update] = []
     corrections: list[Correction] = []
     partial: bool = False
     editorial_notes: list[str] = []
