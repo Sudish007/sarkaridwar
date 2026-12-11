@@ -1,0 +1,40 @@
+{
+  "id": "isro-recruitment-to-the-posts-of-technical-assistant-technici-6c041137",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Recruitment to the posts of Technical Assistant, Technician 'B', Draughtsman 'B' and Fireman 'A' Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the posts of Technical Assistant, Technician 'B', Draughtsman 'B' and Fireman 'A' Home / Careers.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/August/LPSC_02_2026_Detailed_Advt17082026.pdf",
+    "official_page": "https://www.isro.gov.in/LPSCRecruitment13.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T07:13:11Z",
+  "last_verified": "2026-12-11T07:11:01Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:11:01Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "96d2a8bcdbd53e54e621344866b0c837c34d0d41cc4e437d17016b25ad4b4570"
+  }
+}

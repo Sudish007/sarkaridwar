@@ -1,0 +1,40 @@
+{
+  "id": "isro-inviting-applications-for-the-post-of-chairman-cum-manag-1171eaa2",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Inviting applications for the post of Chairman-cum-Managing Director in NSIL on Deputation/Contract Basis Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Inviting applications for the post of Chairman-cum-Managing Director in NSIL on Deputation/Contract Basis Home / Careers.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/August/Advertisement_for_the_post_of_CMD_NSIL_20082026.pdf",
+    "official_page": "https://www.isro.gov.in/NSILRecruitment2.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T07:13:04Z",
+  "last_verified": "2026-12-11T07:11:01Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:11:01Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "2d7bd85c413aab01bc6d6107c0ee08a6e53da319cb317c78fc0ce8bcc294aa21"
+  }
+}
