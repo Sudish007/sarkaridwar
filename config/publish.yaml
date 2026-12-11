@@ -6,9 +6,11 @@ date_window_years: {back: 1, forward: 3}   # core dates must fall in [year-back,
 originality_run_words: 8   # a summary may not copy this many consecutive words from the source
 summary_max_words: 60
 caps:                      # new pages only; updates in place do not count
-  per_run: 8
-  per_hour: 12             # per UTC clock hour
-  per_day: 40              # per UTC day
+  per_run: 40              # env PUBLISH_CAPS_PER_RUN raises this for a backfill run
+  per_hour: 60             # per UTC clock hour
+  per_day: 200             # per UTC day
+run_time_budget_s: 1500    # stop taking candidates after this many seconds and flush (job timeout is 40 min)
+per_source_max_new: 12     # candidate attempts per source per run, so one big list cannot use the whole run
 llm:
   per_run_calls:           # per-run cap on top of the daily allowance in config/models.yaml
     gemini-2.5-flash-lite: 60

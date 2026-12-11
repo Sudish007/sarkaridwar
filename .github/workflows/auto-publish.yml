@@ -6,7 +6,16 @@ name: auto-publish
 on:
   schedule:
     - cron: "23 */3 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Backfill: raise the per-run cap and the candidates per source"
+        type: boolean
+        default: false
+      max_candidates:
+        description: "Backfill only: candidates tried per source (default 120)"
+        type: string
+        default: "120"
 permissions:
   contents: write
   actions: write
@@ -38,7 +47,12 @@ jobs:
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY not set: rule-based extractor only"; fi
           set -o pipefail
-          python -m pipeline run | tee run-summary.json
+          if [ "${{ inputs.backfill }}" = "true" ]; then
+            export PUBLISH_CAPS_PER_RUN=120
+            python -m pipeline run --max "${{ inputs.max_candidates || '120' }}" | tee run-summary.json
+          else
+            python -m pipeline run | tee run-summary.json
+          fi
       - name: Run summary
         if: always()
         run: python -m pipeline report >> "$GITHUB_STEP_SUMMARY"

@@ -5,6 +5,8 @@ import hashlib
 import json
 import logging
 import re
+import time
+from collections import deque
 from datetime import date, datetime, timezone
 from html import unescape
 from pathlib import Path
@@ -121,7 +123,7 @@ class Unchanged(Exception):
 
 
 # Bump when extraction changes so items quarantined by an older extractor are tried again.
-EXTRACTOR_VERSION = 3
+EXTRACTOR_VERSION = 4
 
 
 def clean_item_title(t: str) -> str:
@@ -133,6 +135,9 @@ def clean_item_title(t: str) -> str:
         t = re.sub(r"\s*\|\s*\d{4}-\d{2}-\d{2}\s*$", "", t)
         t = re.sub(r"\s*\(\s*\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\s*\)\s*$", "", t)
         t = re.sub(r"(?i)\s+new$", "", t)
+        t = re.sub(r"(?i)\s*[\(\[]\s*(?:pdf|file)?[\s,:-]*[\d.,]+\s*[km]b\s*[\)\]]\s*$", "", t)  # "(PDF 1.2 MB)", "[345 KB]"
+        t = re.sub(r"(?i)\s*[\(\[]\s*pdf\s*[\)\]]\s*$", "", t)
+        t = re.sub(r"(?i)\s*\buploaded\s*(?:on|date)?\b\s*[:\-]*\s*\d{1,2}[\s./-]+(?:\d{1,2}|[a-z]{3,9})[\s./,-]+\d{2,4}\s*$", "", t)
         t = re.sub(r"\s*(?:हेतु|के लिए)?\s*क्लिक\s*करें\s*$", "", t)  # "click here" tails on Hindi rows
     return t.strip(" -|,:")
 
@@ -168,14 +173,14 @@ def _pdf_bundle(url: str, page, src: dict, item_title: str, summary: dict, notes
 
 def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_llm: bool, summary: dict, *,
                       model: str | None = None, unchanged_sha: str | None = None, item_title: str = "",
-                      today: date | None = None):
+                      today: date | None = None, list_date: str = ""):
     page = fetcher.get(url)
     if unchanged_sha and content_sha(page) == unchanged_sha:
         raise Unchanged(url)
     if _is_pdf(page):
         notes: list[str] = []
         b = _pdf_bundle(url, page, src, item_title, summary, notes)
-        return _finish(b, url, src, cfg, use_llm, summary, notes, [url], page.sha256, model, item_title, today)
+        return _finish(b, url, src, cfg, use_llm, summary, notes, [url], page.sha256, model, item_title, today, list_date)
     html = page.content.decode("utf-8", "replace")
     tree_title = ""
     m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
@@ -209,11 +214,41 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
         except (fx.Blocked, RuntimeError, httpx.HTTPError) as e:
             notes.append(f"PDF fetch failed, link dropped: {e}")
             b.pdf_url = None
-    return _finish(b, url, src, cfg, use_llm, summary, notes, fetched, b.page_sha256, model, item_title, today)
+    return _finish(b, url, src, cfg, use_llm, summary, notes, fetched, b.page_sha256, model, item_title, today, list_date)
+
+
+def listed_date(text: str) -> tuple[date, str] | None:
+    """The date a notice-list row shows, with the exact substring it came from; None when there is no clear date."""
+    text = re.sub(r"\s+", " ", text or "").strip()
+    for m in re.finditer(r"\d{4}-\d{2}-\d{2}", text):
+        try:
+            return date.fromisoformat(m.group(0)), m.group(0)
+        except ValueError:
+            continue
+    m = re.search(ex.DATE_RE, text)
+    d = ex.parse_date(m.group(0)) if m else None
+    return (d, m.group(0)) if m and d else None
+
+
+def _add_listed_date(extracted: dict, b: ex.SourceBundle, list_date: str) -> None:
+    """The official list shows a date next to the notice. Record it as the notification date, quoted from the list
+    row, when the notice text gave none and no later-dated event contradicts it. Never guessed: no clear date, no entry."""
+    got = listed_date(list_date)
+    dates = extracted.setdefault("dates", {})
+    if not got or dates.get("notification"):
+        return
+    d, quote = got
+    for k in ("exam", "result", "admit_card"):
+        if dates.get(k) and str(dates[k]) < d.isoformat():
+            return
+    b.page_text = f"{b.page_text}\nDate shown in the official notice list: {quote}"
+    dates["notification"] = d.isoformat()
+    extracted.setdefault("evidence", {})["dates.notification"] = {"quote": quote}
 
 
 def _finish(b: ex.SourceBundle, url: str, src: dict, cfg: dict, use_llm: bool, summary: dict, notes: list[str],
-            fetched: list[str], page_sha256: str, model: str | None, item_title: str, today: date | None):
+            fetched: list[str], page_sha256: str, model: str | None, item_title: str, today: date | None,
+            list_date: str = ""):
     extracted, extractor = None, "rules-fallback"
     if use_llm:
         try:
@@ -228,6 +263,7 @@ def _finish(b: ex.SourceBundle, url: str, src: dict, cfg: dict, use_llm: bool, s
         notes.append("GEMINI_API_KEY not set or LLM disabled: used rule-based extractors (design.md section 5).")
     if extracted is None:
         extracted = ex.rules_extract(b)
+    _add_listed_date(extracted, b, list_date)
     title = extracted.get("title_en") or b.title
     kind, kind_source = classify.classify_kind(title), "title"
     if not kind and item_title:
@@ -281,10 +317,8 @@ def _gate(entry: dict, fetcher, pcfg: dict, today: date) -> tuple[str, list[str]
 
 
 def _list_date(text: str) -> date | None:
-    try:
-        return date.fromisoformat(text)
-    except ValueError:
-        return ex.parse_date(text.replace(",", " ")) if text else None
+    got = listed_date(text)
+    return got[0] if got else None
 
 
 def _id_taken(rid: str, url: str, index: dict[str, str], quar: dict[str, dict]) -> bool:
@@ -307,7 +341,7 @@ def _known_urls(store: ap.Store, index: dict[str, str]) -> set[str]:
 def run(only: str | None = None, match: str | None = None, max_candidates: int | None = None,
         no_llm: bool = False, delay: float = fx.HOST_DELAY, *, root: Path | None = None, fetcher=None,
         sources_list: list[dict] | None = None, now: datetime | None = None, cfg: dict | None = None,
-        pcfg: dict | None = None) -> dict:
+        pcfg: dict | None = None, clock=None) -> dict:
     """One auto-publish pass. Every write is buffered in a Store and flushed once at the very end,
     so an exception anywhere leaves data/ exactly as it was."""
     import os
@@ -316,6 +350,10 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
     today = now.date()
     cfg = cfg or budget.load_config()
     pcfg = pcfg or ap.load_config()
+    clock = clock or time.monotonic
+    started = clock()
+    budget_s = float(pcfg.get("run_time_budget_s") or 0)  # 0 = no wall-clock limit
+    per_src = int(pcfg.get("per_source_max_new") or 0)    # 0 = no per-source share
     fetcher = fetcher or fx.Fetcher(delay=delay)
     use_llm = bool(os.environ.get("GEMINI_API_KEY", "").strip()) and not no_llm
     summary = {"sources": 0, "candidates": 0, "published": 0, "updated": 0, "unchanged": 0, "skipped_manual": 0,
@@ -329,6 +367,7 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
     quar_by_url = {q["url"]: q for q in quar.values()}
     budget.set_run_limits(pcfg["llm"]["per_run_calls"])
     try:
+        queues: list[tuple[dict, deque]] = []
         for src in (sources_list if sources_list is not None else load_sources()):
             if only and src["id"] != only:
                 continue
@@ -347,32 +386,53 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
             summary["skipped_known"] += len(items) - len(new)
             if match:
                 new = [i for i in new if re.search(match, i.url)]
+            # never-seen notices first, then quarantined ones that are due a retry, so retries cannot starve new items
+            new = [i for i in new if i.url not in quar_by_url] + [i for i in new if i.url in quar_by_url]
             if max_candidates:
                 new = new[:max_candidates]
-            for n, item in enumerate(new):
-                if not caps.allow():
-                    summary["deferred"] += len(new) - n  # not marked seen: a later run picks them up
+            queues.append((src, deque(new)))
+        attempts = {s["id"]: 0 for s, _ in queues}
+        stop = False
+        while not stop and any(qq for _, qq in queues):
+            for src, queue in queues:  # round-robin: one candidate per source per turn
+                if not queue:
+                    continue
+                if budget_s and clock() - started > budget_s:
+                    log.warning("run time budget of %ss used; flushing what is done", budget_s)
+                    stop = True
                     break
+                if not caps.allow():
+                    stop = True
+                    break
+                if per_src and attempts[src["id"]] >= per_src:
+                    summary["deferred"] += len(queue)  # a later run picks them up
+                    queue.clear()
+                    continue
+                item = queue.popleft()
+                attempts[src["id"]] += 1
                 q = quar_by_url.get(item.url)
                 skip_sha = (q["page_sha256"] if q and (q["abandoned"] or not q["transient"])
                             and q.get("extractor_version", 1) == EXTRACTOR_VERSION else None)
                 summary["candidates"] += 1
                 try:
                     entry, text = process_candidate(item.url, src, fetcher, cfg, use_llm and not summary["budget_exhausted"],
-                                                    summary, unchanged_sha=skip_sha, item_title=item.title, today=today)
+                                                    summary, unchanged_sha=skip_sha, item_title=item.title, today=today,
+                                                    list_date=item.date_text)
                     entry["list_date"] = item.date_text
                     verdict, reasons, sc = _gate(entry, fetcher, pcfg, today)
                     if (verdict == "quarantine" and use_llm and not summary["budget_exhausted"]
                             and pcfg["borderline_from"] <= sc < pcfg["threshold"] and len(reasons) == 1
                             and budget.run_remaining(cfg["second_opinion_model"]) > 0):
                         entry2, text2 = process_candidate(item.url, src, fetcher, cfg, True, summary,
-                                                          model=cfg["second_opinion_model"], item_title=item.title, today=today)
+                                                          model=cfg["second_opinion_model"], item_title=item.title, today=today,
+                                                          list_date=item.date_text)
                         entry2["list_date"] = item.date_text
                         v2, r2, s2 = _gate(entry2, fetcher, pcfg, today)
                         if s2 >= sc:
                             entry, text, verdict, reasons, sc = entry2, text2, v2, r2, s2
                 except Unchanged:
                     summary["quarantine_unchanged"] += 1
+                    attempts[src["id"]] -= 1  # a cheap skip must not use the source's share of the run
                     continue
                 except ex.FatalAuth:
                     raise
@@ -407,6 +467,7 @@ def run(only: str | None = None, match: str | None = None, max_candidates: int |
                     quar[rec["id"]] = ap.quarantine(store, entry, reasons, sc, now, pcfg, quar.get(rec["id"]) or q)
                     quar_by_url[item.url] = quar[rec["id"]]
                     summary["quarantined"] += 1
+        summary["deferred"] += sum(len(qq) for _, qq in queues)  # left in the queues by a cap or the time budget
         ap.save_index(store, index)
         ap.write_report(store)
         caps.flush_to(store)
