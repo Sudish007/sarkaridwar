@@ -121,3 +121,48 @@ Limit: this is a local check of the same required fields. Google's Rich Results 
 - Status chips are computed at build time (`BUILD_DATE` env can pin it); `verify.yml` triggers a daily rebuild so "Closes in N days" stays current.
 - Astro sits at the repo root, not `/site` (design section 9).
 - Disk ran out once during Lighthouse (temp profiles); one script was truncated and rewritten. All other files were checked for zero length.
+
+## 8. Live verification: auto-publish and light theme (2026-12-11)
+Site: https://sudish007.github.io/sarkaridwar/ (GitHub Pages, temporary host, `noindex` by design in `config/site.json`).
+
+### Auto-publish on the Actions runner (no human step)
+| Run | Result |
+|---|---|
+| [48727447494](https://github.com/Sudish007/sarkaridwar/actions/runs/48727447494) | failed at push: `git pull --rebase` refused dirty tracked files. Fixed in fix/live-1 (`--autostash`). |
+| [48728179671](https://github.com/Sudish007/sarkaridwar/actions/runs/48728179671) | 8 new (all ISRO), 39 quarantined. JPSC/HSSC/UKSSSC PDFs were parsed as HTML (title = URL). Fixed in fix/live-2 (PDF candidates, link-text titles, title-is-a-URL gate, readable-text check). |
+| [48731086469](https://github.com/Sudish007/sarkaridwar/actions/runs/48731086469) | 4 new (HSSC), 31 deferred by the hourly cap (12/hour). |
+| [48732778479](https://github.com/Sudish007/sarkaridwar/actions/runs/48732778479) | 8 new (HSSC 5, ISRO 3). |
+| [48734172644](https://github.com/Sudish007/sarkaridwar/actions/runs/48734172644) | 3 new (ISRO). APSC (added in fix/live-3) times out from the runner; disabled again. |
+| [48741019567](https://github.com/Sudish007/sarkaridwar/actions/runs/48741019567) | 4 new (ICMR, added in fix/live-4 after runner probe [48735223517](https://github.com/Sudish007/sarkaridwar/actions/runs/48735223517)). Deploy [48741559239](https://github.com/Sudish007/sarkaridwar/actions/runs/48741559239) failed its Lighthouse gate once (TBT 1047 ms on `/`), passed on re-run (perf 96). |
+
+Published by the bot: **27 entries from 3 sources**: ISRO 14, HSSC 9, ICMR 4 (21 job, 6 result). The threshold stayed 0.60. 34 items are quarantined and listed in `data/quarantine/report.md`. JPSC and UKSSSC PDFs use legacy-font (Kruti Dev) text, which holds no checkable facts, so they stay quarantined. 30 exam ids, all unique, and 30 unique official pages.
+
+Every data push triggered `deploy.yml` (workflow_dispatch from the publish job), and each of those deploys succeeded.
+
+### Idempotence
+Runs [48754060227](https://github.com/Sudish007/sarkaridwar/actions/runs/48754060227) and [48755862012](https://github.com/Sudish007/sarkaridwar/actions/runs/48755862012) published 0 but still rewrote quarantine files. ICMR pages carry per-request CSP nonces, and Hindi-only or Latin-identical titles collided on one id. These were fixed in fix/live-5 (HTML change hash over visible text, URL-hash id fallback) and fix/live-6 (an id owned by another URL gets a URL-hash suffix).
+Final pair: [48756824054](https://github.com/Sudish007/sarkaridwar/actions/runs/48756824054) re-did 1 item under its new id. [48757289519](https://github.com/Sudish007/sarkaridwar/actions/runs/48757289519) reported 0 published, 0 updated, 0 quarantined, 34 quarantine_unchanged and 28 skipped_known, then printed "no data change, nothing to commit". It made no commit and started no deploy.
+
+### Schedule and kill switch
+`gh workflow list`: auto-publish is active (id 449419205). `.github/workflows/auto-publish.yml` on main has `cron: "23 */3 * * *"`.
+`gh variable set AUTO_PUBLISH --body false` followed by a dispatch gave run [48731415162](https://github.com/Sudish007/sarkaridwar/actions/runs/48731415162): conclusion `skipped`, job `publish` skipped. The variable was then deleted (`gh variable list`: none).
+
+### Theme (Playwright, live URL, `colorScheme: 'dark'`)
+`SHOT_BASE=https://sudish007.github.io/sarkaridwar node scripts/screenshots.mjs`: all checks PASS. Under a dark OS preference the page renders light: `data-theme` is null and the body background is rgb(251, 250, 247). The toggle persists dark across reloads with no flash, and toggling back restores light. The page has no text under 14px and no horizontal scroll at 375px.
+Category colours resolve to the light palette under dark emulation on `/`, `/jobs/` and `/results/`: jobs #1d5fd1, results #1a7f3c, admit #7a3fc4, answer key #c25a00, syllabus #00798c, admission #c2276b.
+
+### JSON-LD
+`npm run test:jsonld` on `dist` (built from main d868226): 49 pages, 108 blocks (BreadcrumbList 40, Article 30, FAQPage 30, JobPosting 3, ItemList 3, Organization 1, WebSite 1), **0 errors**.
+Live spot check: `/`, `/jobs/`, `/results/` and three bot-published detail pages (ICMR, HSSC, ISRO) return 200. All their JSON-LD blocks parse (Article, BreadcrumbList, FAQPage on detail pages).
+
+### Lighthouse 12.8.2, mobile (default throttling), against the live URL from this laptop
+Raw reports: `docs/evidence/lighthouse-live-{home,jobs,results,detail}.json` and `-run2.json`. Detail page: `/exams/icmr-advertisement-no-icmr-rectt-sc-d-02-2026-rpcell-scientis-72caf404/`.
+
+| Page | Perf (run 1 / run 2) | A11y | Best practices | SEO | LCP | CLS | TBT (run 1 / run 2) |
+|---|---|---|---|---|---|---|---|
+| `/` | 93 / 100 | 100 | 100 | 63 | 1131 ms | 0 | 320 / 50 ms |
+| `/jobs/` | 83 / 90 | 100 | 100 | 63 | 1086 ms | 0 | 700 / 421 ms |
+| `/results/` | 89 / 91 | 100 | 100 | 63 | 1294 ms | 0 | 448 / 336 ms |
+| detail (ICMR) | 86 / 100 | 100 | 100 | 63 | 1050 ms | 0 | 552 / 4 ms |
+
+SEO 63 comes from one failing audit, `is-crawlable`: the github.io host serves `<meta name="robots" content="noindex, follow">` on purpose. It goes away with the custom-domain target. The performance spread is total blocking time on this laptop's CPU under 4x throttling. On the Actions runner the same pages score 96 to 100 (deploy 48741559239). LCP is about 1.1 s and CLS is 0 on every page.
