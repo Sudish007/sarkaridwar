@@ -152,7 +152,7 @@ sources:
     tos: {verdict: allowed, note: "Website policies: no bot clause. Copyright policy asks permission to reproduce material; we publish facts in our own words and link the official notice."}
     link_pattern: '(?i)\.pdf(\?|$)'
     adapter: notice-table
-    list_url: https://sssc.uk.gov.in/recruitment-notification/
+    list_url: https://sssc.uk.gov.in/
     org: {name: Uttarakhand Subordinate Service Selection Commission, short: UKSSSC, official_site: https://sssc.uk.gov.in}
     level: state
   - id: cgpsc

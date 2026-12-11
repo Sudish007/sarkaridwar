@@ -50,3 +50,7 @@ def test_no_tls_bypass_or_ua_spoof_in_code():
     for p in list((root / "pipeline").glob("*.py")):
         t = p.read_text(encoding="utf-8")
         assert "verify=False" not in t and "Mozilla" not in t, p.name
+def test_notice_table_div_cards():
+    html = '<div class="card"><a href="/file/1/result">Declaration of final result for various posts</a><span>2026-11-20</span></div>'
+    items = sources.discover({**SRC, "adapter": "notice-table", "link_pattern": "/file/"}, FakeFetcher(html))
+    assert items[0].url == "https://example.gov.in/file/1/result" and items[0].date_text == "2026-11-20"

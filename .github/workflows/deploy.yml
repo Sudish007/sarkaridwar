@@ -38,6 +38,11 @@ jobs:
           npm run preview &
           sleep 5
           npm run lighthouse
+      - name: Refuse to deploy an empty site
+        run: |
+          n=$(ls data/exams/*.json 2>/dev/null | wc -l)
+          if [ "$n" -lt 1 ]; then echo "::error::data/exams has no records; refusing to deploy an empty site"; exit 1; fi
+          echo "data/exams has $n record(s)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -36,7 +36,7 @@ def _listing(src: dict, fetcher) -> list[Item]:
     return [Item(url=u, title=seen[u], source_id=src["id"]) for u in sorted(seen)]
 
 
-DATE_IN_TEXT = re.compile(r"\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b\d{1,2}\s+[A-Z][a-z]{2,8},?\s+\d{4}\b")
+DATE_IN_TEXT = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[./-]\d{1,2}[./-]\d{2,4}\b|\b\d{1,2}\s+[A-Z][a-z]{2,8},?\s+\d{4}\b")
 def _rss(src: dict, fetcher) -> list[Item]:
     """RSS 2.0 or Atom feed at list_url (xml.etree, no feedparser)."""
     import xml.etree.ElementTree as ET
@@ -67,9 +67,9 @@ def _rss(src: dict, fetcher) -> list[Item]:
         raise DiscoverError("zero feed items parsed")
     return list(items.values())
 def _notice_table(src: dict, fetcher) -> list[Item]:
-    """List page where each row (tr or li) holds one notice: first link in the row is the item,
-    its text is the title, a date in the row text is the date. Optional src keys: link_pattern,
-    exclude_pattern (regex on url), row_selector (default 'tr,li'), min_title (default 12)."""
+    """List page where every link is a candidate notice; its text is the title and a date in the surrounding row (tr, li or parent element) is the date.
+    Optional src keys: link_pattern, exclude_pattern (regex on url), min_title (default 12). Links to hosts that are
+    not allow-listed (share buttons, vendors) are dropped."""
     from selectolax.lexbor import LexborHTMLParser
     from urllib.parse import urljoin
     lst = fetcher.get(src["list_url"])
@@ -80,10 +80,15 @@ def _notice_table(src: dict, fetcher) -> list[Item]:
     from .validate import host_allowed, load_allowlist
     allow = load_allowlist()
     items: dict[str, Item] = {}
-    for row in tree.css(src.get("row_selector", "tr,li")):
-        a = row.css_first("a[href]")
-        if a is None:
-            continue
+    for a in tree.css("a[href]"):
+        row = a.parent or a
+        up = row
+        for _ in range(3):  # nearest table row or list item, else the direct parent
+            if up is None or up.tag in ("tr", "li"):
+                break
+            up = up.parent
+        if up is not None and up.tag in ("tr", "li"):
+            row = up
         href = (a.attributes.get("href") or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:")):
             continue
