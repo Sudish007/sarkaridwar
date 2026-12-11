@@ -314,13 +314,21 @@ def slugify(s: str) -> str:
 
 
 def make_id(org_short: str, title: str, abbrevs: dict[str, str] | None = None, kind: str = "job",
-            notice_no: str | None = None) -> str:
-    """Stable id: slug(org + kind + title), kind omitted for jobs. A title with too little text falls back to
-    the notice number. Slugs over 70 chars are cut and get an 8-char hash of the full slug so ids stay unique."""
+            notice_no: str | None = None, url: str | None = None) -> str:
+    """Stable id: slug(org + kind + title), kind omitted for jobs. A title with too little Latin text (Hindi-only
+    titles slug to nothing) falls back to the notice number, else to a hash of the official URL, so two such
+    notices never share an id. Slugs over 70 chars are cut and get an 8-char hash of the full slug."""
     t = title
     for long, short in (abbrevs or {}).items():
         t = re.sub(re.escape(long), short, t, flags=re.I)
-    body = t if len(slugify(t)) >= 8 or not notice_no else notice_no
+    if len(slugify(t)) >= 8:
+        body = t
+    elif notice_no:
+        body = notice_no
+    elif url:
+        body = f"{slugify(t)} {hashlib.sha1(url.encode()).hexdigest()[:10]}"
+    else:
+        body = t
     full = slugify(f"{org_short} {kind if kind != 'job' else ''} {body}")
     if len(full) <= 70:
         return full
@@ -375,7 +383,7 @@ def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, to
             evidence[path] = {"quote": q, "page": b.page_of(q), "source_url": b.url_of(q)}
     notice_no = extracted.get("notice_no")
     rec = {
-        "id": make_id(src["org"]["short"], title, src.get("abbrevs"), kind, notice_no),
+        "id": make_id(src["org"]["short"], title, src.get("abbrevs"), kind, notice_no, url=b.page_url),
         "kind": kind,
         "org": src["org"],
         "title_en": title,

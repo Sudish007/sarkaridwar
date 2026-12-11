@@ -1,6 +1,7 @@
 """discover -> fetch -> extract -> validate -> gates -> publish or quarantine."""
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -120,7 +121,7 @@ class Unchanged(Exception):
 
 
 # Bump when extraction changes so items quarantined by an older extractor are tried again.
-EXTRACTOR_VERSION = 2
+EXTRACTOR_VERSION = 3
 
 
 def clean_item_title(t: str) -> str:
@@ -134,6 +135,14 @@ def clean_item_title(t: str) -> str:
         t = re.sub(r"(?i)\s+new$", "", t)
         t = re.sub(r"\s*(?:हेतु|के लिए)?\s*क्लिक\s*करें\s*$", "", t)  # "click here" tails on Hindi rows
     return t.strip(" -|,:")
+
+
+def content_sha(page) -> str:
+    """Change-detection hash. PDFs: the bytes. HTML: the visible text, because pages carry per-request
+    CSP nonces and tokens that change the bytes on every fetch while the notice is the same."""
+    if _is_pdf(page):
+        return page.sha256
+    return hashlib.sha256(parse.html_to_text(page.content.decode("utf-8", "replace")).encode("utf-8")).hexdigest()
 
 
 def _is_pdf(page) -> bool:
@@ -161,7 +170,7 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
                       model: str | None = None, unchanged_sha: str | None = None, item_title: str = "",
                       today: date | None = None):
     page = fetcher.get(url)
-    if unchanged_sha and page.sha256 == unchanged_sha:
+    if unchanged_sha and content_sha(page) == unchanged_sha:
         raise Unchanged(url)
     if _is_pdf(page):
         notes: list[str] = []
@@ -181,7 +190,7 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
     hi = [p for p in pdfs if re.search(r"hindi|hin", p.rsplit("/", 1)[-1], re.I)]
     en = [p for p in pdfs if p not in hi]
     en.sort(key=lambda p: 0 if re.search(r"notif|notice|advt", p.rsplit("/", 1)[-1], re.I) else 1)
-    b = ex.SourceBundle(source_id=src["id"], page_url=url, title=tree_title, page_text=text, page_sha256=page.sha256,
+    b = ex.SourceBundle(source_id=src["id"], page_url=url, title=tree_title, page_text=text, page_sha256=content_sha(page),
                         pdf_url=en[0] if en else None, pdf_url_hi=hi[0] if hi else None)
     notes: list[str] = []
     fetched = [url]
@@ -200,7 +209,7 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
         except (fx.Blocked, RuntimeError, httpx.HTTPError) as e:
             notes.append(f"PDF fetch failed, link dropped: {e}")
             b.pdf_url = None
-    return _finish(b, url, src, cfg, use_llm, summary, notes, fetched, page.sha256, model, item_title, today)
+    return _finish(b, url, src, cfg, use_llm, summary, notes, fetched, b.page_sha256, model, item_title, today)
 
 
 def _finish(b: ex.SourceBundle, url: str, src: dict, cfg: dict, use_llm: bool, summary: dict, notes: list[str],
