@@ -1,0 +1,40 @@
+{
+  "id": "hssc-result-marks-of-the-candidates-for-the-post-of-primary-t-433be35f",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "Marks of the candidates for the post of Primary Teacher (Mewat Cadre) against Advt. No. 05/2024, Cat. No. 01 of Elementary Education Department, Haryana.",
+  "kind": "result",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a result notice: Marks of the candidates for the post of Primary Teacher (Mewat Cadre) against Advt. No. 05/2024, Cat. No. 01 of Elementary Education Department, Haryana..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-9f7f-1923-819f-9e104a82000c/result",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-9f7f-1923-819f-9e104a82000c/result",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T07:03:10Z",
+  "last_verified": "2026-12-11T07:00:45Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:00:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "2f04205525280a3dcaedc87e7a9a84c0e51cd3cdf33b230d8640442554f2a300"
+  }
+}

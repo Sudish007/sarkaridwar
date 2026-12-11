@@ -1,0 +1,57 @@
+{
+  "id": "isro-recruitment-for-the-posts-of-technical-assistant-technic-414af622",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Recruitment for the posts of Technical Assistant, Technician 'B', Cook 'A' and Fireman 'A'. Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment for the posts of Technical Assistant, Technician 'B', Cook 'A' and Fireman 'A'. Home / Careers. Last date to apply is 5 October 2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "apply_end": "2026-10-05"
+  },
+  "fee": [
+    {
+      "category": "Fee payable by candidates who are not exempt (see notice)",
+      "amount_inr": 750
+    }
+  ],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Sept/Advertisement_IPRC_Careers_24092026.pdf",
+    "official_page": "https://www.isro.gov.in/IPRCRecruitment4.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {
+    "fee.0": {
+      "quote": "Fee of Rs.750/-",
+      "page": 8,
+      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Sept/Advertisement_IPRC_Careers_24092026.pdf"
+    },
+    "dates.apply_end": {
+      "quote": "Last date for submission of online application is 05.10.2026",
+      "source_url": "https://www.isro.gov.in/IPRCRecruitment4.html"
+    }
+  },
+  "status": "closed",
+  "first_published": "2026-12-11T07:04:55Z",
+  "last_verified": "2026-12-11T07:00:45Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:00:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "b5c06a933e51f2eaf696d016e7194fc40eb88caff8c50e726ad50d676c91268a"
+  }
+}

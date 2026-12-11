@@ -1,0 +1,55 @@
+{
+  "id": "isro-recruitment-to-the-posts-of-director-home-careers",
+  "org": {
+    "name": "Indian Space Research Organisation",
+    "short": "ISRO",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "title_en": "Recruitment to the posts of Director Home / Careers",
+  "kind": "job",
+  "level": "autonomous",
+  "summary_en": "Indian Space Research Organisation has published a recruitment notice: Recruitment to the posts of Director Home / Careers. Last date to apply is 31 October 2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "apply_end": "2026-10-31"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {
+    "max": 56
+  },
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Sept/Advertisement_NESAC_30092026.pdf",
+    "official_page": "https://www.isro.gov.in/NESACRecruitment24.html",
+    "official_site": "https://www.isro.gov.in"
+  },
+  "evidence": {
+    "dates.apply_end": {
+      "quote": "last date for receipt of application is 31.10.2026",
+      "page": 1,
+      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Sept/Advertisement_NESAC_30092026.pdf"
+    },
+    "age.max": {
+      "quote": "not exceed 56 years",
+      "page": 3,
+      "source_url": "https://www.isro.gov.in/media_isro/pdf/recruitmentNotice/2026/Sept/Advertisement_NESAC_30092026.pdf"
+    }
+  },
+  "status": "closed",
+  "first_published": "2026-12-11T07:04:59Z",
+  "last_verified": "2026-12-11T07:00:45Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": false,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:00:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "33bb7c7c5f1d8b679ed7591a2b944d22b398aa016ff91a1178daddaa9d029f66"
+  }
+}

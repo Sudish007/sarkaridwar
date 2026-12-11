@@ -1,0 +1,18 @@
+{
+  "id": "uksssc-result-advt-74-recommadation-list",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261203115518962.pdf",
+  "title": "पदनाम-कंप्यूटर प्रोग्रामर(Advt-74)की चयन संस्तुति(Recommadation List) की सूची",
+  "kind": "result",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T07:00:45Z",
+  "last_attempt": "2026-12-11T07:00:45Z",
+  "page_sha256": "daddcecb97dce9ebf5a07093b9e034d2ab1593ccc46e66ede250aa767c945bb6",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 2
+}

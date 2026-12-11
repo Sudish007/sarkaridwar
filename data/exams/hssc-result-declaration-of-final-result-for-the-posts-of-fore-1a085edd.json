@@ -1,0 +1,40 @@
+{
+  "id": "hssc-result-declaration-of-final-result-for-the-posts-of-fore-1a085edd",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "Declaration of final result for the posts of Forest Ranger (Category No. 102) and Deputy Ranger (Category No. 295) against Advt. No. 09/2024 and 11/2024 respectively of Forest Department, Haryana",
+  "kind": "result",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a result notice: Declaration of final result for the posts of Forest Ranger (Category No. 102) and Deputy Ranger (Category No. 295) against Advt. No. 09/2024 and 11/2024 respectively of Forest Department, Haryana.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-64139825000e/result",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-64139825000e/result",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T07:01:34Z",
+  "last_verified": "2026-12-11T07:00:45Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:00:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "575a89eb96f50e5cb8d3f712d9e15f6ddfb3c867f77460812765dfc40e6de723"
+  }
+}

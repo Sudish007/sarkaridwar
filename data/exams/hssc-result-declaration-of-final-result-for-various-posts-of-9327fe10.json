@@ -1,0 +1,40 @@
+{
+  "id": "hssc-result-declaration-of-final-result-for-various-posts-of-9327fe10",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "Declaration of final result for various posts of Group-25 against Advt. No. 08/2024 of various Departments, Haryana",
+  "kind": "result",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a result notice: Declaration of final result for various posts of Group-25 against Advt. No. 08/2024 of various Departments, Haryana.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-81a1-6827b6770011/result",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T07:01:31Z",
+  "last_verified": "2026-12-11T07:00:45Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:00:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "af82e9f4811c4ec8956f45707078bbea57dcce114ecb095a1f9d20757bd948b1"
+  }
+}

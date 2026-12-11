@@ -1,0 +1,40 @@
+{
+  "id": "hssc-result-declaration-of-waiting-list-for-the-post-of-prima-eeef48a6",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "Declaration of waiting list for the post of Primary Teacher (Mewat Cadre) against Advt. No. 05/2024, Cat. No. 01 of Elementary Education Department, Haryana.",
+  "kind": "result",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a result notice: Declaration of waiting list for the post of Primary Teacher (Mewat Cadre) against Advt. No. 05/2024, Cat. No. 01 of Elementary Education Department, Haryana..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-819f-e719b1920001/result",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-9fda-137e-819f-e719b1920001/result",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T07:01:37Z",
+  "last_verified": "2026-12-11T07:00:45Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T07:00:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "0bb34f5ab98f86a2fa0666a23ceb59bca398022b4d033eaa07f5eea303441623"
+  }
+}

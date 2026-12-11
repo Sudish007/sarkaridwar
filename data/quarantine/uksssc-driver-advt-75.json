@@ -1,17 +1,18 @@
 {
-  "id": "uksssc-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069412274bd302-deb0710f",
+  "id": "uksssc-driver-advt-75",
   "source": "uksssc",
   "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120332585193.pdf",
-  "title": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/2026120332585193.pdf",
+  "title": "पदनाम-वाहन चालक(DRIVER)/प्रवर्तन चालक)Advt-75) की अभ्यर्थन निरस्तीकरण की सूची",
   "kind": "job",
   "score": 0.5,
   "reasons": [
     "score: 0.50 is below the threshold 0.60"
   ],
   "attempts": 1,
-  "first_seen": "2026-12-11T06:25:41Z",
-  "last_attempt": "2026-12-11T06:25:41Z",
+  "first_seen": "2026-12-11T07:00:45Z",
+  "last_attempt": "2026-12-11T07:00:45Z",
   "page_sha256": "221045e9d821029e26eb79157510c0bebd9427324c6369eb4e3310a1b73a0420",
   "transient": false,
-  "abandoned": false
+  "abandoned": false,
+  "extractor_version": 2
 }
