@@ -84,6 +84,8 @@ def run_probe(only: str | None = None, delay: float = 3.0, srcs: list[dict] | No
         res["machine_pass"] = ok
         res["machine_note"] = why
         print(f"{s['id']}: robots={res['robots']} items={res['item_count']} pass={ok} ({why}) {res['error']}")
+        for i in res.get("items", []):
+            print(f"  {i['date'] or '-'} | {i['title']} | {i['url']}")
         out.append(res)
     return out
 def write_report(results: list[dict], srcs: list[dict] | None = None, report: Path = REPORT, doc: Path = DOC) -> None:
