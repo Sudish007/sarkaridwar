@@ -196,3 +196,9 @@ def test_stats_counts_match_data():
     assert d['published'] == n == sum(d['by_kind'].values()) == sum(d['by_source'].values())
     assert d['guides'] >= 12 and d['sources_registered'] >= 100
 
+
+
+def test_admission_certificate_is_an_admit_card():
+    assert classify.classify_kind('Information regarding City of Examination, Admission Certificate for CGL') == 'admit-card'
+    assert classify.classify_kind('B.Ed Admission 2026') == 'admission'
+

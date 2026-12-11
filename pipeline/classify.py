@@ -7,7 +7,7 @@ import re
 KINDS = ("job", "result", "admit-card", "answer-key", "syllabus", "admission", "scholarship", "yojana")
 
 _RULES: list[tuple[str, re.Pattern]] = [(k, re.compile(p, re.I)) for k, p in [
-    ("admit-card", r"admit\s*card|hall\s*ticket|call\s*letter|e-?admit|city\s*intimation|प्रवेश\s*पत्र"),
+    ("admit-card", r"admit\s*card|admission\s*certificate|hall\s*ticket|call\s*letter|e-?admit|city\s*intimation|प्रवेश\s*पत्र"),
     ("answer-key", r"answer\s*key|answer\s*sheet|response\s*sheet|उत्तर\s*कुंजी"),
     ("result", r"\bresults?\b|merit\s*list|cut-?\s*off|score\s*card|scorecard|final\s*selection|selected\s*candidates"
                r"|waiting\s*list|marks\s+of\s+(?:the\s+)?candidates|shortlisted\s+candidates|list\s+of\s+eligible"
