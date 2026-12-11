@@ -101,7 +101,7 @@ def write_report(results: list[dict], srcs: list[dict] | None = None, report: Pa
         tos = s.get("tos") or {}
         probe = "not probed" if not r else ("manual entry" if r["adapter"] == "manual" else
                 f"{r['item_count']} items, HTTP {r['http']}, TLS {'ok' if r['tls_ok'] else ('FAIL' if r['tls_ok'] is False else 'n/a')}")
-        status = "**enabled**" if s.get("enabled") else "blocked"
+        status = "**working (enabled)**" if s.get("enabled") else "blocked"
         note = (s.get("reason") or (r or {}).get("error") or "").replace("|", "/").replace("\n", " ")
         if s.get("enabled"):
             note = "; ".join(x["title"] for x in (r or {}).get("samples", [])[:1])
