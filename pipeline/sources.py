@@ -17,6 +17,9 @@ class Item:
     source_id: str = ""
 
 
+DEFAULT_MAX_ITEMS = 40  # a list is cut to this many rows (page order, newest first on most sites); src["max_items"] overrides
+
+
 class DiscoverError(RuntimeError):
     """The list page parsed to nothing; the layout probably changed."""
 
@@ -111,4 +114,4 @@ def discover(src: dict, fetcher) -> list[Item]:
     fn = ADAPTERS.get(src.get("adapter", "listing"))
     if fn is None:
         raise DiscoverError(f"no adapter named {src.get('adapter')!r}")
-    return fn(src, fetcher)
+    return fn(src, fetcher)[: int(src.get("max_items", DEFAULT_MAX_ITEMS))]

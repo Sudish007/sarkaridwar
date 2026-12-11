@@ -95,8 +95,10 @@ class Exam(BaseModel):
     title_en: str
     title_hi: Optional[str] = None
     notice_no: Optional[str] = None
-    kind: Literal["job", "result", "admit-card", "answer-key", "syllabus", "admission"] = "job"
+    kind: Literal["job", "result", "admit-card", "answer-key", "syllabus", "admission", "scholarship", "yojana"] = "job"
     level: Literal["central", "psu", "bank", "defence", "railway", "university", "state", "autonomous"]
+    state: Optional[str] = None  # full state or UT name when the notice is state-specific
+    dept: Optional[str] = None  # department group, see classify.DEPTS
     summary_en: Optional[str] = None
     qualification_tags: list[str] = []
     total_vacancies: Optional[int] = None

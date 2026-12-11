@@ -41,7 +41,7 @@ def test_classify_kind(title, kind):
 
 def test_qualification_tags():
     assert classify.qualification_tags("Constable (10th pass) and ITI Apprentice") == ["10th", "iti"]
-    assert classify.qualification_tags("Graduate Engineer B.Tech posts") == ["graduate", "btech"]
+    assert classify.qualification_tags("Graduate Engineer B.Tech posts") == ["graduate", "btech", "engineering"]
 
 
 def test_model_accepts_new_fields():
@@ -213,11 +213,12 @@ def test_second_run_is_identical(tmp_path):
 
 def test_caps_defer_ninth_new_page_and_next_run_takes_it(tmp_path):
     f = site(*[notice(n, f"Recruitment of Assistant Number {n}", GOOD) for n in range(1, 10)])
-    s = go(tmp_path, f)
+    small = {**PCFG, "caps": {**PCFG["caps"], "per_run": 8}}
+    s = go(tmp_path, f, pcfg=small)
     assert s["published"] == 8 and s["deferred"] == 1
     idx = json.loads((tmp_path / "data" / "state" / "index.json").read_text(encoding="utf-8"))["pages"]
     assert "https://rec.example.gov.in/notice/9" not in idx
-    s2 = go(tmp_path, f, now=NOW.replace(minute=30))
+    s2 = go(tmp_path, f, now=NOW.replace(minute=30), pcfg=small)
     assert s2["published"] == 1 and s2["deferred"] == 0
     assert len(list((tmp_path / "data" / "exams").glob("*.json"))) == 9
 

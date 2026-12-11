@@ -64,14 +64,16 @@ class SourceBundle:
 
 # ---------------------------------------------------------------- date helpers
 _MON = {m[:3]: i + 1 for i, m in enumerate(MONTHS)}
-DATE_RE = r"\d{1,2}(?:st|nd|rd|th)?[\s.\-/]+(?:\d{1,2}|[A-Za-z]{3,9})[\s.\-/,]+\d{4}"
+DATE_RE = r"\d{1,2}(?:st|nd|rd|th)?[\s.\-/]+(?:\d{1,2}|[A-Za-z]{3,9})[\s.\-/,]+(?:\d{4}|\d{2}(?!\d))"
 
 
 def parse_date(s: str) -> date | None:
-    m = re.match(r"(\d{1,2})(?:st|nd|rd|th)?[\s.\-/]+(\d{1,2}|[A-Za-z]{3,9})[\s.\-/,]+(\d{4})", s.strip())
+    m = re.match(r"(\d{1,2})(?:st|nd|rd|th)?[\s.\-/]+(\d{1,2}|[A-Za-z]{3,9})[\s.\-/,]+(\d{4}|\d{2}(?!\d))", s.strip())
     if not m:
         return None
     d, mon, y = int(m.group(1)), m.group(2), int(m.group(3))
+    if y < 100:
+        y += 2000
     mo = int(mon) if mon.isdigit() else _MON.get(mon[:3].lower())
     try:
         return date(y, mo, d) if mo else None
@@ -181,6 +183,11 @@ LABELS = {
     "result": r"(?:result(?: declaration)?(?: date)?|date of (?:declaration of )?result)",
 }
 _AMOUNT = r"(?:Rs\.?|\u20b9|INR)\s*(\d[\d,]*)"
+_FEE_CATS = (r"(?:General|Unreserved|UR|EWS|OBC(?:\s*\(?(?:NCL|Non[\s-]*Creamy[^)]*)\)?)?|SC|ST|PwBD|PwD|PH|Female|Women|"
+             r"Ex-?Servicem[ae]n|Transgender|All\s+(?:other\s+)?(?:categories|candidates))")
+# one fee-table line: a category list ("General / OBC / EWS") then an amount, on the same line
+_FEE_ROW = re.compile(rf"(?im)^[ \t]*(?P<cat>{_FEE_CATS}(?:[ \t]*(?:/|,|&|and|or)[ \t]*{_FEE_CATS})*)[ \t]*[:\-\u2013.]*[ \t]*"
+                      rf"[ \t]*(?:Rs\.?|\u20b9|INR)\s*(?P<amt>\d[\d,]*)\b[ \t]*(?:/-|only)?")
 
 
 def generic_extract(b: SourceBundle) -> dict:
@@ -215,22 +222,42 @@ def generic_extract(b: SourceBundle) -> dict:
                 out["dates"]["notification"] = d.isoformat()
                 note("dates.notification", m.group(1))
         if "total_vacancies" not in out:
-            hits = [m for m in re.finditer(r"(\d[\d,]*)\s+(?:vacanc(?:y|ies)|posts?)\b|\b(?:vacanc(?:y|ies)|posts?)\s*[:\-]\s*(\d[\d,]*)", flat, re.I)]
-            vals = {int((m.group(1) or m.group(2)).replace(",", "")) for m in hits}
+            hits = [m for m in re.finditer(
+                r"(?<![\d,])(\d{1,3}(?:,\d{3})+|\d+)\s+(?:vacanc(?:y|ies)|posts?)\b"
+                r"|\b(?:vacanc(?:y|ies)|posts?)\s*[:\-]\s*(\d{1,3}(?:,\d{3})+|\d+)"
+                r"|\b(?:total|no\.?\s+of)\s+(?:no\.?\s+of\s+)?(?:vacanc(?:y|ies)|posts?)\s*[:\-]?\s*(\d{1,3}(?:,\d{3})+|\d+)\b",
+                flat, re.I)]
+            vals = {int((m.group(1) or m.group(2) or m.group(3)).replace(",", "")) for m in hits}
             if len(vals) == 1 and 0 < next(iter(vals)) < 10_000_000:
                 out["total_vacancies"] = next(iter(vals))
                 note("total_vacancies", hits[0].group(0))
         if not out["fee"]:
-            hits = list(re.finditer(rf"fee[^.\n]{{0,60}}?{_AMOUNT}", flat, re.I))
-            vals = {int(m.group(1).replace(",", "")) for m in hits}
-            if len(vals) == 1:
-                out["fee"].append({"category": "Application fee (see the notice for categories)", "amount_inr": next(iter(vals))})
-                note("fee.0", hits[0].group(0))
+            rows: list[tuple[str, int, str]] = []
+            for m in _FEE_ROW.finditer(flat):  # "General / OBC ... Rs. 500" lines of a fee table
+                cat = re.sub(r"\s+", " ", m.group("cat")).strip(" :-\u2013/")
+                if cat and not any(cat.lower() == r[0].lower() for r in rows):
+                    rows.append((cat, int(m.group("amt").replace(",", "")), m.group(0)))
+            if rows:
+                for i, (cat, amt, quote) in enumerate(rows[:8]):
+                    out["fee"].append({"category": cat, "amount_inr": amt})
+                    note(f"fee.{i}", quote)
+            else:
+                hits = list(re.finditer(rf"fee[^.\n]{{0,60}}?{_AMOUNT}", flat, re.I))
+                vals = {int(m.group(1).replace(",", "")) for m in hits}
+                if len(vals) == 1:
+                    out["fee"].append({"category": "Application fee (see the notice for categories)", "amount_inr": next(iter(vals))})
+                    note("fee.0", hits[0].group(0))
         if "max" not in out["age"]:
             m = re.search(r"not\s+(?:exceed|more than|be more than)\s+(\d{2})\s+years", flat, re.I)
             if m:
                 out["age"]["max"] = int(m.group(1))
                 note("age.max", m.group(0))
+            else:
+                m = re.search(r"\b(\d{2})\s*(?:to|-|\u2013)\s*(\d{2})\s*years\b", flat, re.I)
+                if m and 14 <= int(m.group(1)) < int(m.group(2)) <= 70:
+                    out["age"]["min"], out["age"]["max"] = int(m.group(1)), int(m.group(2))
+                    note("age.min", m.group(0))
+                    note("age.max", m.group(0))
     return out
 
 
@@ -246,7 +273,8 @@ def rules_extract(b: SourceBundle) -> dict:
         out["evidence"]["total_vacancies"] = gen["evidence"]["total_vacancies"]
     if not out["fee"] and gen["fee"]:
         out["fee"] = gen["fee"]
-        out["evidence"]["fee.0"] = gen["evidence"]["fee.0"]
+        for i in range(len(gen["fee"])):
+            out["evidence"][f"fee.{i}"] = gen["evidence"][f"fee.{i}"]
     for k, v in gen["age"].items():
         if k not in out["age"]:
             out["age"][k] = v
@@ -260,12 +288,12 @@ PROMPT = """You extract facts from an Indian government recruitment/exam notific
 Return ONLY JSON with this shape (use null or [] when the text does not state a field; never guess):
 {"title_en": str|null, "notice_no": str|null, "total_vacancies": int|null,
  "posts": [{"name": str, "vacancies": int|null, "eligibility": str|null}],
- "kind": "job"|"result"|"admit-card"|"answer-key"|"syllabus"|"admission"|null,
+ "kind": "job"|"result"|"admit-card"|"answer-key"|"syllabus"|"admission"|"scholarship"|"yojana"|null,
  "summary_en": str|null,
  "dates": {"notification": "YYYY-MM-DD"|null, "apply_start": ..., "apply_end": ..., "exam": ..., "admit_card": ..., "result": ..., "receipt_last": ...},
  "fee": [{"category": str, "amount_inr": int}], "fee_note": str|null,
  "age": {"min": int|null, "max": int|null, "as_on": "YYYY-MM-DD"|null, "dob_from": "YYYY-MM-DD"|null, "dob_to": "YYYY-MM-DD"|null},
- "selection_stages": [str], "qualification_tags": [one of "10th","12th","graduate","iti","diploma","btech"],
+ "selection_stages": [str], "qualification_tags": [any of "8th","10th","12th","graduate","pg","iti","diploma","btech","engineering","medical"],
  "evidence": {"<field path e.g. dates.apply_end, total_vacancies, fee.0, age.max, posts.0.vacancies>": {"quote": "<exact verbatim text copied from the source that contains the value>"}}}
 "summary_en" is at most 60 words, in your own words, with no run of 8 or more consecutive words copied from the source.
 Every non-null date, fee, age and vacancy value MUST have an evidence entry whose quote is copied character for character from the source.
@@ -336,7 +364,8 @@ def make_id(org_short: str, title: str, abbrevs: dict[str, str] | None = None, k
 
 
 KIND_LEAD = {"job": "recruitment notice", "result": "result notice", "admit-card": "admit card notice",
-             "answer-key": "answer key notice", "syllabus": "syllabus notice", "admission": "admission notice"}
+             "answer-key": "answer key notice", "syllabus": "syllabus notice", "admission": "admission notice",
+             "scholarship": "scholarship notice", "yojana": "scheme notice"}
 
 
 def _long(d: str) -> str:
@@ -364,6 +393,15 @@ def choose_summary(llm_summary: str | None, source_text: str, rec: dict, max_wor
     return template_summary(rec, max_words)
 
 
+def _qual_tags(kind: str, title: str, b: SourceBundle) -> list[str]:
+    """Tags from the title; for jobs and admissions also from the first 4000 characters of the notice text."""
+    text = title
+    if kind in ("job", "admission"):
+        body = "\n".join(b.pdf_pages) or b.page_text
+        text = f"{title}\n{body[:4000]}"
+    return classify.qualification_tags(text)
+
+
 def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, today: date | None = None,
                  kind: str | None = None) -> dict:
     today = today or datetime.now(timezone.utc).date()
@@ -389,7 +427,11 @@ def build_record(extracted: dict, b: SourceBundle, src: dict, extractor: str, to
         "title_en": title,
         "notice_no": notice_no,
         "level": src.get("level", "central"),
-        "qualification_tags": extracted.get("qualification_tags") or classify.qualification_tags(title),
+        "state": src.get("state") or classify.state_from_text(title),
+        "dept": (src.get("dept") or classify.dept_from_text(title, src["org"]["short"])
+                 or {"university": "university", "psu": "psu", "bank": "bank", "railway": "railway",
+                     "defence": "defence"}.get(src.get("level", ""), "other")),
+        "qualification_tags": extracted.get("qualification_tags") or _qual_tags(kind, title, b),
         "total_vacancies": extracted.get("total_vacancies"),
         "posts": extracted.get("posts") or [],
         "dates": dates,

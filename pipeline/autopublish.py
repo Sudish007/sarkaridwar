@@ -18,7 +18,13 @@ INDEX = "data/state/index.json"
 
 
 def load_config(path: Path | None = None) -> dict:
-    return yaml.safe_load((path or ROOT / "config" / "publish.yaml").read_text(encoding="utf-8"))
+    cfg = yaml.safe_load((path or ROOT / "config" / "publish.yaml").read_text(encoding="utf-8"))
+    over = os.environ.get("PUBLISH_CAPS_PER_RUN", "").strip()  # backfill runs raise the per-run cap; the daily cap stays
+    if over.isdigit() and int(over) > 0:
+        cfg["caps"]["per_run"] = int(over)
+        cfg["caps"]["per_hour"] = max(cfg["caps"]["per_hour"], int(over))
+        cfg["per_source_max_new"] = max(int(cfg.get("per_source_max_new") or 0), int(over))  # --max still bounds each source
+    return cfg
 
 
 def iso(dt: datetime) -> str:
@@ -94,7 +100,7 @@ class Store:
 
 # --------------------------------------------------------------------------- publish
 _TRACKED = ("kind", "title_en", "notice_no", "status", "total_vacancies", "fee", "age", "posts", "links",
-            "qualification_tags", "summary_en")
+            "qualification_tags", "summary_en", "state", "dept")
 
 
 def changed_fields(old: dict, new: dict) -> list[str]:

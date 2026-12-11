@@ -1,10 +1,14 @@
 import site from '../../config/site.json';
 
 export interface Evidence { quote: string; page?: number | null; source_url: string }
-export type Kind = 'job' | 'result' | 'admit-card' | 'answer-key' | 'syllabus' | 'admission';
+export type Kind = 'job' | 'result' | 'admit-card' | 'answer-key' | 'syllabus' | 'admission' | 'scholarship' | 'yojana';
 export interface Exam {
   id: string;
   kind?: Kind;
+  /** Full state or UT name when the notice is state-specific. */
+  state?: string | null;
+  /** Department group: railway, bank, ssc, upsc, police, defence, teaching, psu, state-psc, health, postal, university, board, other. */
+  dept?: string | null;
   summary_en?: string | null;
   last_updated?: string | null;
   confidence?: number | null;
@@ -48,6 +52,8 @@ export const TYPES = [
   { slug: 'answer-keys', kind: 'answer-key', label: 'Answer Keys', blurb: 'Provisional and final answer keys, linked to the official notice.' },
   { slug: 'syllabus', kind: 'syllabus', label: 'Syllabus', blurb: 'Exam syllabus and scheme documents, linked to the official source.' },
   { slug: 'admissions', kind: 'admission', label: 'Admissions', blurb: 'Admission notifications, linked to the official source.' },
+  { slug: 'scholarships', kind: 'scholarship', label: 'Scholarships', blurb: 'Scholarship and fellowship notices, linked to the official portal.' },
+  { slug: 'yojana', kind: 'yojana', label: 'Yojana', blurb: 'Government scheme (yojana) notices, linked to the official source.' },
 ] as const;
 export type TypeEntry = (typeof TYPES)[number];
 export const KIND_BY_SLUG: Record<string, Kind> = Object.fromEntries(TYPES.map((t) => [t.slug, t.kind]));

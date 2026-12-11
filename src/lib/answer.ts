@@ -7,6 +7,8 @@ const NOUN: Record<Exclude<Kind, 'job'>, string> = {
   'answer-key': 'answer key notice',
   syllabus: 'syllabus document',
   admission: 'admission notification',
+  scholarship: 'scholarship notice',
+  yojana: 'scheme notice',
 };
 const officialHost = (e: Exam) => new URL(e.links.notification_pdf ?? e.links.official_page ?? e.links.official_site).hostname;
 
