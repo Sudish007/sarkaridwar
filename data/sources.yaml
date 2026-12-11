@@ -265,3 +265,123 @@ sources:
     list_url: https://apsc.nic.in/
     org: {name: Assam Public Service Commission, short: APSC, official_site: https://apsc.nic.in}
     level: state
+  - id: icmr-jobs
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.icmr.gov.in/jobs
+    org: {name: Indian Council of Medical Research, short: ICMR, official_site: https://www.icmr.gov.in}
+    level: central
+  - id: gpsc
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://gpsc.gujarat.gov.in/
+    org: {name: Gujarat Public Service Commission, short: GPSC, official_site: https://gpsc.gujarat.gov.in}
+    level: state
+  - id: tnpsc
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.tnpsc.gov.in/English/Notification.aspx
+    org: {name: Tamil Nadu Public Service Commission, short: TNPSC, official_site: https://www.tnpsc.gov.in}
+    level: state
+  - id: sci-recruitment
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.sci.gov.in/recruitments/
+    org: {name: Supreme Court of India, short: SCI, official_site: https://www.sci.gov.in}
+    level: central
+  - id: bpsc-nic
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.bpsc.bih.nic.in/
+    org: {name: Bihar Public Service Commission, short: BPSC, official_site: https://www.bpsc.bih.nic.in}
+    level: state
+  - id: kvs
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.kvsangathan.nic.in/en/recruitment/
+    org: {name: Kendriya Vidyalaya Sangathan, short: KVS, official_site: https://www.kvsangathan.nic.in}
+    level: central
+  - id: nvs
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://navodaya.gov.in/nvs/en/Recruitment/Notification-Vacancies/
+    org: {name: Navodaya Vidyalaya Samiti, short: NVS, official_site: https://navodaya.gov.in}
+    level: central
+  - id: epfo
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.epfindia.gov.in/site_en/Recruitments.php
+    org: {name: Employees Provident Fund Organisation, short: EPFO, official_site: https://www.epfindia.gov.in}
+    level: central
+  - id: esic
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.esic.gov.in/recruitments
+    org: {name: Employees State Insurance Corporation, short: ESIC, official_site: https://www.esic.gov.in}
+    level: central
+  - id: jkssb
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://jkssb.nic.in/
+    org: {name: Jammu and Kashmir Services Selection Board, short: JKSSB, official_site: https://jkssb.nic.in}
+    level: state
+  - id: jkpsc
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://www.jkpsc.nic.in/
+    org: {name: Jammu and Kashmir Public Service Commission, short: JKPSC, official_site: https://www.jkpsc.nic.in}
+    level: state
+  - id: ncert
+    enabled: false
+    reason: Candidate, not yet probed from the Actions runner.
+    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
+    link_pattern: '(?i)\.pdf(\?|$)'
+    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+    adapter: notice-table
+    list_url: https://ncert.nic.in/vacancies.php
+    org: {name: National Council of Educational Research and Training, short: NCERT, official_site: https://ncert.nic.in}
+    level: central
