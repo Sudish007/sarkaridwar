@@ -36,5 +36,7 @@
     "reviewed_at": "2026-12-11T08:00:47Z",
     "extractor": "rules-fallback",
     "source_sha256": "2f91eaddae797a2ac99121284b8070806b3a15b1b0617328de7a47fcbab18dc5"
-  }
+  },
+  "state": null,
+  "dept": "health"
 }

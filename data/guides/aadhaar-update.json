@@ -1,0 +1,36 @@
+{
+  "id": "aadhaar-update",
+  "title_en": "How to update your Aadhaar details",
+  "summary_en": "You can update your address online on the myAadhaar portal with your registered mobile number. Name, date of birth, photo and biometric changes need a visit to an Aadhaar Enrolment or Update Centre. Keep the update request number to track the status.",
+  "steps": [
+    "Open the myAadhaar portal and log in with your Aadhaar number and the OTP sent to your registered mobile.",
+    "Choose the Update Aadhaar service and the detail you want to change.",
+    "Upload a supported proof document if the portal asks for one.",
+    "Pay the fee shown on the portal and note the update request number.",
+    "Track the request status on the same portal.",
+    "For biometric, photo or other changes, book an appointment at an Aadhaar centre."
+  ],
+  "documents_needed": [
+    "Registered mobile number linked to Aadhaar",
+    "Supported proof of identity or address from the UIDAI list"
+  ],
+  "fee_note": "UIDAI publishes the current fees on its portal. Check before paying.",
+  "official_links": [
+    {
+      "label": "myAadhaar portal",
+      "url": "https://myaadhaar.uidai.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "My mobile number is not linked. What do I do?",
+      "a": "Visit an Aadhaar centre to link it. Online updates need an OTP on the registered number."
+    },
+    {
+      "q": "Is Aadhaar update free?",
+      "a": "Fees and any free update windows are announced by UIDAI. Read the current notice on its portal."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

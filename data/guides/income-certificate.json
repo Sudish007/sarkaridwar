@@ -1,0 +1,38 @@
+{
+  "id": "income-certificate",
+  "title_en": "How to apply for an income certificate",
+  "summary_en": "An income certificate states your family's yearly income and is issued by the revenue department of your state. Apply on the state e-District portal with income proof and identity documents; the tehsil office verifies it before issue.",
+  "steps": [
+    "Register or log in on your state's e-District or citizen service portal.",
+    "Select the income certificate service and enter family income details.",
+    "Upload income proof such as a salary slip, Form 16 or a self-declaration.",
+    "Submit the form and note the application number.",
+    "Wait for field verification by the revenue officer.",
+    "Download the certificate once it is approved."
+  ],
+  "documents_needed": [
+    "Aadhaar or other photo identity proof",
+    "Address proof",
+    "Salary slip, Form 16 or self-declaration of income",
+    "Ration card, if the state asks for it"
+  ],
+  "fee_note": "Fees and validity differ by state. Many states issue it for one financial year.",
+  "official_links": [
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "How long is an income certificate valid?",
+      "a": "The validity is set by the issuing state, often one year. A job or scholarship notice may ask for a recent date."
+    },
+    {
+      "q": "Which income is counted?",
+      "a": "The state form defines it, usually total family income from all sources in the last financial year."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

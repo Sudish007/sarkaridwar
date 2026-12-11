@@ -18,7 +18,8 @@ LAST_RUN = runner.ROOT / ".cache" / "last-run.json"
 def gate_check() -> int:
     """Run before committing data. Fails on any invalid record, an empty exams folder, or a record
     that exists on origin/main but is gone now."""
-    errs = pub.check_all()
+    from . import guides
+    errs = pub.check_all() + guides.check_all()
     have = {p.name for p in runner.EXAMS.glob("*.json")}
     if not have:
         errs.append("data/exams has no records")
@@ -74,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     pr = sub.add_parser("probe", help="try every source in data/sources.yaml, write data/state/probe-report.json and docs/sources.md")
     pr.add_argument("--source")
     pr.add_argument("--delay", type=float, default=3.0)
+    sub.add_parser("stats", help="counts of published records by kind, dept, state and source; writes docs/counts.md")
     sub.add_parser("status")
     v = sub.add_parser("verify", help="re-fetch sources of published exams and report changed hashes")
     v.add_argument("--delay", type=float, default=3.0)
@@ -131,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
         res = probe.run_probe(args.source, args.delay)
         if not args.source:
             probe.write_report(res)
+        return 0
+    if args.cmd == "stats":
+        from . import stats
+        data = stats.collect()
+        print(json.dumps(data, indent=2, ensure_ascii=False))
+        stats.DOC.write_text(stats.markdown(data), encoding="utf-8", newline="\n")
         return 0
     if args.cmd == "status":
         cfg = budget.load_config()

@@ -1,0 +1,38 @@
+{
+  "id": "passport-apply",
+  "title_en": "How to apply for a passport",
+  "summary_en": "Register on the Passport Seva portal, fill in the application, pay the fee online and book an appointment at a Passport Seva Kendra. Carry the original documents to the appointment for verification and fingerprinting.",
+  "steps": [
+    "Register on the Passport Seva portal and log in.",
+    "Choose fresh passport or re-issue and fill in the form online.",
+    "Pay the fee and book an appointment at a Passport Seva Kendra.",
+    "Print the application receipt.",
+    "Visit the centre with the original documents on the appointment date.",
+    "Police verification may follow. The passport is dispatched by post."
+  ],
+  "documents_needed": [
+    "Proof of address",
+    "Proof of date of birth",
+    "Aadhaar or other identity proof",
+    "Annexures as required for your case"
+  ],
+  "fee_note": "The fee depends on the booklet size, validity and service type. The portal shows the amount before you pay.",
+  "official_links": [
+    {
+      "label": "Passport Seva portal",
+      "url": "https://www.passportindia.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Can I apply for a minor?",
+      "a": "Yes, with the parents' documents. The portal lists what is needed."
+    },
+    {
+      "q": "What is Tatkal?",
+      "a": "A faster service with an extra fee, available under the conditions on the portal."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

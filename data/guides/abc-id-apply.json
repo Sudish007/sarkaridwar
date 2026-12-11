@@ -1,0 +1,40 @@
+{
+  "id": "abc-id-apply",
+  "title_en": "How to create an APAAR ABC ID",
+  "summary_en": "The Academic Bank of Credits (ABC) ID stores your academic credits digitally. Students create it on the ABC portal using DigiLocker, link their institution and then see credits earned in recognised courses.",
+  "steps": [
+    "Open the ABC portal and choose the student sign up option.",
+    "Sign in through DigiLocker with your Aadhaar linked mobile number.",
+    "Fill in the personal details and select your institution.",
+    "Submit. You receive a 12 digit ABC ID.",
+    "Check with your college how credits are shown in your account."
+  ],
+  "documents_needed": [
+    "Aadhaar linked mobile number",
+    "DigiLocker account",
+    "Institution and course details"
+  ],
+  "fee_note": "Free for students on the official portal.",
+  "official_links": [
+    {
+      "label": "Academic Bank of Credits portal",
+      "url": "https://www.abc.gov.in/"
+    },
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Who needs an ABC ID?",
+      "a": "Students of institutions that take part in the credit scheme. Your institution tells you whether it is required."
+    },
+    {
+      "q": "Is there a charge?",
+      "a": "The portal does not ask students for payment."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

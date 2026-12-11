@@ -54,5 +54,7 @@
     "reviewed_at": "2026-12-11T06:25:41Z",
     "extractor": "rules-fallback",
     "source_sha256": "cffd0bfdb23954f86b1206bf8b1060da3c44d48ad1ca22b23a12ca937de1a25e"
-  }
+  },
+  "state": null,
+  "dept": "psu"
 }

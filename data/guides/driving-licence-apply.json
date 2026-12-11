@@ -1,0 +1,39 @@
+{
+  "id": "driving-licence-apply",
+  "title_en": "How to apply for a driving licence",
+  "summary_en": "Apply for a learner's licence first on the Parivahan Sarathi service, pass the test, and then book a driving test for the permanent licence. The process is online for most steps, with a visit to the transport office for the test.",
+  "steps": [
+    "Open the Parivahan portal and choose your state's driving licence service.",
+    "Apply for a learner's licence and upload documents.",
+    "Book and pass the learner's test as per the slot you choose.",
+    "After the waiting period set by the rules, apply for the permanent licence and book a driving test slot.",
+    "Attend the driving test at the regional transport office.",
+    "The licence is issued after you pass; track the status on the portal."
+  ],
+  "documents_needed": [
+    "Age proof",
+    "Address proof",
+    "Passport size photograph",
+    "Medical certificate (Form 1A) where required",
+    "Signature"
+  ],
+  "fee_note": "Fees are listed on the portal for each service and vehicle class.",
+  "official_links": [
+    {
+      "label": "Parivahan Sarathi service",
+      "url": "https://parivahan.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "What is the minimum age?",
+      "a": "The Motor Vehicles Act sets age limits by vehicle class. Check the portal for the class you want."
+    },
+    {
+      "q": "Do I need an agent?",
+      "a": "No. The steps are available on the official portal."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

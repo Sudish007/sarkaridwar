@@ -1,0 +1,38 @@
+{
+  "id": "ration-card-apply",
+  "title_en": "How to apply for a ration card",
+  "summary_en": "Ration cards are issued by state food and civil supplies departments under the National Food Security Act. You apply on your state's food department portal or at a Common Service Centre with identity, address and family details.",
+  "steps": [
+    "Find your state's food and civil supplies portal from the National Food Security Act site.",
+    "Choose new ration card and fill in details for every family member.",
+    "Upload identity and address proofs and an income declaration if asked.",
+    "Submit and keep the application number.",
+    "An inspector may verify your household.",
+    "Download or collect the card after approval."
+  ],
+  "documents_needed": [
+    "Aadhaar of family members",
+    "Address proof",
+    "Passport size photographs",
+    "Income declaration or certificate where required"
+  ],
+  "fee_note": "Set by each state; many states charge little or nothing.",
+  "official_links": [
+    {
+      "label": "National Food Security Act portal",
+      "url": "https://nfsa.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Can I add a family member?",
+      "a": "Yes. Use the add member service on your state portal with the person's documents."
+    },
+    {
+      "q": "What is One Nation One Ration Card?",
+      "a": "It lets eligible beneficiaries collect ration from a shop in another state. Ask your state food department how to use it."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

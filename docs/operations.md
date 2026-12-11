@@ -26,12 +26,17 @@ All values live in `config/publish.yaml`, not in code.
 | Setting | Value | Meaning |
 |---|---|---|
 | `threshold` | 0.60 | Minimum confidence score to publish. Below it the item is quarantined |
-| `caps.per_run` | 8 | New pages per run |
-| `caps.per_hour` | 12 | New pages per UTC hour |
-| `caps.per_day` | 40 | New pages per UTC day |
+| `caps.per_run` | 40 | New pages per run (env `PUBLISH_CAPS_PER_RUN` raises it for a backfill) |
+| `caps.per_hour` | 60 | New pages per UTC hour |
+| `caps.per_day` | 200 | New pages per UTC day |
+| `run_time_budget_s` | 1500 | After this many seconds the run stops taking candidates and flushes what it has (job timeout is 40 minutes) |
+| `per_source_max_new` | 12 | Candidates tried per source per run. Sources are served round-robin, never-seen notices before retries of quarantined ones |
+| source `max_items` | 40 (default) | Rows read from one source list, set per source in `data/sources.yaml` |
 | `quarantine.max_attempts` | 3 | Retries of an item that failed for a possibly temporary reason, then it is marked `abandoned` |
 | `date_window_years` | back 1, forward 3 | Core dates outside this window fail the date check |
 | `originality_run_words` | 8 | A summary that copies this many consecutive words from the source is replaced by the template sentence |
+
+Backfill: `gh workflow run auto-publish.yml -f backfill=true -f max_candidates=120` (per-run cap 120, up to 120 candidates per source; the daily cap of 200 still applies). Counts per category and source: `python -m pipeline stats` writes `docs/counts.md`.
 
 Items over a cap are not marked as seen, so a later run publishes them. Updates to an existing page do not count against the caps.
 

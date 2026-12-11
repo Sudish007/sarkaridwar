@@ -36,5 +36,7 @@
     "reviewed_at": "2026-12-11T07:00:45Z",
     "extractor": "rules-fallback",
     "source_sha256": "af82e9f4811c4ec8956f45707078bbea57dcce114ecb095a1f9d20757bd948b1"
-  }
+  },
+  "state": "Haryana",
+  "dept": "state-psc"
 }

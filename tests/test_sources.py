@@ -54,3 +54,28 @@ def test_notice_table_div_cards():
     html = '<div class="card"><a href="/file/1/result">Declaration of final result for various posts</a><span>2026-11-20</span></div>'
     items = sources.discover({**SRC, "adapter": "notice-table", "link_pattern": "/file/"}, FakeFetcher(html))
     assert items[0].url == "https://example.gov.in/file/1/result" and items[0].date_text == "2026-11-20"
+
+
+def test_registry_enabled_sources_are_allowed_attributed_and_candidates_are_off():
+    from pipeline.runner import load_sources
+    from pipeline.validate import host_allowed, load_allowlist
+    allow = load_allowlist()
+    srcs = load_sources()
+    assert len({s['id'] for s in srcs}) == len(srcs)
+    for s in srcs:
+        assert host_allowed(s['org']['official_site'], allow) or not s.get('enabled'), s['id']
+        if s.get('enabled'):
+            assert s['tos']['verdict'] == 'allowed' and s.get('dept') and host_allowed(s['list_url'], allow), s['id']
+            if s.get('level') == 'state':
+                assert s.get('state'), s['id']
+        else:
+            assert s.get('reason'), s['id']
+    assert sum(1 for s in srcs if not s.get('enabled')) >= 100
+
+
+def test_every_candidate_host_is_allow_listed():
+    from pipeline.runner import load_sources
+    from pipeline.validate import host_allowed, load_allowlist
+    allow = load_allowlist()
+    assert [s['id'] for s in load_sources() if not host_allowed(s['org']['official_site'], allow)] == []
+

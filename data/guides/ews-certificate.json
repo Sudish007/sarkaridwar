@@ -1,0 +1,38 @@
+{
+  "id": "ews-certificate",
+  "title_en": "How to apply for an EWS certificate",
+  "summary_en": "The EWS (Economically Weaker Section) certificate lets eligible candidates claim the 10 percent reservation in central jobs and admissions. It is issued by the competent revenue authority of your state after checking family income and assets.",
+  "steps": [
+    "Check the income and asset conditions in the current government order or on your state portal.",
+    "Log in to the e-District portal and select the EWS certificate service.",
+    "Fill in family income and asset details.",
+    "Upload income proof, identity proof and the declaration.",
+    "Submit and track the application until the officer approves it.",
+    "Download the certificate and check that the date falls in the financial year the job notice asks for."
+  ],
+  "documents_needed": [
+    "Aadhaar or other photo identity",
+    "Income proof or tehsil income certificate",
+    "Land and property details as asked",
+    "Self-declaration"
+  ],
+  "fee_note": "Set by each state.",
+  "official_links": [
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Who can get an EWS certificate?",
+      "a": "General category families who do not get SC, ST or OBC reservation and meet the income and asset limits in the government order."
+    },
+    {
+      "q": "Why does the financial year matter?",
+      "a": "Central recruitment notices usually ask for a certificate issued for a particular financial year, so read the notice before applying."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

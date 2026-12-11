@@ -36,5 +36,7 @@
     "reviewed_at": "2026-12-11T06:25:41Z",
     "extractor": "rules-fallback",
     "source_sha256": "39a2901d1f8e7514af6ca71041cd686e2fa025a574d5408af80a49d7202d97e7"
-  }
+  },
+  "state": null,
+  "dept": "psu"
 }

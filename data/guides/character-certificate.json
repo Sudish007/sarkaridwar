@@ -1,0 +1,37 @@
+{
+  "id": "character-certificate",
+  "title_en": "How to get a character certificate",
+  "summary_en": "A character certificate is issued by an authority that knows you, such as a school or college head, a gazetted officer or the police in some states. Jobs and admissions ask for it in a format given in the notice, so read that format first.",
+  "steps": [
+    "Read the notice to see who may issue the certificate and in what format.",
+    "Take the format and a photograph to the issuing authority, such as your college principal or a gazetted officer.",
+    "Some states issue a police character certificate on their police service portal. Apply there with identity and address proof.",
+    "Get the certificate signed and stamped as the notice requires.",
+    "Scan it in the size and format the application form asks for."
+  ],
+  "documents_needed": [
+    "Photo identity proof",
+    "Address proof",
+    "Passport size photographs",
+    "Mark sheets or institution ID for a school or college certificate"
+  ],
+  "fee_note": "A school or officer certificate is usually free. A police service may charge a fee set by the state.",
+  "official_links": [
+    {
+      "label": "DigiLocker (issued documents and certificates)",
+      "url": "https://www.digilocker.gov.in/"
+    }
+  ],
+  "state_note": "The process, fee and processing time differ by state. Apply on your own state's e-District or service portal, or at a Common Service Centre, and check the department's page for current rules.",
+  "faq": [
+    {
+      "q": "Does the certificate expire?",
+      "a": "Many notices want one issued within the last 3 or 6 months. Check the date rule in the notice."
+    },
+    {
+      "q": "Is a self-made certificate accepted?",
+      "a": "No. It must come from the authority named in the notice."
+    }
+  ],
+  "last_verified": "2026-12-11"
+}

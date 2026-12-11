@@ -11,3 +11,22 @@ exact_hosts:
   - bank.sbi          # State Bank of India, official careers site (candidate source, currently blocked)
   - sbi.co.in         # State Bank of India, older official domain that redirects to bank.sbi
   - www.sbi.co.in
+  # rework v2 candidate sources: official bodies on non-government domains (sources stay disabled until probed)
+  - bseh.org.in   # Board of School Education Haryana
+  - cisce.org   # CISCE (ICSE/ISC boards)
+  - gseb.org   # Gujarat Secondary and Higher Secondary Education Board
+  - opportunities.rbi.org.in   # Reserve Bank of India opportunities portal
+  - rrc-wr.com   # Railway Recruitment Cell Western Railway
+  - rrccr.com   # Railway Recruitment Cell Central Railway
+  - rrcnr.org   # Railway Recruitment Cell Northern Railway
+  - rrcpryj.org   # Railway Recruitment Cell North Central Railway
+  - rrcser.co.in   # Railway Recruitment Cell South Eastern Railway
+  - sscer.org   # SSC Eastern Region
+  - sscmpr.org   # SSC Madhya Pradesh Region
+  - sscnwr.org   # SSC North Western Region
+  - sscwr.net   # SSC Western Region
+  - uphesc.org   # UP Higher Education Services Commission
+  - upmsp.edu.in   # UP Madhyamik Shiksha Parishad (UP Board)
+  - www.aicte-india.org   # AICTE
+  - www.mahahsscboard.in   # Maharashtra State Board
+  - www.nabard.org   # NABARD
