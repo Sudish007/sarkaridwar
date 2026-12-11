@@ -450,3 +450,33 @@ def test_html_title_entities_are_unescaped(tmp_path):
     go(tmp_path, f)
     rec = json.loads(next((tmp_path / "data" / "exams").glob("*.json")).read_text(encoding="utf-8"))
     assert rec["title_en"] == "Recruitment of Junior & Senior Assistant 2026"
+
+def test_hindi_only_titles_get_distinct_ids():
+    a = ex.make_id("UKSSSC", "संवाद(लिखित परीक्षा)", url="https://x.gov.in/a.pdf")
+    b = ex.make_id("UKSSSC", "संवाद(लिखित परीक्षा)", url="https://x.gov.in/b.pdf")
+    assert a != b and a.startswith("uksssc-") and a == ex.make_id("UKSSSC", "संवाद(लिखित परीक्षा)", url="https://x.gov.in/a.pdf")
+
+
+def test_html_nonce_change_is_not_a_content_change():
+    def page(nonce):
+        body = f'<html><head><script nonce="{nonce}">x</script></head><body><h1>Notice</h1><p>Same text</p></body></html>'.encode()
+        return fx.Fetched("u", 200, body, "text/html", None, hashlib.sha256(body).hexdigest())
+    p1, p2 = page("aaa"), page("bbb")
+    assert p1.sha256 != p2.sha256 and runner.content_sha(p1) == runner.content_sha(p2)
+
+
+def test_second_run_with_nonce_pages_writes_nothing(tmp_path):
+    class NonceFetcher(FakeFetcher):
+        n = 0
+        def get(self, url, etag=None):
+            NonceFetcher.n += 1
+            self.calls.append(url)
+            body = self.pages[url].replace("</body>", f"<script nonce='{NonceFetcher.n}'></script></body>").encode()
+            return fx.Fetched(url, 200, body, "text/html", None, hashlib.sha256(body).hexdigest())
+    pages = dict([notice(3, "Recruitment of Clerk Grade Two", "No dates are written here.")])
+    pages[SRC["list_url"]] = "<html><body>" + "".join(f'<a href="{u}">n</a>' for u in pages) + "</body></html>"
+    f = NonceFetcher(pages)
+    go(tmp_path, f)
+    h1 = tree_hash(tmp_path)
+    s2 = go(tmp_path, f, now=NOW.replace(minute=30))
+    assert tree_hash(tmp_path) == h1 and s2["quarantine_unchanged"] == 1
