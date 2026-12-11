@@ -1,0 +1,48 @@
+{
+  "id": "hssc-notice-to-the-candidates-for-physical-screening-test-pst-1dda30c4",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "NOTICE TO THE CANDIDATES FOR PHYSICAL SCREENING TEST (PST) FOR THE VARIOUS POSTS AGAINST ADVT. NOS. 13/2024, 02/2026 and 04/2026",
+  "kind": "job",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: NOTICE TO THE CANDIDATES FOR PHYSICAL SCREENING TEST (PST) FOR THE VARIOUS POSTS AGAINST ADVT. NOS. 13/2024, 02/2026 and 04/2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-11-19"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 19.11.2026",
+      "page": 35,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:48:51Z",
+  "last_verified": "2026-12-11T06:47:45Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:47:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "2f87091d41f05189f714ab21df9a2878fa761e0936b8e263aaba31b9c14249d0"
+  }
+}

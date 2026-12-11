@@ -1,17 +1,18 @@
 {
-  "id": "jpsc-https-www-jpsc-gov-in-data-press-release-03-24-dated-14-35b8c08f",
+  "id": "jpsc-press-release-regarding-assistant-conservator-of-forest-43de4834",
   "source": "jpsc",
   "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
-  "title": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
+  "title": "Press Release regarding Assistant Conservator of Forest Advt.No.-03/2024",
   "kind": "job",
   "score": 0.5,
   "reasons": [
     "score: 0.50 is below the threshold 0.60"
   ],
   "attempts": 1,
-  "first_seen": "2026-12-11T06:25:41Z",
-  "last_attempt": "2026-12-11T06:25:41Z",
+  "first_seen": "2026-12-11T06:47:45Z",
+  "last_attempt": "2026-12-11T06:47:45Z",
   "page_sha256": "44e2c28af52e9355132c9b2359dda3ad990a6388fcd8f7f7e60134ff0eec875b",
   "transient": false,
-  "abandoned": false
+  "abandoned": false,
+  "extractor_version": 2
 }

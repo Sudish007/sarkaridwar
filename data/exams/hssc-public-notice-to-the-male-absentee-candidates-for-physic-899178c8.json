@@ -1,0 +1,40 @@
+{
+  "id": "hssc-public-notice-to-the-male-absentee-candidates-for-physic-899178c8",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "PUBLIC NOTICE TO THE MALE ABSENTEE CANDIDATES FOR PHYSICAL SCREENING TEST (PST) FOR THE VARIOUS POSTS OF FOREST DEPARTMENT AGAINST ADVT. NOS. 13/2024, 02/2026 & 04/2026",
+  "kind": "job",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: PUBLIC NOTICE TO THE MALE ABSENTEE CANDIDATES FOR PHYSICAL SCREENING TEST (PST) FOR THE VARIOUS POSTS OF FOREST DEPARTMENT AGAINST ADVT. NOS. 13/2024, 02/2026 & 04/2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:48:31Z",
+  "last_verified": "2026-12-11T06:47:45Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:47:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "b969b80ff96d2f08f932f447243a8fb51dddc68cfe459563cbfa5e623d724ca3"
+  }
+}

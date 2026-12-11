@@ -1,90 +1,23 @@
 {
-  "count": 39,
+  "count": 35,
   "items": [
     {
-      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a1-f2fb4-c1106fa6",
-      "source": "hssc",
-      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice",
-      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f2fb4f520008/publicNotice",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "2f87091d41f05189f714ab21df9a2878fa761e0936b8e263aaba31b9c14249d0",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a1-f8f2b-65336d98",
+      "id": "hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e",
       "source": "hssc",
       "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice",
-      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice",
+      "title": "Regarding exemption in Physical Screening Test (PST) on medical ground",
       "kind": "job",
-      "score": 0.25,
+      "score": 0.5,
       "reasons": [
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
       "page_sha256": "c4e6009dfc12f5d8260f8b38f801e2f4c761549f24c4b98e10ea8251de092eac",
       "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-16770-63eea3dd",
-      "source": "hssc",
-      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
-      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-167701160013/publicNotice",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "b969b80ff96d2f08f932f447243a8fb51dddc68cfe459563cbfa5e623d724ca3",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-25d4e-57f7ba91",
-      "source": "hssc",
-      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-25d4ea51001b/publicNotice",
-      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-25d4ea51001b/publicNotice",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "aaa4d34257aa2b85efc62c825a107df312c1489a1b1130d3fbae80d7050e2971",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "hssc-https-www-hssc-gov-in-file-ac1f23cd-a1e2-1e66-81a2-331c4-1733a9f0",
-      "source": "hssc",
-      "url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
-      "title": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "38f4491029d660d6b97d0fd3bd7279aee7e5aea04e86949d6047026f106edcc0",
-      "transient": false,
-      "abandoned": false
+      "abandoned": false,
+      "extractor_version": 2
     },
     {
       "id": "hssc-result-https-www-hssc-gov-in-file-ac1f23cd-9f7f-1923-819-34a200e8",
@@ -172,157 +105,166 @@
       "abandoned": false
     },
     {
-      "id": "jpsc-https-www-jpsc-gov-in-data-jharkhand-20gazette-29-11-2023-pdf",
-      "source": "jpsc",
-      "url": "https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf",
-      "title": "https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "f90e017342f57d8231bad31bd1c5e23d8d7197617177ec491fc4874bfc71eaed",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "jpsc-https-www-jpsc-gov-in-data-notice-pdf",
+      "id": "jpsc-notice-regarding-recruitment-of-jharkhand-combined-civil-8ff2c8aa",
       "source": "jpsc",
       "url": "https://www.jpsc.gov.in/data/Notice.pdf",
-      "title": "https://www.jpsc.gov.in/data/Notice.pdf",
+      "title": "Notice regarding recruitment of Jharkhand Combined Civil Services Examination-2025 Advt.No.-01/2026",
       "kind": "job",
       "score": 0.5,
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
       "page_sha256": "0eee4a4f2945256659d665858478620e85b834808f4d5d25949326b9248cd9e0",
       "transient": false,
-      "abandoned": false
+      "abandoned": false,
+      "extractor_version": 2
     },
     {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-01-26-dated-09-186b0dad",
-      "source": "jpsc",
-      "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "9111f7f275c107eca8717f7b9a0616a36b8d5cb38137f90562cacc0c876c07ee",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-01-26-dated-14-26afe8a5",
-      "source": "jpsc",
-      "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_14_07_2026.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_14_07_2026.pdf",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "971c192760aa328ffab47814b5a7641788c53ab157e63b439959b8a2c5ea9c09",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-03-24-dated-10-f3cf5867",
-      "source": "jpsc",
-      "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
-      "kind": "job",
-      "score": 0.5,
-      "reasons": [
-        "score: 0.50 is below the threshold 0.60"
-      ],
-      "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "cac06b326b7c2033b2fce6af689a1dcff67d36a42a1bd8d8f416a9173b013555",
-      "transient": false,
-      "abandoned": false
-    },
-    {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-03-24-dated-14-35b8c08f",
+      "id": "jpsc-press-release-regarding-assistant-conservator-of-forest-43de4834",
       "source": "jpsc",
       "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
+      "title": "Press Release regarding Assistant Conservator of Forest Advt.No.-03/2024",
       "kind": "job",
       "score": 0.5,
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
       "page_sha256": "44e2c28af52e9355132c9b2359dda3ad990a6388fcd8f7f7e60134ff0eec875b",
       "transient": false,
-      "abandoned": false
+      "abandoned": false,
+      "extractor_version": 2
     },
     {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-04-24-dated-14-bd9984d3",
+      "id": "jpsc-press-release-regarding-combined-civil-services-main-exa-c6661042",
       "source": "jpsc",
-      "url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_14_07_2026.pdf",
+      "title": "Press release regarding Combined Civil Services Main Examination Advt.No.01/2026",
       "kind": "job",
       "score": 0.5,
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "f20e378fdc33c5c9778c3e9b60e0a8188e60e2012438fc056ee10100b1136c58",
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
+      "page_sha256": "971c192760aa328ffab47814b5a7641788c53ab157e63b439959b8a2c5ea9c09",
       "transient": false,
-      "abandoned": false
+      "abandoned": false,
+      "extractor_version": 2
     },
     {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-22-23-dated-17-f7166b3f",
+      "id": "jpsc-press-release-regarding-combined-civil-services-main-examination",
       "source": "jpsc",
-      "url": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf",
+      "title": "Press Release regarding Combined Civil Services Main Examination",
       "kind": "job",
       "score": 0.5,
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
-      "page_sha256": "7e1156e51db1faf85eff752087750119da483b522cb7c14a6742cd9635d800fe",
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
+      "page_sha256": "9111f7f275c107eca8717f7b9a0616a36b8d5cb38137f90562cacc0c876c07ee",
       "transient": false,
-      "abandoned": false
+      "abandoned": false,
+      "extractor_version": 2
     },
     {
-      "id": "jpsc-https-www-jpsc-gov-in-data-press-release-dated-18-12-2025-pdf",
+      "id": "jpsc-press-release-regarding-email-id-for-general-queries-rec-46f7cd2e",
       "source": "jpsc",
       "url": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
-      "title": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
+      "title": "Press Release regarding Email ID for general queries recruitment & legal matters",
       "kind": "job",
       "score": 0.5,
       "reasons": [
         "score: 0.50 is below the threshold 0.60"
       ],
       "attempts": 1,
-      "first_seen": "2026-12-11T06:25:41Z",
-      "last_attempt": "2026-12-11T06:25:41Z",
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
       "page_sha256": "ed6209f2ea9adb072062293bccd7a1fca7e54b0fcb68d8b0c5e25bf1325730c7",
       "transient": false,
-      "abandoned": false
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "jpsc-press-release-regarding-forest-range-officer-advt-no-04-2024",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf",
+      "title": "Press Release regarding Forest Range Officer Advt.No.04/2024",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
+      "page_sha256": "f20e378fdc33c5c9778c3e9b60e0a8188e60e2012438fc056ee10100b1136c58",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "jpsc-press-release-regarding-recruitment-of-civil-judge-junio-709dda74",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_22_23_dated_17_07_2026.pdf",
+      "title": "Press release regarding recruitment of Civil Judge (Junior Division) Main Examination Advt.No.-22/2023",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
+      "page_sha256": "7e1156e51db1faf85eff752087750119da483b522cb7c14a6742cd9635d800fe",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "jpsc-press-release-regarding-recruitment-of-forest-range-offi-cd12b9c3",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
+      "title": "Press release regarding Recruitment of Forest Range Officer and Assistant Conservator of Forest (Advt.No.-04/2024 and 03/2024) Dtd.10-08-2026",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
+      "page_sha256": "cac06b326b7c2033b2fce6af689a1dcff67d36a42a1bd8d8f416a9173b013555",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
+    },
+    {
+      "id": "jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3",
+      "source": "jpsc",
+      "url": "https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf",
+      "title": "The Jharkhand Examination (Measures Control and Prevention of Unfair Means in Recruitment) Act, 2023(Jharkhand Act, 15,2023)",
+      "kind": "job",
+      "score": 0.5,
+      "reasons": [
+        "score: 0.50 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-11T06:47:45Z",
+      "last_attempt": "2026-12-11T06:47:45Z",
+      "page_sha256": "f90e017342f57d8231bad31bd1c5e23d8d7197617177ec491fc4874bfc71eaed",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 2
     },
     {
       "id": "uksssc-answer-key-https-cdnbbsr-s3waas-gov-in-s34ffd0e19d2069-934471cb",

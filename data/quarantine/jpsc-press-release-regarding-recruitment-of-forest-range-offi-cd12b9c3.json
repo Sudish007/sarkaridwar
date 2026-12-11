@@ -1,0 +1,18 @@
+{
+  "id": "jpsc-press-release-regarding-recruitment-of-forest-range-offi-cd12b9c3",
+  "source": "jpsc",
+  "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf",
+  "title": "Press release regarding Recruitment of Forest Range Officer and Assistant Conservator of Forest (Advt.No.-04/2024 and 03/2024) Dtd.10-08-2026",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T06:47:45Z",
+  "last_attempt": "2026-12-11T06:47:45Z",
+  "page_sha256": "cac06b326b7c2033b2fce6af689a1dcff67d36a42a1bd8d8f416a9173b013555",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 2
+}

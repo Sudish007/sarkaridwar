@@ -1,0 +1,48 @@
+{
+  "id": "hssc-tentative-schedule-for-written-examinations-skill-tests-dd912cf3",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "Tentative schedule for written examinations/skill tests for various posts as advertised in Advt. No. 12/2024, 02/2026, 03/2026, 04/2026 & 05/2026",
+  "kind": "job",
+  "level": "state",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: Tentative schedule for written examinations/skill tests for various posts as advertised in Advt. No. 12/2024, 02/2026, 03/2026, 04/2026 & 05/2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-01"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 01/12/2026",
+      "page": 1,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-331c4689001f/publicNotice"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T06:48:24Z",
+  "last_verified": "2026-12-11T06:47:45Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T06:47:45Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "38f4491029d660d6b97d0fd3bd7279aee7e5aea04e86949d6047026f106edcc0"
+  }
+}
