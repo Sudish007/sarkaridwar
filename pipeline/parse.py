@@ -43,6 +43,22 @@ def find_pdf_links(html: str, base: str) -> list[str]:
     return out
 
 
+def content_pdf_links(html: str, base: str) -> list[str]:
+    """PDF links of the notice itself: those in the smallest block around the page's <h1> that holds any PDF link.
+    Sidebars ("What's new") link other notices' PDFs; taking those would attach the wrong document.
+    Falls back to every PDF on the page when there is no <h1> or no PDF near it."""
+    tree = HTMLParser(html)
+    h1 = tree.css_first("h1")
+    node = h1.parent if h1 is not None else None
+    while node is not None and node.tag not in ("body", "html"):
+        found = [urljoin(base, a.attributes.get("href") or "") for a in node.css("a[href]")
+                 if (a.attributes.get("href") or "").lower().split("?")[0].endswith(".pdf")]
+        if found:
+            return list(dict.fromkeys(found))
+        node = node.parent
+    return find_pdf_links(html, base)
+
+
 class NeedsOCR(Exception):
     """PDF has no text layer. v1 does not OCR (design.md D6)."""
 

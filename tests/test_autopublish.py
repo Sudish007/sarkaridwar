@@ -432,3 +432,21 @@ def test_old_list_date_is_quarantined(tmp_path, pdf_text, monkeypatch):
     assert (s["published"], s["quarantined"]) == (0, 1)
     md = (tmp_path / "data" / "quarantine" / "report.md").read_text(encoding="utf-8")
     assert "list date 2011-11-17" in md
+
+
+def test_content_pdf_ignores_sidebar_pdfs():
+    from pipeline import parse
+    html = ("<html><body><aside><a href='/up/WhatsNew/public-notice.pdf'>Public notice</a></aside>"
+            "<main><div class='post'><h1>Advertisement No. 02/2026 Scientist-D</h1>"
+            "<p><a href='/up/Recruitment/advertisement-sci-d.pdf'>English</a></p></div></main></body></html>")
+    assert parse.content_pdf_links(html, "https://rec.example.gov.in/post/x") == [
+        "https://rec.example.gov.in/up/Recruitment/advertisement-sci-d.pdf"]
+    no_h1 = "<html><body><a href='/a.pdf'>a</a></body></html>"
+    assert parse.content_pdf_links(no_h1, "https://rec.example.gov.in/") == ["https://rec.example.gov.in/a.pdf"]
+
+
+def test_html_title_entities_are_unescaped(tmp_path):
+    f = site(notice(1, "Recruitment of Junior &amp; Senior Assistant 2026", GOOD))
+    go(tmp_path, f)
+    rec = json.loads(next((tmp_path / "data" / "exams").glob("*.json")).read_text(encoding="utf-8"))
+    assert rec["title_en"] == "Recruitment of Junior & Senior Assistant 2026"

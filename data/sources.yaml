@@ -257,7 +257,8 @@ sources:
     org: {name: Central Board of Secondary Education, short: CBSE, official_site: https://www.cbse.gov.in}
     level: central
   - id: apsc
-    enabled: true
+    enabled: false
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; auto-publish run 48734172644 and probe run 48735223517). Works from India; re-probe later.
     tos: {verdict: allowed, note: "APSC disclaimer page says content is maintained by APSC and may not be current; no clause forbids automated access. robots.txt is absent (404)."}
     link_pattern: '(?i)apsc\.nic\.in/.*\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|rules|syllab|question|sample'
@@ -265,19 +266,18 @@ sources:
     list_url: https://apsc.nic.in/
     org: {name: Assam Public Service Commission, short: APSC, official_site: https://apsc.nic.in}
     level: state
-  - id: icmr-jobs
-    enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
-    tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
-    link_pattern: '(?i)\.pdf(\?|$)'
-    exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
+  - id: icmr
+    enabled: true
+    tos: {verdict: allowed, note: "ICMR terms and copyright policy: material may be reproduced free of charge if accurate and the source is acknowledged. No clause forbids automated access. robots.txt allows the list URL."}
+    link_pattern: 'icmr\.gov\.in/post/'
+    exclude_pattern: '(?i)tender|annual-report|calendar|bulletin|compendium|newsletter|brochure|proposal|expression-of-interest|-eoi-|conclave|training|-event-'
     adapter: notice-table
-    list_url: https://www.icmr.gov.in/jobs
+    list_url: https://www.icmr.gov.in/
     org: {name: Indian Council of Medical Research, short: ICMR, official_site: https://www.icmr.gov.in}
     level: central
   - id: gpsc
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Network unreachable from the Actions runner (probe run 48735223517).
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -287,7 +287,7 @@ sources:
     level: state
   - id: tnpsc
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: "Reachable, but the notification list is stale; the newest dated notification is from 2024 (probe run 48737222307, 454 links, mostly static documents)."
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -297,7 +297,7 @@ sources:
     level: state
   - id: sci-recruitment
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Answers 403 to the SarkariDwarBot user agent from the Actions runner (probe run 48735223517). Not worked around.
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -307,7 +307,7 @@ sources:
     level: central
   - id: bpsc-nic
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; probe run 48735223517).
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -317,7 +317,7 @@ sources:
     level: state
   - id: kvs
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Host does not resolve from the Actions runner (DNS error; probe run 48735223517).
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -327,7 +327,7 @@ sources:
     level: central
   - id: nvs
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Network unreachable from the Actions runner (probe run 48735223517).
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -337,7 +337,7 @@ sources:
     level: central
   - id: epfo
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Answers 403 to the SarkariDwarBot user agent from the Actions runner (probe run 48735223517). Not worked around.
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -347,7 +347,7 @@ sources:
     level: central
   - id: esic
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; probe run 48735223517).
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -357,7 +357,7 @@ sources:
     level: central
   - id: jkssb
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: TLS validation fails from the Actions runner (unable to get local issuer certificate); verify is never disabled.
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -367,7 +367,7 @@ sources:
     level: state
   - id: jkpsc
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: Connection timed out from the Actions runner (robots.txt unreachable, treated as disallowed; probe run 48735223517).
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
@@ -377,7 +377,7 @@ sources:
     level: state
   - id: ncert
     enabled: false
-    reason: Candidate, not yet probed from the Actions runner.
+    reason: TLS validation fails from the Actions runner (unable to get local issuer certificate); verify is never disabled.
     tos: {verdict: not read, note: "candidate; read the terms once the probe passes."}
     link_pattern: '(?i)\.pdf(\?|$)'
     exclude_pattern: '(?i)tender|annual|rti|calendar|bulletin|compendium|newsletter|brochure'
