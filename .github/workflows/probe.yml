@@ -1,5 +1,5 @@
 name: probe
-# Manual only. Tries every source in data/sources.yaml (enabled or not) from the Actions runner with the honest bot
+# Manual or push-to-branch only. Tries every source in data/sources.yaml (enabled or not) from the Actions runner with the honest bot
 # User-Agent and honours robots.txt. The result is what the scheduled job would see; a laptop result is not evidence.
 on:
   # GitHub only registers workflow_dispatch for files on the default branch, so while this branch is unmerged a push that edits
