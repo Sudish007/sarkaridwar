@@ -8,6 +8,7 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "test:jsonld": "node scripts/validate-jsonld.mjs",
+    "test:contrast": "node scripts/check-contrast.mjs",
     "lighthouse": "node scripts/run-lighthouse.mjs"
   },
   "dependencies": {
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "lighthouse": "^12.8.0",
-    "pagefind": "^1.4.0"
+    "pagefind": "^1.4.0",
+    "playwright-core": "^1.66.0"
   }
 }

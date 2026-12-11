@@ -1,14 +1,15 @@
 ---
 layout: ../layouts/Prose.astro
 title: How we verify
-description: How SarkariDwar collects, checks and dates each notification.
+description: How SarkariDwar collects, checks and dates each notification, and what "auto-published" means.
 path: /how-we-verify/
 ---
-1. **Source.** We read notifications only from official government websites (domains ending in gov.in, nic.in or ac.in, plus a short reviewed list of exceptions).
-2. **Extraction.** Software reads the notification text. It may use an AI model or fixed text rules. Either way it must quote the exact words behind every date, fee, age limit and vacancy number.
-3. **Automatic checks.** A check rejects any value whose quote is not found, word for word, in the source text, or whose number or date does not appear in its own quote. Rejected values are removed, not guessed.
-4. **Review.** A person reviews the record next to its quotes before it is published. Pages say whether the review is complete or still pending.
-5. **Dating.** "Last verified" is the date we last compared the page with the official source. Status labels such as "Open" are calculated when the site is built, so confirm on the official site.
-6. **Corrections.** If an official notice changes, we add a dated line on the page. See [Corrections](../corrections/).
+1. **Source.** We read notices only from official government websites (domains ending in gov.in, nic.in or ac.in, plus a short reviewed list of exceptions) whose robots.txt and terms allow it. Some notices are entered by hand.
+2. **Extraction.** Software reads the notice text. It may use an AI model or fixed text rules. Either way it must quote the exact words behind every date, fee, age limit and vacancy number.
+3. **Automatic checks.** A check rejects any value whose quote is not found, word for word, in the source text, or whose number or date does not appear in its own quote. Rejected values are removed, not guessed. Further checks reject impossible dates, links that do not load, text copied too closely from the source, and entries with too little verified detail.
+4. **Publishing.** An entry that passes every check is published automatically, usually within hours of the official notice. Pages show the label "Auto-published from the official notice, not yet editor reviewed" until a person has reviewed the record. Entries that fail a check are held back, not published.
+5. **Kinds.** Each entry is one of six kinds: job, admit card, result, answer key, syllabus or admission. Job pages show dates, fee, age limit and vacancies when the notice states them. Other kinds show only the facts the notice gives and a link to the official page.
+6. **Dating.** "Last verified" is the date we last compared the page with the official source. "Last updated" appears when we changed the page after publishing. Status labels such as "Open" are calculated when the site is built, so confirm on the official site.
+7. **Corrections.** If an official notice changes, we update the page and add a dated line. See [Corrections](../corrections/).
 
-Each exam page ends with an "Evidence" section that shows the quoted source text and the PDF page.
+Each page ends with an "Evidence" section that shows the quoted source text and, for PDFs, the page.

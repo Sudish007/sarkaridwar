@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import AdLoader from '../components/AdLoader.astro';
-import { href, abs, SITE, LATEST_VERIFIED, fmtDate } from '../lib/data';
+import { href, abs, SITE, LATEST_VERIFIED, fmtDate, TYPES } from '../lib/data';
+import { KINDS } from '../lib/kinds';
 
 interface Props {
   title: string;
@@ -16,10 +17,8 @@ interface Props {
 const { title, description, path, noindex = false, jsonld = [], ogType = 'website', modified, searchable = true } = Astro.props;
 const canonical = abs(path);
 const fullTitle = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
-const nav = [
-  { href: '/jobs/', label: 'Jobs' }, { href: '/admit-cards/', label: 'Admit Cards' }, { href: '/results/', label: 'Results' },
-  { href: '/answer-keys/', label: 'Answer Keys' }, { href: '/syllabus/', label: 'Syllabus' }, { href: '/admissions/', label: 'Admissions' },
-];
+const navSlugs = ['jobs', 'admit-cards', 'results', 'answer-keys', 'syllabus', 'admissions'];
+const nav = navSlugs.map((s) => { const ty = TYPES.find((x) => x.slug === s)!; return { href: `/${s}/`, label: ty.label, cls: KINDS[ty.kind].cls }; });
 const cur = Astro.url.pathname;
 ---
 <!doctype html>
@@ -31,7 +30,7 @@ const cur = Astro.url.pathname;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={(noindex || SITE.noindex) ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
@@ -43,7 +42,7 @@ const cur = Astro.url.pathname;
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} jobs feed`} href={href('/feed/jobs.xml')} />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
-      (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {} })();
+      (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {} })();
     </script>
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
@@ -53,9 +52,9 @@ const cur = Astro.url.pathname;
       <div class="wrap">
         <a class="brand" href={href('/')} aria-label={`${SITE.name} home`}>Sarkari<span>Dwar</span></a>
         <nav class="primary" aria-label="Main">
-          {nav.map((n) => <a href={href(n.href)} aria-current={cur.startsWith(href(n.href)) ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a class={n.cls} href={href(n.href)} aria-current={cur.startsWith(href(n.href)) ? 'page' : undefined}>{n.label}</a>)}
           <a href={href('/search/')} aria-current={cur.startsWith(href('/search/')) ? 'page' : undefined}>Search</a>
-          <button class="btn-ghost" type="button" id="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+          <button class="btn-ghost" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
         </nav>
       </div>
     </header>
@@ -78,13 +77,18 @@ const cur = Astro.url.pathname;
       </div>
     </footer>
     <script is:inline>
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        var d = document.documentElement, cur = d.dataset.theme;
-        if (!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        var next = cur === 'dark' ? 'light' : 'dark';
-        d.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (e) {}
-      });
+      (function () {
+        var btn = document.getElementById('theme-toggle'), d = document.documentElement;
+        function sync() { btn.setAttribute('aria-pressed', d.dataset.theme === 'dark' ? 'true' : 'false'); }
+        sync();
+        btn.addEventListener('click', function () {
+          var next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+          if (next === 'dark') d.dataset.theme = 'dark'; else delete d.dataset.theme;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+          sync();
+        });
+      })();
     </script>
-    <AdLoader />
+        <AdLoader />
   </body>
 </html>

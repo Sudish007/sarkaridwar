@@ -1,7 +1,19 @@
-import { fmtDate, isOpen, daysUntil, type Exam } from './data';
+import { fmtDate, isOpen, daysUntil, kindOf, type Exam, type Kind } from './data';
+
+/** Noun used in answer-first sentences for kinds other than job. */
+const NOUN: Record<Exclude<Kind, 'job'>, string> = {
+  result: 'result notice',
+  'admit-card': 'admit card notice',
+  'answer-key': 'answer key notice',
+  syllabus: 'syllabus document',
+  admission: 'admission notification',
+};
+const officialHost = (e: Exam) => new URL(e.links.notification_pdf ?? e.links.official_page ?? e.links.official_site).hostname;
 
 /** Answer block text, built from validated fields only. Never invents a value. */
 export function answerBlock(e: Exam): string {
+  const kind = kindOf(e);
+  if (kind !== 'job') return otherAnswer(e, kind);
   const parts: string[] = [];
   const noticeNo = e.notice_no && e.notice_no !== 'NA' ? ` (Notice No. ${e.notice_no})` : '';
   parts.push(`${e.org.name} has published the notification for ${e.title_en}${noticeNo}.`);
@@ -17,7 +29,33 @@ export function answerBlock(e: Exam): string {
   return parts.join(' ');
 }
 
+/** Answer for result, admit card, answer key, syllabus and admission records. Only states fields the record holds. */
+function otherAnswer(e: Exam, kind: Exclude<Kind, 'job'>): string {
+  const parts: string[] = [`${e.org.name} has published a ${NOUN[kind]}: ${e.title_en}.`];
+  if (e.dates.notification) parts.push(`The notice is dated ${fmtDate(e.dates.notification)}.`);
+  if (kind === 'result' && e.dates.result) parts.push(`The result date given is ${fmtDate(e.dates.result)}.`);
+  if (kind === 'admit-card' && e.dates.admit_card) parts.push(`The admit card date given is ${fmtDate(e.dates.admit_card)}.`);
+  if (e.dates.exam) parts.push(`The examination date given is ${fmtDate(e.dates.exam)}.`);
+  if (kind === 'admission' && e.dates.apply_end) {
+    parts.push(daysUntil(e.dates.apply_end) >= 0
+      ? `The last date to apply is ${fmtDate(e.dates.apply_end)}.`
+      : `The last date to apply was ${fmtDate(e.dates.apply_end)}; applications are closed.`);
+  }
+  parts.push(`The official link is on this page. Details were last checked against the official source on ${fmtDate(e.last_verified)}.`);
+  return parts.join(' ');
+}
+function otherFaq(e: Exam, kind: Exclude<Kind, 'job'>): { q: string; a: string }[] {
+  const out: { q: string; a: string }[] = [];
+  if (kind === 'result' && e.dates.result) out.push({ q: 'What is the result date?', a: `The notice gives ${fmtDate(e.dates.result)}.` });
+  if (kind === 'admit-card' && e.dates.admit_card) out.push({ q: 'When is the admit card date?', a: `The notice gives ${fmtDate(e.dates.admit_card)}.` });
+  if (e.dates.exam) out.push({ q: `When is the ${e.title_en} exam?`, a: `The notice gives ${fmtDate(e.dates.exam)} as the examination date.` });
+  if (kind === 'admission' && e.dates.apply_end) out.push({ q: 'What is the last date to apply?', a: `${fmtDate(e.dates.apply_end)}${isOpen(e) ? '.' : '. Applications are now closed.'}` });
+  out.push({ q: 'Where is the official notice?', a: `Use the official link on this page (${officialHost(e)}).` });
+  return out;
+}
 export function faq(e: Exam): { q: string; a: string }[] {
+  const kind = kindOf(e);
+  if (kind !== 'job') return otherFaq(e, kind);
   const out: { q: string; a: string }[] = [];
   if (e.dates.apply_end) out.push({
     q: `What is the last date to apply for ${e.title_en}?`,

@@ -125,13 +125,13 @@ Runs in GitHub Actions on `cron` and is runnable locally with the same entry poi
 sources.yaml -> fetch (conditional GET, robots) -> change detect (hash + link set)
   -> parse (HTML/PDF text, section slicing) -> extract (Gemini, JSON schema)
   -> validate (pydantic + rules + "appears in source") -> dedupe/attach
-  -> pending/ (PR or branch) -> human review -> merge -> build -> deploy
+  -> gates (confidence, dates, links, originality, caps) -> publish to data/exams, or quarantine -> build -> deploy
 ```
 
 Workflows (public repo recommended so Actions minutes are free and unmetered; a private repo uses the monthly free minutes, so confirm the cap, see D5):
-- `monitor.yml`: cron every 60 minutes for central bodies (R§2.3 suggests 15 to 60). Steps: fetch, detect, parse, extract, validate. Writes new `pending/*.json` plus a rendered review sheet (`pending/*.md`: source quote beside each field), and opens or updates one pull request named `review/{date}` on a bot branch. A run takes a few minutes, which keeps cost inside the free quota.
+- `auto-publish.yml` (replaces `monitor.yml`, see D9): every 3 hours at minute 23 UTC. Fetch, extract, run the gates, then commit passing items to `data/exams` and failing items to `data/quarantine` in one commit by `sarkaridwar-bot`, then run `deploy.yml`. Any earlier failure commits nothing. Caps and thresholds are in `config/publish.yaml`. Details: `docs/operations.md`.
 - `verify.yml`: daily. Re-fetches the source of each open exam, compares hashes, and opens a "possible change" item when a corrigendum or date shift appears (R§2.6.3). Also marks exams `closed` after `apply_end`.
-- `deploy.yml`: on push to `main` (that is, after Sudish merges a review PR). Builds Astro and Pagefind and deploys to Cloudflare Pages by direct upload from Actions. Using Actions as the builder avoids Cloudflare's per-month build limit (check the current number on the Pages limits page before relying on it). Pull-request previews are skipped.
+- `deploy.yml`: on push to `main` (including the bot's data commit). It refuses to deploy a site with no records. Builds Astro and Pagefind and deploys to Cloudflare Pages by direct upload from Actions. Using Actions as the builder avoids Cloudflare's per-month build limit (check the current number on the Pages limits page before relying on it). Pull-request previews are skipped.
 
 Pipeline details:
 1. **Fetch.** `httpx` with the honest User-Agent `SarkariDwarBot/1.0 (+https://sarkaridwar.com/how-we-verify/)` (never a browser User-Agent, no per-source override), `robots.txt` honoured (an unreachable robots.txt counts as disallowed), `ETag`/`If-Modified-Since`, max 1 request per 3 seconds per host, 3 retries with backoff on 429/5xx. A host failing 3 runs in a row is flagged in the run summary, not retried forever. Some government sites block foreign IPs, since GitHub runners are outside India. Those sources are marked `needs_proxy` in `sources.yaml` and skipped in v1; this is an accepted risk (D6).
@@ -142,7 +142,7 @@ Pipeline details:
 6. **Validate (deterministic).** Pydantic types; the rules in §4; each number or date must appear in the quote and each quote must appear verbatim in the source text. A failed field is set to null and flagged; a failed record never reaches `pending/` without a red banner in its review sheet.
 7. **Dedupe and attach.** Key `(org.short, advertisement_no, year)` with fuzzy fallback on title and date. A match attaches an event or a diff to the existing exam; a doubtful match goes to review as "possible duplicate".
 8. **Hindi text.** A second, cheaper call fills `title_hi` and the Hindi answer block only from the validated JSON. Numbers and names are substituted from JSON after generation, not trusted from the model. If budget is gone, the Hindi page falls back to Hindi labels plus the English title (see §6).
-9. **Review.** Sudish reviews the PR sheet and merges. Nothing is auto-published in v1, including admit card notices (R§2.3.8 allows this only after a trust period; revisit after 4 weeks of data).
+9. **Publish or quarantine.** An item that passes every gate is published without a human step and labelled "Auto-published from the official notice, not yet editor reviewed" until someone reviews it. An item that fails is written to `data/quarantine` with the reason. See D9.
 
 ### Budget and degradation
 
@@ -173,7 +173,7 @@ Default (D3): English-first UI, Hindi titles and Hindi answer block per page, wi
 
 ## 7. Ad slots
 
-Not enabled until AdSense approval (needs custom domain, static pages and original content; R§3.2). Policy implemented as an `<AdSlot id>` component with config `ads.enabled=false` by default.
+Not enabled until AdSense approval (needs custom domain, static pages and original content; R§3.2). Policy implemented as an `<AdSlot id>` component with config `ads.enabled=false` by default. With ads disabled the component renders nothing, so no empty box or reserved space is shown to readers; the reserved `min-height` applies only once ads are enabled and a slot id is configured. A labelled blank placeholder was rejected because it would show visitors an empty dashed box with no ad in it.
 
 - Maximum 3 slots on an exam page, 2 on hubs, 1 on home, 0 on static pages and search.
 - Each slot is a block with fixed `min-height` and `aspect-ratio` per breakpoint (for example 250px mobile, 280px desktop in-content; sidebar not used), a visible "Advertisement" label, and no `data-ad-format=auto` (R§3.4).
@@ -231,8 +231,8 @@ Repository layout: `/site` (Astro), `/pipeline` (Python), `/data`, `/schema`, `/
 | D6 | Geo-blocked or scanned sources | Skip in v1 (`needs_proxy`, `needs_ocr`), enter manually if important | No paid proxy or OCR service; Tesseract can be added later |
 | D7 | Consent banner | Not in v1; add Google CMP when ads are enabled and any EU/UK traffic exists | Keeps pages light before ads exist |
 | D8 | AI crawlers / `Google-Extended` | Allow all | GEO visibility goal (R§4.4.4) |
-| D9 | Auto-publish | None in v1; review every record. Reconsider for admit-card-only notices after 4 weeks | Accuracy affects people's money and eligibility (R§2.6) |
-| D10 | Review style | Pull request per day with side-by-side source quotes, merged by Sudish | Single owner, no extra tooling |
+| D9 | Auto-publish | **Changed (auto-publish task):** publish automatically when every gate passes (confidence at least 0.60, quote-in-source checks, date window, links load, originality, per-run/hour/day caps); otherwise quarantine. Pages carry the not-yet-reviewed label. Kill switch: repository variable `AUTO_PUBLISH=false` | User asked for content added automatically, as on sarkariresult. Accuracy risk is reduced by the gates and the label, and each run is one revertable commit |
+| D10 | Review style | **Changed:** no review PR. A reviewer can still run `python -m pipeline publish <id> --reviewer "name" --status approved` to mark a record reviewed; the label then changes | Auto-publish replaced the PR queue (D9) |
 | D11 | UPSC and bot-blocking sources | **Resolved:** no browser User-Agent spoofing anywhere. Every automated source uses the honest SarkariDwarBot User-Agent with a contact URL and honours obots.txt; only sources that allow bots are enabled. upsc.gov.in blocks bots, so UPSC is a manual-entry source (dapter: manual, never fetched automatically, including by erify). Items are added with python -m pipeline intake <file> --who <name>, which needs the official notification URL and a last-verified date and runs the same validation and pending queue as automated candidates (procedure in docs/verification.md, Manual entry). | Honest identification, and the validation guarantees stay identical for manual items |
 
 ## 12. Task list

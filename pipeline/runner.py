@@ -1,15 +1,17 @@
-"""monitor -> fetch -> extract -> validate -> pending queue."""
+"""discover -> fetch -> extract -> validate -> gates -> publish or quarantine."""
 from __future__ import annotations
 
 import json
 import logging
 import re
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
 
-from . import budget, extract as ex, fetch as fx, parse
+import httpx
+
+from . import autopublish as ap, budget, caps as capmod, classify, extract as ex, fetch as fx, gates, parse, sources
 from .models import Exam
 from .validate import validate_exam, norm
 
@@ -112,8 +114,16 @@ def save_pending(entry: dict, source_text: str) -> None:
     (CACHE / f"{rec['id']}.txt").write_text(source_text, encoding="utf-8")
 
 
-def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_llm: bool, summary: dict):
+class Unchanged(Exception):
+    """The page content is the same as when the item was quarantined; nothing to redo."""
+
+
+def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_llm: bool, summary: dict, *,
+                      model: str | None = None, unchanged_sha: str | None = None, item_title: str = "",
+                      today: date | None = None):
     page = fetcher.get(url)
+    if unchanged_sha and page.sha256 == unchanged_sha:
+        raise Unchanged(url)
     html = page.content.decode("utf-8", "replace")
     tree_title = ""
     m = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
@@ -130,39 +140,55 @@ def process_candidate(url: str, src: dict, fetcher: fx.Fetcher, cfg: dict, use_l
     b = ex.SourceBundle(source_id=src["id"], page_url=url, title=tree_title, page_text=text, page_sha256=page.sha256,
                         pdf_url=en[0] if en else None, pdf_url_hi=hi[0] if hi else None)
     notes: list[str] = []
+    fetched = [url]
     if b.pdf_url and not re.search(r"notif|notice|advt", b.pdf_url.rsplit("/", 1)[-1], re.I):
         notes.append("The PDF file name does not look like a notification; check it is the right document.")
     if b.pdf_url:
         try:
             pdf = fetcher.get(b.pdf_url)
+            fetched.append(b.pdf_url)
             b.pdf_sha256 = pdf.sha256
             b.pdf_pages = parse.pdf_to_pages(pdf.content)
         except parse.NeedsOCR:
             b.needs_ocr = True
             notes.append("PDF has no text layer (needs_ocr); queued for manual entry.")
             summary["needs_ocr"] += 1
-        except (fx.Blocked, RuntimeError) as e:
-            notes.append(f"PDF fetch failed: {e}")
+        except (fx.Blocked, RuntimeError, httpx.HTTPError) as e:
+            notes.append(f"PDF fetch failed, link dropped: {e}")
+            b.pdf_url = None
     extracted, extractor = None, "rules-fallback"
     if use_llm:
         try:
-            extracted = ex.gemini_extract(b, cfg)
-            extractor = cfg["default_model"]
+            extracted = ex.gemini_extract(b, cfg, model=model)
+            extractor = model or cfg["default_model"]
         except budget.BudgetExhausted as e:
             notes.append(f"LLM skipped: {e}")
             summary["budget_exhausted"] = True
         except ex.ExtractError as e:
             notes.append(f"LLM failed, used fallback: {e}")
     else:
-        notes.append("GEMINI_API_KEY not set or LLM disabled: used rule-based fallback extractor (design.md section 5).")
+        notes.append("GEMINI_API_KEY not set or LLM disabled: used rule-based extractors (design.md section 5).")
     if extracted is None:
-        extracted = ex.fallback_extract(b)
-    rec = ex.build_record(extracted, b, src, extractor)
+        extracted = ex.rules_extract(b)
+    title = extracted.get("title_en") or b.title
+    kind, kind_source = classify.classify_kind(title), "title"
+    if not kind and item_title:
+        kind = classify.classify_kind(item_title)
+    if not kind and extracted.get("kind") in classify.KINDS:
+        kind, kind_source = extracted["kind"], "llm"
+    if not kind and src.get("default_kind") in classify.KINDS:
+        kind, kind_source = src["default_kind"], "source"
+    if not kind:
+        kind_source = None
+    rec = ex.build_record(extracted, b, src, extractor, today=today, kind=kind)
     problems = validate_exam(Exam.model_validate(rec), b.text) if _schema_ok(rec) else ["schema: invalid record"]
     flags = strip_failed(rec, problems) if problems else []
     problems2 = validate_exam(Exam.model_validate(rec), b.text) if _schema_ok(rec) else problems
     return {"candidate": {"source_id": src["id"], "url": url, "found_at": datetime.now(timezone.utc).isoformat()},
-            "record": rec, "validation": problems2, "flags": flags, "notes": notes}, b.text
+            "record": rec, "validation": problems2, "flags": flags, "notes": notes, "fetched": fetched,
+            "page_sha256": page.sha256, "kind_source": kind_source,
+            "has_pdf_text": bool(b.pdf_pages),
+            "summary_original": bool(extracted.get("summary_en")) and rec["summary_en"] == extracted["summary_en"].strip()}, b.text
 
 
 def _schema_ok(rec: dict) -> bool:
@@ -174,66 +200,128 @@ def _schema_ok(rec: dict) -> bool:
         return False
 
 
+def _gate(entry: dict, fetcher, pcfg: dict, today: date) -> tuple[str, list[str], float]:
+    rec = entry["record"]
+    ok = set(entry["fetched"])
+    url_reasons = []
+    for k in ("official_page", "notification_pdf"):
+        u = rec["links"].get(k)
+        if u:
+            good, why = gates.check_url_resolves(u, fetcher, ok)
+            if not good:
+                url_reasons.append(why)
+    return gates.decide(rec, entry["validation"], entry["flags"], today=today,
+                        classified=entry["kind_source"] == "title", kind_known=entry["kind_source"] is not None,
+                        urls_ok=not url_reasons, url_reasons=url_reasons, has_pdf_text=entry["has_pdf_text"],
+                        summary_ok=entry["summary_original"], cfg=pcfg)
+
+
+def _known_urls(store: ap.Store, index: dict[str, str]) -> set[str]:
+    known = set(index)
+    for n in store.names(ap.EXAMS_DIR):
+        links = (store.read_json(f"{ap.EXAMS_DIR}/{n}") or {}).get("links", {})
+        known |= {u for u in (links.get("official_page"), links.get("notification_pdf")) if u}
+    return known
+
+
 def run(only: str | None = None, match: str | None = None, max_candidates: int | None = None,
-        no_llm: bool = False, delay: float = fx.HOST_DELAY) -> dict:
+        no_llm: bool = False, delay: float = fx.HOST_DELAY, *, root: Path | None = None, fetcher=None,
+        sources_list: list[dict] | None = None, now: datetime | None = None, cfg: dict | None = None,
+        pcfg: dict | None = None) -> dict:
+    """One auto-publish pass. Every write is buffered in a Store and flushed once at the very end,
+    so an exception anywhere leaves data/ exactly as it was."""
     import os
-    cfg = budget.load_config()
-    fetcher = fx.Fetcher(delay=delay)
+    root = Path(root or ROOT)
+    now = now or datetime.now(timezone.utc)
+    today = now.date()
+    cfg = cfg or budget.load_config()
+    pcfg = pcfg or ap.load_config()
+    fetcher = fetcher or fx.Fetcher(delay=delay)
     use_llm = bool(os.environ.get("GEMINI_API_KEY", "").strip()) and not no_llm
-    summary = {"sources": 0, "candidates": 0, "queued": 0, "skipped_unchanged": 0, "failed": [], "needs_ocr": 0,
-               "budget_exhausted": False, "llm": use_llm}
-    cap = cfg.get("daily_new_page_cap", 15)
-    for src in load_sources():
-        if only and src["id"] != only:
-            continue
-        if not src.get("enabled") or src.get("adapter") == "manual":
-            log.info("source %s disabled: %s", src["id"], src.get("reason"))
-            continue
-        summary["sources"] += 1
-        state = fx.load_state(src["id"])
-        try:
-            lst = fetcher.get(src["list_url"], etag=state.get("etag"))
-        except (fx.Blocked, RuntimeError) as e:
-            log.warning("source %s skipped: %s", src["id"], e)
-            summary["failed"].append({"source": src["id"], "error": str(e)})
-            continue
-        if lst.not_modified:
-            summary["skipped_unchanged"] += 1
-            continue
-        html = lst.content.decode("utf-8", "replace")
-        links = sorted({u.split("#")[0] for u, _ in parse.html_links(html, src["list_url"]) if re.search(src["link_pattern"], u.split("#")[0])})
-        if not links:
-            log.error("source %s: zero matching links; layout may have changed", src["id"])
-            summary["failed"].append({"source": src["id"], "error": "zero links parsed"})
-            continue
-        seen = set(state.get("links", [])) | published_pages()
-        new = [u for u in links if u not in seen]
-        if match:
-            new = [u for u in new if re.search(match, u)]
-        if max_candidates:
-            new = new[:max_candidates]
-        new = new[:cap]
-        done = set(seen)
-        for url in new:
-            summary["candidates"] += 1
-            try:
-                res = process_candidate(url, src, fetcher, cfg, use_llm and not summary["budget_exhausted"], summary)
-            except ex.FatalAuth:
-                raise
-            except Exception as e:  # keep the batch going; report in summary
-                log.warning("candidate failed %s: %s", url, e)
-                summary["failed"].append({"url": url, "error": str(e)[:200]})
+    summary = {"sources": 0, "candidates": 0, "published": 0, "updated": 0, "unchanged": 0, "skipped_manual": 0,
+               "quarantined": 0, "quarantine_unchanged": 0, "deferred": 0, "skipped_known": 0, "failed": [],
+               "needs_ocr": 0, "budget_exhausted": False, "llm": use_llm}
+    store = ap.Store(root)
+    caps = capmod.Caps(store, pcfg, now)
+    index = ap.load_index(store)
+    known = _known_urls(store, index)
+    quar = ap.load_quarantine(store)
+    quar_by_url = {q["url"]: q for q in quar.values()}
+    budget.set_run_limits(pcfg["llm"]["per_run_calls"])
+    try:
+        for src in (sources_list if sources_list is not None else load_sources()):
+            if only and src["id"] != only:
                 continue
-            entry, text = res
-            rid = entry["record"]["id"]
-            if (EXAMS / f"{rid}.json").exists():
-                entry["notes"].append("Possible update to a published exam; compare with data/exams before merging.")
-            save_pending(entry, text)
-            summary["queued"] += 1
-            done.add(url)
-        state["links"] = sorted(done)  # only candidates that reached the queue count as seen
-        state["etag"] = lst.etag
-        state["list_sha256"] = lst.sha256
-        state["last_checked"] = datetime.now(timezone.utc).isoformat()
-        fx.save_state(src["id"], state)
+            if not src.get("enabled") or src.get("adapter") == "manual":
+                log.info("source %s disabled: %s", src["id"], src.get("reason"))
+                continue
+            summary["sources"] += 1
+            try:
+                items = sources.discover(src, fetcher)
+            except (fx.Blocked, RuntimeError, httpx.HTTPError) as e:
+                log.warning("source %s skipped: %s", src["id"], e)
+                summary["failed"].append({"source": src["id"], "error": str(e)})
+                continue
+            store.write_json(f"data/state/{src['id']}.json", {"item_count": len(items)}, sort_keys=True)
+            new = [i for i in items if i.url not in known]
+            summary["skipped_known"] += len(items) - len(new)
+            if match:
+                new = [i for i in new if re.search(match, i.url)]
+            if max_candidates:
+                new = new[:max_candidates]
+            for n, item in enumerate(new):
+                if not caps.allow():
+                    summary["deferred"] += len(new) - n  # not marked seen: a later run picks them up
+                    break
+                q = quar_by_url.get(item.url)
+                skip_sha = q["page_sha256"] if q and (q["abandoned"] or not q["transient"]) else None
+                summary["candidates"] += 1
+                try:
+                    entry, text = process_candidate(item.url, src, fetcher, cfg, use_llm and not summary["budget_exhausted"],
+                                                    summary, unchanged_sha=skip_sha, item_title=item.title, today=today)
+                    verdict, reasons, sc = _gate(entry, fetcher, pcfg, today)
+                    if (verdict == "quarantine" and use_llm and not summary["budget_exhausted"]
+                            and pcfg["borderline_from"] <= sc < pcfg["threshold"] and len(reasons) == 1
+                            and budget.run_remaining(cfg["second_opinion_model"]) > 0):
+                        entry2, text2 = process_candidate(item.url, src, fetcher, cfg, True, summary,
+                                                          model=cfg["second_opinion_model"], item_title=item.title, today=today)
+                        v2, r2, s2 = _gate(entry2, fetcher, pcfg, today)
+                        if s2 >= sc:
+                            entry, text, verdict, reasons, sc = entry2, text2, v2, r2, s2
+                except Unchanged:
+                    summary["quarantine_unchanged"] += 1
+                    continue
+                except ex.FatalAuth:
+                    raise
+                except Exception as e:  # keep the batch going; report in summary
+                    log.warning("candidate failed %s: %s", item.url, e)
+                    summary["failed"].append({"url": item.url, "error": str(e)[:200]})
+                    continue
+                rec = entry["record"]
+                if verdict == "publish":
+                    outcome = ap.publish_auto(store, rec, sc, now)
+                    key = {"new": "published", "updated": "updated", "unchanged": "unchanged",
+                           "skipped-manual": "skipped_manual"}[outcome]
+                    summary[key] += 1
+                    if outcome == "new":
+                        caps.record()
+                    if outcome != "skipped-manual":
+                        ap.index_record(index, rec)
+                        known |= {item.url, *index}
+                    if rec["id"] in quar:
+                        store.delete(f"{ap.QUAR_DIR}/{rec['id']}.json")
+                        quar.pop(rec["id"])
+                    cache = root / ".cache" / "source"  # gitignored; lets check_all re-verify quotes later
+                    cache.mkdir(parents=True, exist_ok=True)
+                    (cache / f"{rec['id']}.txt").write_text(text, encoding="utf-8")
+                else:
+                    quar[rec["id"]] = ap.quarantine(store, entry, reasons, sc, now, pcfg, quar.get(rec["id"]) or q)
+                    quar_by_url[item.url] = quar[rec["id"]]
+                    summary["quarantined"] += 1
+        ap.save_index(store, index)
+        ap.write_report(store)
+        caps.flush_to(store)
+        store.flush()  # the only place data/ is written
+    finally:
+        budget.set_run_limits({})
     return summary

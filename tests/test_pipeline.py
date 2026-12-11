@@ -218,5 +218,5 @@ def test_all_automated_requests_use_honest_ua():
         return httpx.Response(200, text="User-agent: *\nAllow: /", headers={"content-type": "text/plain"}) if r.url.path == "/robots.txt" else httpx.Response(200, text="ok")
     c = httpx.Client(transport=httpx.MockTransport(h), headers={"User-Agent": fx.UA})
     fx.Fetcher(delay=0, client=c).get("https://www.ssc.gov.in/x")
-    assert seen and all(u.startswith("SarkariDwarBot/") and "https://sarkaridwar.com" in u for u in seen)
+    assert seen and all(u.startswith("SarkariDwarBot/") and "https://sudish007.github.io/sarkaridwar/how-we-verify/" in u for u in seen)
     assert not any(s.get("user_agent") for s in runner.load_sources())

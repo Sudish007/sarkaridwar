@@ -1,10 +1,10 @@
 name: verify
-# SCHEDULE DISABLED (manual dispatch only) until the owner enables it; minute 40 is off-peak.
+# Runs daily at minute 40 (off-peak; GitHub drops runs at :00).
 # Daily: re-fetch the official source of every published exam, report changed hashes (possible corrigendum),
 # then rebuild so status chips ("Closes in N days", "Closed") are recalculated.
 on:
-  # schedule:
-  #   - cron: "40 20 * * *"
+  schedule:
+    - cron: "40 20 * * *"
   workflow_dispatch: {}
 
 permissions:

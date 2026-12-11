@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import ExamList from '../components/ExamList.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { href, exams, closingSoon, collections, statusChip, fmtDate, TYPES, SITE, daysUntil } from '../lib/data';
+import KindIcon from '../components/KindIcon.astro';
+import { KINDS } from '../lib/kinds';
+import { href, exams, closingSoon, collections, statusChip, fmtDate, TYPES, byType, kindOf } from '../lib/data';
 import { organizationLd, websiteLd, itemListLd } from '../lib/jsonld';
 
 const soon = closingSoon(5);
 const latest = exams.slice(0, 20);
+const perKind = TYPES.map((t) => ({ t, list: byType(t.slug).slice(0, 5) })).filter((k) => k.list.length > 0);
 const orgs = collections('org', 3);
 const quals = collections('qualification', 3);
 const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', latest.map((e) => ({ name: e.title_en, path: `/exams/${e.id}/` })))];
@@ -15,6 +18,11 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', la
   <section class="home-hero">
     <h1>Government job notifications, checked against the official notice</h1>
     <p>Every entry links to the official source and shows the date we last verified it. Details the notice does not state are shown as "Not stated".</p>
+    <ul class="tiles" aria-label="Browse by type">
+      {TYPES.map((t) => {
+        return <li class={KINDS[t.kind].cls}><a href={href(`/${t.slug}/`)}><KindIcon kind={t.kind} /><span>{t.label}</span></a></li>;
+      })}
+    </ul>
   </section>
 
   {soon.length > 0 && (
@@ -22,7 +30,7 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', la
       <h2 id="soon">Closing soon</h2>
       <ul class="strip">
         {soon.map((e) => (
-          <li>
+          <li class={KINDS[kindOf(e)].cls}>
             <a href={href(`/exams/${e.id}/`)}>{e.title_en}</a>
             <p class="meta"><span class={`chip ${statusChip(e).kind}`}>{statusChip(e).text}</span> Last date {fmtDate(e.dates.apply_end)}</p>
           </li>
@@ -31,11 +39,14 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', la
     </section>
   )}
 
-  <section aria-labelledby="latest">
-    <h2 id="latest">Latest updates</h2>
-    {latest.length ? <ExamList items={latest} /> : <p class="empty">No verified notifications are published yet.</p>}
-    <p><a href={href('/jobs/')}>See all jobs</a></p>
-  </section>
+  {perKind.length === 0 && <p class="empty">No notifications are published yet.</p>}
+  {perKind.map(({ t, list }) => (
+    <section class={KINDS[t.kind].cls} aria-labelledby={`latest-${t.slug}`}>
+      <div class="sec-head"><KindIcon kind={t.kind} /><h2 id={`latest-${t.slug}`}>Latest {t.label.toLowerCase()}</h2></div>
+      <ExamList items={list} />
+      <p class="sec-more"><a href={href(`/${t.slug}/`)}>See all {t.label.toLowerCase()}</a></p>
+    </section>
+  ))}
 
   <AdSlot id="home-mid" />
 

@@ -1,0 +1,81 @@
+﻿name: auto-publish
+# Finds new official notices, extracts facts, runs the gates and publishes what passes. No human step.
+# Failures leave main untouched: everything runs in the runner checkout and data/ is committed once, at the very end.
+# Kill switch: set the repository variable AUTO_PUBLISH to false (Settings > Secrets and variables > Actions > Variables).
+# Minute 23 is deliberately off the hour: GitHub delays or drops scheduled runs at :00.
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ vars.AUTO_PUBLISH != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements.txt
+      - name: Run pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "GEMINI_API_KEY not set: rule-based extractor only"; fi
+          set -o pipefail
+          python -m pipeline run | tee run-summary.json
+      - name: Run summary
+        if: always()
+        run: python -m pipeline report >> "$GITHUB_STEP_SUMMARY"
+      - name: Gate check (schema, not empty, nothing removed)
+        run: python -m pipeline gate-check
+      - name: Pipeline tests
+        run: python -m pytest tests -q
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Site build (a bad record fails here)
+        run: npm run build
+      - name: JSON-LD validation
+        run: npm run test:jsonld
+      - name: Commit, push, trigger deploy
+        run: |
+          if [ -z "$(git status --porcelain data)" ]; then echo "no data change, nothing to commit"; exit 0; fi
+          new=$(git status --porcelain data/exams | grep -c '^??' || true)
+          upd=$(git status --porcelain data/exams | grep -c '^ M' || true)
+          quar=$(python -c "import json,pathlib;p=pathlib.Path('data/quarantine/report.json');print(len(json.loads(p.read_text(encoding='utf-8')).get('items',[])) if p.exists() else 0)" 2>/dev/null || echo 0)
+          git config user.name "sarkaridwar-bot"
+          git config user.email "sarkaridwar-bot@users.noreply.github.com"
+          git add data
+          git commit -m "data: auto-publish ${new} new, ${upd} updated, ${quar} quarantined (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep 5
+          done
+          git status -sb | head -1 | grep -q ahead && { echo "push failed"; exit 1; } || true
+          gh workflow run deploy.yml
+      - name: Open or update the failure issue
+        if: failure()
+        run: |
+          gh label create pipeline --color BFD4F2 --description "auto-publish pipeline" 2>/dev/null || true
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --label pipeline --state open --search "auto-publish failing in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "Failed again: $url"
+          else gh issue create --label pipeline --title "auto-publish failing" --body "A run failed, main was left untouched. Run: $url. See docs/operations.md."; fi

@@ -53,14 +53,12 @@ GitHub Pages serves one custom domain per site and cannot redirect a second doma
 Use 301 (permanent), not 302.
 
 ## Scheduled pipeline
-
-`monitor.yml` and `verify.yml` have their `schedule:` blocks commented out, so they run only from Actions > Run workflow. To enable, uncomment the cron lines (minute 17 hourly for monitor, 20:40 UTC daily for verify; both are off-peak, not on :00).
-
-- `monitor` writes only to `data/pending`, `data/state`, `data/budget` and opens a review PR. A guard step fails the run if it touches `data/exams`. Nothing reaches the site until a reviewer runs `python -m pipeline publish <id> --reviewer "name" --status approved` and merges.
-- `GEMINI_API_KEY` is not set. Without it the rule-based extractor runs and the log says so; records are thinner but nothing is invented. Add the key under Settings > Secrets and variables > Actions > New repository secret. It is never stored in the repo.
-- For the PR step, enable Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
-- `verify.yml` re-fetches official sources and triggers a `deploy` run, which keeps "Closes in N days" chips current.
-
+`auto-publish.yml` runs every 3 hours (minute 23 UTC) and publishes without a review step. `verify.yml` is still manual (its `schedule:` block is commented out). Operations, limits and rollback are in `docs/operations.md`.
+- Repository settings needed: Settings > Actions > General > Workflow permissions = "Read and write permissions" (the job commits `data/` to `main` and starts `deploy.yml`). If `main` has branch protection, allow `sarkaridwar-bot` to push, or the commit step fails and nothing is published.
+- Secrets and variables: `GEMINI_API_KEY` (optional secret) is not set. Without it the rule-based extractor runs and records are thinner but nothing is invented. Add it under Settings > Secrets and variables > Actions > New repository secret. It is never stored in the repo.
+- Kill switch: set the repository variable `AUTO_PUBLISH` to `false` (Settings > Secrets and variables > Actions > Variables). The job is skipped on the next trigger. Delete the variable to resume.
+- Failures: a failing run opens or updates one issue titled `auto-publish failing` (label `pipeline`). Items that fail a gate are listed in `data/quarantine/report.md`.
+- `verify.yml` re-fetches official sources and triggers a `deploy` run, which keeps "Closes in N days" chips current. Enable it by uncommenting its cron line (20:40 UTC daily).
 ## Local check of each mode
 
 ```

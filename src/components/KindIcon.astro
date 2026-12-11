@@ -1,0 +1,7 @@
+---
+import { KINDS } from '../lib/kinds';
+import type { Kind } from '../lib/data';
+interface Props { kind: Kind }
+const { kind } = Astro.props;
+---
+<svg class="kicon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={KINDS[kind].icon} /></svg>

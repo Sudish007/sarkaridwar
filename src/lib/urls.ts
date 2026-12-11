@@ -1,4 +1,4 @@
-import { abs, TYPES, byType, collections, exams, buildDate } from './data';
+import { abs, TYPES, byType, collections, exams, buildDate, kindOf } from './data';
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -9,7 +9,7 @@ export function pageUrls(): { loc: string; lastmod?: string }[] {
   const out: { loc: string; lastmod?: string }[] = [{ loc: abs('/'), lastmod: latest || undefined }];
   for (const t of TYPES) {
     const list = byType(t.slug);
-    if (list.length) out.push({ loc: abs(`/${t.slug}/`), lastmod: list.reduce((m, e) => (e.last_verified > m ? e.last_verified : m), '') });
+    if (list.length) out.push({ loc: abs(`/${t.slug}/`), lastmod: list.reduce((m, e) => (newest(e) > m ? newest(e) : m), '') });
   }
   for (const c of collections('org', 3)) out.push({ loc: abs(`/org/${c.key}/`) });
   for (const c of collections('qualification', 3)) out.push({ loc: abs(`/qualification/${c.key}/`) });
@@ -17,12 +17,14 @@ export function pageUrls(): { loc: string; lastmod?: string }[] {
   return out;
 }
 
-export const examUrls = () => exams.map((e) => ({ loc: abs(`/exams/${e.id}/`), lastmod: e.last_verified }));
+const newest = (e: { last_verified: string; last_updated?: string | null }) => (e.last_updated && e.last_updated > e.last_verified ? e.last_updated : e.last_verified);
+export const examUrls = () => exams.map((e) => ({ loc: abs(`/exams/${e.id}/`), lastmod: newest(e) }));
 
 /** Google News sitemaps only list articles published in the last two days. */
 export function newsUrls() {
   const cutoff = buildDate.getTime() - 2 * 86400000;
-  return exams.filter((e) => new Date(e.first_published).getTime() >= cutoff).map((e) => ({ loc: abs(`/exams/${e.id}/`), date: e.first_published, title: e.title_en }));
+  // Syllabus documents are reference pages, not news.
+  return exams.filter((e) => kindOf(e) !== 'syllabus' && new Date(e.first_published).getTime() >= cutoff).map((e) => ({ loc: abs(`/exams/${e.id}/`), date: e.first_published, title: e.title_en }));
 }
 
 export const urlset = (items: { loc: string; lastmod?: string }[]) =>

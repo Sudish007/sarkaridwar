@@ -5,6 +5,9 @@ suffixes:
   - .nic.in
   - .ac.in
 exact_hosts:
-  - ibps.in
+  - ibps.in            # Institute of Banking Personnel Selection, official site
   - www.ibps.in
-  - ibpsreg.ibps.in
+  - ibpsreg.ibps.in    # IBPS registration portal, linked from every IBPS recruitment notice
+  - bank.sbi          # State Bank of India, official careers site (candidate source, currently blocked)
+  - sbi.co.in         # State Bank of India, older official domain that redirects to bank.sbi
+  - www.sbi.co.in

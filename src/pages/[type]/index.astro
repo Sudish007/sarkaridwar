@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import ExamList from '../../components/ExamList.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import KindIcon from '../../components/KindIcon.astro';
+import { KINDS } from '../../lib/kinds';
 import { href, TYPES, byType, collections } from '../../lib/data';
 import { breadcrumbLd, itemListLd } from '../../lib/jsonld';
 
@@ -20,8 +22,10 @@ const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }])
 ---
 <Base title={t.label} description={t.blurb} path={path} noindex={noindex} jsonld={ld}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / {t.label}</nav>
-  <h1>{t.label}</h1>
-  <p class="meta">{t.blurb}</p>
+  <header class={`hub-head ${KINDS[t.kind].cls}`}>
+    <h1><KindIcon kind={t.kind} />{t.label}</h1>
+    <p class="meta">{t.blurb}</p>
+  </header>
 
   {t.slug === 'jobs' && (quals.length > 0 || orgs.length > 0) && (
     <ul class="chips" aria-label="Filter by qualification or organisation">
@@ -37,8 +41,8 @@ const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }])
     </>
   ) : (
     <div class="empty">
-      <p><strong>No verified {t.label.toLowerCase()} yet.</strong></p>
-      <p>We publish an entry only after its details are checked against the official notice. Check the <a href={href('/jobs/')}>jobs list</a> or <a href={href('/search/')}>search</a>.</p>
+      <p><strong>No {t.label.toLowerCase()} published yet.</strong></p>
+      <p>An entry appears here after its details pass our automatic checks against the official notice. Check the <a href={href('/jobs/')}>jobs list</a> or <a href={href('/search/')}>search</a>.</p>
     </div>
   )}
 </Base>

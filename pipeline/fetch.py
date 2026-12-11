@@ -15,7 +15,7 @@ import httpx
 log = logging.getLogger("pipeline.fetch")
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "state"
-UA = "SarkariDwarBot/1.0 (+https://sarkaridwar.com/how-we-verify/)"  # honest bot identity; never replaced per source
+UA = "SarkariDwarBot/1.0 (+https://sudish007.github.io/sarkaridwar/how-we-verify/)"  # honest bot identity; never replaced per source
 HOST_DELAY = 3.0
 
 
@@ -54,6 +54,7 @@ class Fetcher:
         self.client = client or httpx.Client(headers={"User-Agent": UA}, timeout=40, follow_redirects=True)
         self._last: dict[str, float] = {}
         self._robots: dict[str, robotparser.RobotFileParser | None] = {}
+        self._robots_err: dict[str, str] = {}
 
     def _wait(self, host: str) -> None:
         gap = time.monotonic() - self._last.get(host, 0)
@@ -81,8 +82,17 @@ class Fetcher:
                 log.warning("robots.txt fetch failed for %s: %s; treating host as disallowed", base, e)
                 rp.parse(["User-agent: *", "Disallow: /"])
                 self._robots[base] = rp
+                self._robots_err[base] = f"{type(e).__name__}: {e}"[:160]
         rp = self._robots[base]
         return True if rp is None else rp.can_fetch(UA, url)
+
+    def robots_verdict(self, url: str) -> str:
+        """allowed, disallowed (robots.txt says no, or robots.txt unreachable/5xx), for the probe report."""
+        if self._allowed(url):
+            return "allowed"
+        p = urlparse(url)
+        err = self._robots_err.get(f"{p.scheme}://{p.netloc}")
+        return f"unreachable ({err})" if err else "disallowed"
 
     def get(self, url: str, etag: str | None = None) -> Fetched:
         if _is_manual(url):
