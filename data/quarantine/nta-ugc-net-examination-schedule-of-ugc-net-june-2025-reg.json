@@ -1,0 +1,18 @@
+{
+  "id": "nta-ugc-net-examination-schedule-of-ugc-net-june-2025-reg",
+  "source": "nta-ugcnet",
+  "url": "https://ugcnet.nta.ac.in/images/public-notice-for-schedule-of-ugc-net-june-2025.pdf",
+  "title": "Examination Schedule of UGC - NET June 2025 - reg.",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "f06aa55b1f9ebda6fe3f41632304ffb23c200e9e07605e3906272ace0de636bb",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

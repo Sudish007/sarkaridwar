@@ -1,0 +1,44 @@
+{
+  "id": "ssc-admission-information-regarding-the-city-of-examination-a-af61efc7",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Information regarding the city of examination, Admission Certificate for the candidates of Combined Graduate Level Examination, 2025 (Tier-II) परीक्षा के शहर से संबंधित जानकारी, संयुक्त स्नातक स्तरीय परीक्षा, 2025 (द्वितीय चरण) के उम्मीदवारों के लिए प्रवेश प्रमाण पत्र",
+  "kind": "admission",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a admission notice: Information regarding the city of examination, Admission Certificate for the candidates of Combined Graduate Level Examination, 2025 (Tier-II) परीक्षा के शहर से संबंधित जानकारी, संयुक्त स्नातक स्तरीय परीक्षा, 2025 (द्वितीय चरण) के उम्मीदवारों के लिए प्रवेश प्रमाण पत्र.",
+  "qualification_tags": [
+    "graduate",
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_1_09012026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_1_09012026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:18Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "6ad2e9e0094ed7cc6452ff7ba6c24e3a3f39862a7017946853a9ca8849ee070d"
+  }
+}

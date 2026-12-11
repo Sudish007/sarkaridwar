@@ -1,0 +1,44 @@
+{
+  "id": "ssc-self-slot-selection-by-the-candidates-for-junior-engineer-ba39f607",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Self-slot selection by the candidates for Junior Engineer (Civil, Mechanical and Electrical) Examination, 2025 (Paper-I)-regarding जूनियर इंजीनियर (सिविल, मैकेनिकल और इलेक्ट्रिकल) परीक्षा, 2025 (पेपर-I) के लिए उम्मीदवारों द्वारा स्व-स्लॉट चयन के संबंध में",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Self-slot selection by the candidates for Junior Engineer (Civil, Mechanical and Electrical) Examination, 2025 (Paper-I)-regarding जूनियर इंजीनियर (सिविल, मैकेनिकल और इलेक्ट्रिकल) परीक्षा, 2025 (पेपर-I) के लिए उम्मीदवारों द्वारा स्व-स्लॉट चयन के संबंध में.",
+  "qualification_tags": [
+    "btech",
+    "engineering"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_25112025.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_25112025.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:04:37Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "ce969778ec7ef1cc0f6f79485ca0d6e68e5f76d58d49121e9ec21224afe4c29f"
+  }
+}

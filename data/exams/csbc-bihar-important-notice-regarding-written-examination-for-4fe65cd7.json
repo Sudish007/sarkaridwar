@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-important-notice-regarding-written-examination-for-4fe65cd7",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Important Notice: Regarding Written Examination for the Post of Driver Constable in Bihar Police.",
+  "kind": "job",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a recruitment notice: Important Notice: Regarding Written Examination for the Post of Driver Constable in Bihar Police..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2025-09-02"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Notice-25-02-09-2025.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Notice-25-02-09-2025.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "02-09-2025",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Notice-25-02-09-2025.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:07:44Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "e4d004d297e4c489759cfaeb5e34c084c62ecd717e1dbb9577556740912f3413"
+  }
+}

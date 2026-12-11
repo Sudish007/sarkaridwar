@@ -1,0 +1,18 @@
+{
+  "id": "nta-ugc-net-admit-card-release-of-admit-card-for-ugc-net-june-2025-reg",
+  "source": "nta-ugcnet",
+  "url": "https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf",
+  "title": "Release of Admit Card for UGC - NET June 2025 - reg.",
+  "kind": "admit-card",
+  "score": 0.5,
+  "reasons": [
+    "score: 0.50 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "7dbc97c2c5723f7b3004b0c74dfda48da432d7c53d544b00429bc6ac4891024c",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

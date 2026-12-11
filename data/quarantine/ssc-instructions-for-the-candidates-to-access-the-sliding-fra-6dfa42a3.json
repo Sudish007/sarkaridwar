@@ -1,0 +1,18 @@
+{
+  "id": "ssc-instructions-for-the-candidates-to-access-the-sliding-fra-6dfa42a3",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_about_sliding_framework_08042026.pdf",
+  "title": "Instructions for the candidates to access the Sliding Framework System",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "febf08201bc0d3ce3549522ffabd291fd76e4021e42412feb6abe9eec4223b04",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

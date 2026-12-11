@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-important-notice-list-of-invalid-applications-with-b9a86c17",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Important Notice: List of Invalid Applications with Reason of Rejection for the Post of Constable (Operator) in Bihar Police.",
+  "kind": "job",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a recruitment notice: Important Notice: List of Invalid Applications with Reason of Rejection for the Post of Constable (Operator) in Bihar Police..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-05-12"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Notice-02-2026-Reject-List-12-05-2026.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Notice-02-2026-Reject-List-12-05-2026.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "12-05-2026",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Notice-02-2026-Reject-List-12-05-2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:04:35Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "14465f14de331824f4a5a0cbf3454657f741377196c5c718af744fbfb25d9f93"
+  }
+}

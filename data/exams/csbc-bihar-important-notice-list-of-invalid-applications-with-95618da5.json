@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-important-notice-list-of-invalid-applications-with-95618da5",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Important Notice: List of Invalid Applications with Reason of Rejection for the Post of Driver Constable in Bihar Police",
+  "kind": "job",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a recruitment notice: Important Notice: List of Invalid Applications with Reason of Rejection for the Post of Driver Constable in Bihar Police.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2025-11-18"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Notice -Rejection List -18-11-2025.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Notice -Rejection List -18-11-2025.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "18-11-2025",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Notice -Rejection List -18-11-2025.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:07:01Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "c58a0050441067604c9c72116f2c650d38519e7a481eedbd0b9ca8454656e4b3"
+  }
+}

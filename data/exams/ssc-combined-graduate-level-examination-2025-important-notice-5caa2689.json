@@ -1,0 +1,44 @@
+{
+  "id": "ssc-combined-graduate-level-examination-2025-important-notice-5caa2689",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Combined Graduate Level Examination, 2025: Important Notice regarding Option-cum-Preference Form संयुक्त स्नातक स्तरीय परीक्षा, 2025: विकल्प-सह-वरीयता प्रपत्र के संबंध में महत्वपूर्ण सूचना",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Combined Graduate Level Examination, 2025: Important Notice regarding Option-cum-Preference Form संयुक्त स्नातक स्तरीय परीक्षा, 2025: विकल्प-सह-वरीयता प्रपत्र के संबंध में महत्वपूर्ण सूचना.",
+  "qualification_tags": [
+    "graduate",
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important_Notice_06032026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important_Notice_06032026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:00Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "a0b93f23fe36f8a2f94bff2ae4c0c270f7ecd4707dd4646f00d65d6bc597e6b9"
+  }
+}

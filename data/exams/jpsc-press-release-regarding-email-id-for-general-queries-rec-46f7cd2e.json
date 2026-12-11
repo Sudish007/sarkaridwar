@@ -1,0 +1,49 @@
+{
+  "id": "jpsc-press-release-regarding-email-id-for-general-queries-rec-46f7cd2e",
+  "org": {
+    "name": "Jharkhand Public Service Commission",
+    "short": "JPSC",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "title_en": "Press Release regarding Email ID for general queries recruitment & legal matters",
+  "kind": "job",
+  "level": "state",
+  "state": "Jharkhand",
+  "dept": "state-psc",
+  "summary_en": "Jharkhand Public Service Commission has published a recruitment notice: Press Release regarding Email ID for general queries recruitment & legal matters.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2025-12-18"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
+    "official_page": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "18-12-2025",
+      "source_url": "https://www.jpsc.gov.in/data/Press_Release_dated_18_12_2025.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:59:11Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "ed6209f2ea9adb072062293bccd7a1fca7e54b0fcb68d8b0c5e25bf1325730c7"
+  }
+}

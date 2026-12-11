@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-result-results-written-examination-results-for-sho-fef50acc",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Results: Written Examination Results for Shortlisting of Candidates for PET for Post of Constable in Bihar Police & Bihar Special Armed Police",
+  "kind": "result",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a result notice: Results: Written Examination Results for Shortlisting of Candidates for PET for Post of Constable in Bihar Police & Bihar Special Armed Police.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2025-09-26"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Results-01-2025-Written-Exam-for-PET.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Results-01-2025-Written-Exam-for-PET.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "26-09-2025",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Results-01-2025-Written-Exam-for-PET.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:07:41Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "42669fa24e30e1a5b76800e7bda8187ad8ffa1128a70c689f8fa7807dc01c028"
+  }
+}

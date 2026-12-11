@@ -1,0 +1,18 @@
+{
+  "id": "csbc-bihar-important-notice-regarding-submission-of-original-381c1b3d",
+  "source": "csbc-bihar",
+  "url": "https://csbc.bihar.gov.in/Advt/Notice-01-2025-10-05-2026.pdf",
+  "title": "Important Notice: Regarding Submission of Original Documents for Document Verification and Physical Presence for Some Candidates.",
+  "kind": "job",
+  "score": 0.4,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "499457a4a79d0148a43f0370d9e2b65e2f672c7798c264457cd52aa3148a5b39",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

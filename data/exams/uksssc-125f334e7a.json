@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-125f334e7a",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "उत्तराखण्ड के विभिन्न विभागों के अंतर्गत वर्दीधारी उपनिरीक्षक के रिक्त पदों के विज्ञापन",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: उत्तराखण्ड के विभिन्न विभागों के अंतर्गत वर्दीधारी उपनिरीक्षक के रिक्त पदों के विज्ञापन.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-11-25"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "25 Nov, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611251036354999.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:00:06Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "908fc3525846124f698febc54653a0ce92f3a9102b189d1bd76148d1a6a327b2"
+  }
+}

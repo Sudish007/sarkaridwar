@@ -1,0 +1,18 @@
+{
+  "id": "ssc-adoption-of-guidelines-framed-by-department-of-empowermen-a55c2a30",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_03092025.pdf",
+  "title": "Adoption of Guidelines framed by Department of Empowerment of Persons with Disabilities (DEPwD), Ministry of Social Justice & Empowerment in OM dated 01.08.2025 -reg सामाजिक न्याय एवं अधिकारिता मंत्रालय के दिव्यांगजन सशक्तिकरण विभाग (डीईपीडब्ल्यूडी) द्वारा दिनांक 01.08.2025 के कार्यालय ज्ञापन में तैयार दिशानिर्देशों को अपनाने के संबंध में",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "00b9b5376480352879c506db9bbe59a0bdc0c3bb8d922b606d8a7f161da0f386",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

@@ -8,11 +8,11 @@
   "reasons": [
     "kind: unknown, no keyword matched the title and the source has no default kind"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": "2026-12-11T09:33:51Z",
-  "last_attempt": "2026-12-11T09:33:51Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
   "page_sha256": "65f4f0c09292c5e0cf803de2fbdff2d936aa8a37f4d43d477693543b9059f21a",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 3
+  "extractor_version": 4
 }

@@ -1,0 +1,44 @@
+{
+  "id": "ssc-addendum-to-the-constable-gd-in-central-armed-police-forc-84d7eb5b",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Addendum to the Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 - Guidelines on the Challenge/objection Management System – Regarding",
+  "kind": "job",
+  "level": "central",
+  "state": "Assam",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Addendum to the Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 - Guidelines on the Challenge/objection Management System – Regarding.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Addendum%20-%2024-04-2026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Addendum%20-%2024-04-2026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:58:53Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "b934f97f245a1a4a9125f90f423f757dd0e95bd08998af48bb2790a9b5204efe"
+  }
+}

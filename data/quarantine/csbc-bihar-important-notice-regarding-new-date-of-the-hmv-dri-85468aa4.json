@@ -1,0 +1,18 @@
+{
+  "id": "csbc-bihar-important-notice-regarding-new-date-of-the-hmv-dri-85468aa4",
+  "source": "csbc-bihar",
+  "url": "https://csbc.bihar.gov.in/Advt/Notice-02-2025-HMV-DET-05-09-2025.pdf",
+  "title": "Important Notice: Regarding New Date of the HMV Driving Efficiency Test for HMV Licence Holder Candidates Whose DET Scheduled on 02.09.2026, 03.09.2026 and 05.09.2026 Could not be Conducted Due to Rain/Waterlogging.",
+  "kind": "job",
+  "score": 0.4,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "068a41678ef4d9a737279ef7bd698a20b6d5d2b4c42679c658abe1c52a703ecc",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

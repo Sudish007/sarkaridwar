@@ -1,0 +1,44 @@
+{
+  "id": "ssc-information-for-the-candidates-of-constable-gd-in-central-2c4f8c3f",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Information for the candidates of Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 केंद्रीय सशस्त्र पुलिस बलों (सीएपीएफ) और एसएसएफ में कांस्टेबल (जीडी) और असम राइफल्स में राइफलमैन (जीडी) की परीक्षा 2026 के उम्मीदवारों के लिए सूचना",
+  "kind": "job",
+  "level": "central",
+  "state": "Assam",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Information for the candidates of Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026 केंद्रीय सशस्त्र पुलिस बलों (सीएपीएफ) और एसएसएफ में कांस्टेबल (जीडी) और असम राइफल्स में राइफलमैन (जीडी) की परीक्षा 2026 के उम्मीदवारों के लिए सूचना.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_17022026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_17022026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:08Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "37ae1ac68bdcf6ccfe930698a9f73711780e73ca179f3ae667521ffc6b800e3a"
+  }
+}

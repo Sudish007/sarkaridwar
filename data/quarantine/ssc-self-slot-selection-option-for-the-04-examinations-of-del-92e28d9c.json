@@ -1,0 +1,18 @@
+{
+  "id": "ssc-self-slot-selection-option-for-the-04-examinations-of-del-92e28d9c",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/self%20slot%20notice%20for%20DP(1).pdf",
+  "title": "Self Slot Selection option for the 04 examinations of Delhi Police दिल्ली पुलिस की 04 परीक्षाओं के लिए स्व-स्लॉट चयन विकल्प",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "86599c8d9f4e846566c45060d7e02fd99051f917c0a9d6a5287a523c39975003",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

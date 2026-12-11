@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-result-advt-26-uksssc-2020",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम-वैयत्तिक सहायक,आशुलिपिक की चयन संस्तुति हेतु क्लिक करें(Advt 26/UKSSSC/2020)",
+  "kind": "result",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a result notice: पदनाम-वैयत्तिक सहायक,आशुलिपिक की चयन संस्तुति हेतु क्लिक करें(Advt 26/UKSSSC/2020).",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-11-26"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "26 Nov, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/202611261020877379.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:06Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "9d759d0b91201d9d63cec84d1b5eca8abd8d68d2ffac002e129094324dd42e7a"
+  }
+}

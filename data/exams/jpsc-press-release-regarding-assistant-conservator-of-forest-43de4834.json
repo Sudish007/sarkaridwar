@@ -1,0 +1,49 @@
+{
+  "id": "jpsc-press-release-regarding-assistant-conservator-of-forest-43de4834",
+  "org": {
+    "name": "Jharkhand Public Service Commission",
+    "short": "JPSC",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "title_en": "Press Release regarding Assistant Conservator of Forest Advt.No.-03/2024",
+  "kind": "job",
+  "level": "state",
+  "state": "Jharkhand",
+  "dept": "state-psc",
+  "summary_en": "Jharkhand Public Service Commission has published a recruitment notice: Press Release regarding Assistant Conservator of Forest Advt.No.-03/2024.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-07-14"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
+    "official_page": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "14-07-2026",
+      "source_url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_14_07_2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:58:30Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "44e2c28af52e9355132c9b2359dda3ad990a6388fcd8f7f7e60134ff0eec875b"
+  }
+}

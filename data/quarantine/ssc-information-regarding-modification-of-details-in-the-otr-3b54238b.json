@@ -1,0 +1,18 @@
+{
+  "id": "ssc-information-regarding-modification-of-details-in-the-otr-3b54238b",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_26082025.pdf",
+  "title": "Information regarding modification of details in the OTR (One Time Registration) module ओटीआर (वन टाइम रजिस्ट्रेशन) मॉड्यूल में विवरण के संशोधन के बारे में जानकारी",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "791d91fe9488bc80beefc9e290b098e5741e02c9c9ffe6f369b4da03908008f7",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

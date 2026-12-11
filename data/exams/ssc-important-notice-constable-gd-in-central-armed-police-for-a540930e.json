@@ -1,0 +1,44 @@
+{
+  "id": "ssc-important-notice-constable-gd-in-central-armed-police-for-a540930e",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Important Notice: Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026- Reschedule of ‘Window for Online Application Form Correction’ -reg महत्वपूर्ण सूचना: केंद्रीय सशस्त्र पुलिस बलों (सीएपीएफ) और एसएसएफ में कांस्टेबल (जीडी) और असम राइफल्स में राइफलमैन (जीडी) की परीक्षा 2026 - ऑनलाइन आवेदन पत्र में सुधार की समयसीमा में बदलाव - संदर्भ",
+  "kind": "job",
+  "level": "central",
+  "state": "Assam",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Important Notice: Constable (GD) in Central Armed Police Forces (CAPFs) and SSF, and Rifleman (GD) in Assam Rifles Examination, 2026- Reschedule of ‘Window for Online Application Form Correction’ -reg महत्वपूर्ण सूचना: केंद्रीय सशस्त्र पुलिस बलों (सीएपीएफ) और एसएसएफ में कांस्टेबल (जीडी) और असम राइफल्स में राइफलमैन (जीडी) की परीक्षा 2026 - ऑनलाइन",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_090126.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_090126.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:59Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "5431eb6e28e2fd66404bd24793aba0313389d7d0235a6be6c2dbb86447be9837"
+  }
+}

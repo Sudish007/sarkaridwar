@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-important-notice-regarding-physical-standard-test-082286d9",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Important Notice: Regarding Physical Standard Test (PST) and Document Verification (DV) for the Post of Constable (General Duty Close Cadre) in Special Branch of Bihar Police .",
+  "kind": "job",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a recruitment notice: Important Notice: Regarding Physical Standard Test (PST) and Document Verification (DV) for the Post of Constable (General Duty Close Cadre) in Special Branch of Bihar Police ..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-08-29"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Notice-01-2026-PST & DV-29-08-2026.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Notice-01-2026-PST & DV-29-08-2026.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "29-08-2026",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Notice-01-2026-PST & DV-29-08-2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:00:13Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "21efd5a7138973ee8906190545a8a4049bad22732752acc5197def55789eb774"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-result-important-notice-regarding-application-subm-49a4c2e9",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Important Notice: Regarding Application Submitted by the Candidates after Publication of Written Exam Results and Related to Physical Efficiency Test (PET) for the Post of Constable in Bihar Police",
+  "kind": "result",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a result notice: Important Notice: Regarding Application Submitted by the Candidates after Publication of Written Exam Results and Related to Physical Efficiency Test (PET) for the Post of Constable in Bihar Police.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-01-30"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Notice-30-01-2025-01-2025.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Notice-30-01-2025-01-2025.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "30-01-2026",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Notice-30-01-2025-01-2025.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:06:13Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "b103a08db3eaa5994ac10cdf9104470896f6f9e8b394b066c2e953015da7c807"
+  }
+}

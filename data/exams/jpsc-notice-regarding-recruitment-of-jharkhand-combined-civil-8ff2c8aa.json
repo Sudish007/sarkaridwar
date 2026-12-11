@@ -1,0 +1,49 @@
+{
+  "id": "jpsc-notice-regarding-recruitment-of-jharkhand-combined-civil-8ff2c8aa",
+  "org": {
+    "name": "Jharkhand Public Service Commission",
+    "short": "JPSC",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "title_en": "Notice regarding recruitment of Jharkhand Combined Civil Services Examination-2025 Advt.No.-01/2026",
+  "kind": "job",
+  "level": "state",
+  "state": "Jharkhand",
+  "dept": "state-psc",
+  "summary_en": "Jharkhand Public Service Commission has published a recruitment notice: Notice regarding recruitment of Jharkhand Combined Civil Services Examination-2025 Advt.No.-01/2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-07-29"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.jpsc.gov.in/data/Notice.pdf",
+    "official_page": "https://www.jpsc.gov.in/data/Notice.pdf",
+    "official_site": "https://www.jpsc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "29-07-2026",
+      "source_url": "https://www.jpsc.gov.in/data/Notice.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:59:53Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "0eee4a4f2945256659d665858478620e85b834808f4d5d25949326b9248cd9e0"
+  }
+}

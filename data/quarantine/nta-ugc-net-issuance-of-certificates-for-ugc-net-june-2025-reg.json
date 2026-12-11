@@ -1,0 +1,18 @@
+{
+  "id": "nta-ugc-net-issuance-of-certificates-for-ugc-net-june-2025-reg",
+  "source": "nta-ugcnet",
+  "url": "https://ugcnet.nta.ac.in/images/public-notice-issuance-certificate-june-2025.pdf",
+  "title": "Issuance of Certificates for UGC-NET June 2025-reg.",
+  "kind": "job",
+  "score": 0.25,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "a5001726c5fe9d6b8955c9693c748a150e736b0eef41e8832a62ebf5fde5f17c",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

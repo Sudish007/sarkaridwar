@@ -1,0 +1,18 @@
+{
+  "id": "ssc-self-slot-selection-for-tier-1-chsle-2025-by-the-candidat-a83f5b27",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Approved%20Notice%20Slot%20Selection%2022102025.pdf",
+  "title": "Self-Slot Selection for Tier 1 CHSLE 2025 by the candidates उम्मीदवारों द्वारा टियर 1 CHSLE 2025 के लिए स्व-स्लॉट चयन",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "9b6a61889dc73d135f9079186bfcd13b701ac9ab04e5111d07a3640b14b80f90",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

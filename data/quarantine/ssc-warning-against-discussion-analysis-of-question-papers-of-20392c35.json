@@ -1,0 +1,18 @@
+{
+  "id": "ssc-warning-against-discussion-analysis-of-question-papers-of-20392c35",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_08092025_1.pdf",
+  "title": "Warning against discussion/analysis of Question Papers of SSC Examinations under the Public Examinations (Prevention of Unfair Means) Act, 2024 – reg सार्वजनिक परीक्षा (अनुचित साधनों की रोकथाम) अधिनियम, 2024 के तहत एसएससी परीक्षाओं के प्रश्न पत्रों पर चर्चा/विश्लेषण के खिलाफ चेतावनी – के संबंध में",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "e12322f5a4d040105b3ee47b3249ac14979fe733e63a997959a1a6a42d9f0882",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

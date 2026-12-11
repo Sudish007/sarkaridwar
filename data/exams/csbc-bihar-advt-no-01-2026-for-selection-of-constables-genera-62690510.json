@@ -1,0 +1,49 @@
+{
+  "id": "csbc-bihar-advt-no-01-2026-for-selection-of-constables-genera-62690510",
+  "org": {
+    "name": "Central Selection Board of Constable Bihar",
+    "short": "CSBC Bihar",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "title_en": "Advt. No. 01/2026: For Selection of Constables (General Duty Close Cadre) in Special Branch of Bihar Police",
+  "kind": "job",
+  "level": "state",
+  "state": "Bihar",
+  "dept": "police",
+  "summary_en": "Central Selection Board of Constable Bihar has published a recruitment notice: Advt. No. 01/2026: For Selection of Constables (General Duty Close Cadre) in Special Branch of Bihar Police.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-01-29"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://csbc.bihar.gov.in/Advt/Advt-01-2026-Special Branch Constable.pdf",
+    "official_page": "https://csbc.bihar.gov.in/Advt/Advt-01-2026-Special Branch Constable.pdf",
+    "official_site": "https://csbc.bihar.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "29-01-2026",
+      "source_url": "https://csbc.bihar.gov.in/Advt/Advt-01-2026-Special Branch Constable.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:06:18Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "5217ad02f6023816fd429197d50566c4ad4c701196031dfec51a1e8d3c3744b5"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ssc-admission-constable-gd-in-central-armed-police-forces-cap-51474533",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Constable (GD) in Central Armed Police Forces (CAPFs), SSF, Rifleman (GD) in Assam Rifles, and Sepoy in Narcotics Control Bureau Examination, 2026 – Information regarding City of Examination and Admission Certificate",
+  "kind": "admission",
+  "level": "central",
+  "state": "Assam",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a admission notice: Constable (GD) in Central Armed Police Forces (CAPFs), SSF, Rifleman (GD) in Assam Rifles, and Sepoy in Narcotics Control Bureau Examination, 2026 – Information regarding City of Examination and Admission Certificate.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {
+    "notification": "2026-04-19"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/GD_26_NOTICE_19042026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/GD_26_NOTICE_19042026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Date: 19.04.2026",
+      "page": 1,
+      "source_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/GD_26_NOTICE_19042026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-11T11:59:14Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "ee26daddd67500928bbc6fccc840a5306b9c22c66307992dd142d9cec3c51706"
+  }
+}

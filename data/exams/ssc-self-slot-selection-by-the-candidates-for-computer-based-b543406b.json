@@ -1,0 +1,43 @@
+{
+  "id": "ssc-self-slot-selection-by-the-candidates-for-computer-based-b543406b",
+  "org": {
+    "name": "Staff Selection Commission",
+    "short": "SSC",
+    "official_site": "https://ssc.gov.in"
+  },
+  "title_en": "Self-Slot Selection by the candidates for Computer Based Examination of Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC and CBN) Examination, 2025 – reg बहुकार्य (गैर-तकनीकी) स्टाफ और हवलदार (सीबीआईसी और सीबीएन) परीक्षा, 2025 की कम्प्यूटर आधारित परीक्षा के लिए उम्मीदवारों द्वारा स्वयं-स्लॉट चयन - संदर्भ",
+  "kind": "job",
+  "level": "central",
+  "dept": "ssc",
+  "summary_en": "Staff Selection Commission has published a recruitment notice: Self-Slot Selection by the candidates for Computer Based Examination of Multi-Tasking (Non-Technical) Staff and Havaldar (CBIC and CBN) Examination, 2025 – reg बहुकार्य (गैर-तकनीकी) स्टाफ और हवलदार (सीबीआईसी और सीबीएन) परीक्षा, 2025 की कम्प्यूटर आधारित परीक्षा के लिए उम्मीदवारों द्वारा स्वयं-स्लॉट चयन - संदर्भ.",
+  "qualification_tags": [
+    "btech"
+  ],
+  "posts": [],
+  "dates": {},
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_16012026.pdf",
+    "official_page": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_16012026.pdf",
+    "official_site": "https://ssc.gov.in"
+  },
+  "evidence": {},
+  "status": "upcoming",
+  "first_published": "2026-12-11T12:01:14Z",
+  "last_verified": "2026-12-11T11:56:16Z",
+  "confidence": 0.6,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-11T11:56:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "2c70f9b4f1070c3030309c0c2948133b4c5a0ceae511489394e96f62eee68495"
+  }
+}

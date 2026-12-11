@@ -1,0 +1,18 @@
+{
+  "id": "ssc-ssc-on-x-formerly-twitter",
+  "source": "ssc-er",
+  "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice%20for%20X.pdf",
+  "title": "SSC on X (formerly Twitter) एसएससी ऑन एक्स (पूर्व में ट्विटर)",
+  "kind": "job",
+  "score": 0.35,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-11T11:56:16Z",
+  "last_attempt": "2026-12-11T11:56:16Z",
+  "page_sha256": "f7e2f570139815db49b2784519baf9305cbe6e494fd4373e2f8bc2bcbefb2484",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}
