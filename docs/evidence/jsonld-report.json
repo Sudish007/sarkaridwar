@@ -1,15 +1,15 @@
 {
-  "checkedAt": "2026-12-11T11:14:13.609Z",
-  "pages": 51,
-  "blocks": 110,
+  "checkedAt": "2026-12-11T12:21:02.521Z",
+  "pages": 149,
+  "blocks": 386,
   "byType": {
-    "BreadcrumbList": 42,
-    "Article": 30,
-    "FAQPage": 30,
+    "BreadcrumbList": 140,
+    "ItemList": 5,
+    "Article": 118,
+    "FAQPage": 118,
     "JobPosting": 3,
     "Organization": 1,
-    "WebSite": 1,
-    "ItemList": 3
+    "WebSite": 1
   },
   "errorCount": 0,
   "errors": []
