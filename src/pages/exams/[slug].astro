@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import KindIcon from '../../components/KindIcon.astro';
 import { KINDS } from '../../lib/kinds';
-import { href, exams, buildDate, statusChip, fmtDate, isoDate, daysUntil, kindOf, hubOf, type Exam } from '../../lib/data';
+import FeedRow from '../../components/FeedRow.astro';
+import { href, exams, isClosed, buildDate, statusChip, fmtDate, isoDate, daysUntil, kindOf, hubOf, type Exam } from '../../lib/data';
 import { answerBlock, faq } from '../../lib/answer';
 import { examGraph } from '../../lib/jsonld';
 
@@ -82,13 +83,28 @@ const whatToDo: Record<string, string> = {
   syllabus: 'Open the official document from the button at the top of this page. It is the full syllabus or scheme; we do not copy it.',
   admission: 'Open the official notification from the button at the top of this page and read the eligibility and process before you apply.',
 };
+const apply = e.links.apply;
+const notice = e.links.notification_pdf ?? e.links.official_page;
+const keyFacts: [string, string][] = [
+  ['Applications open', D.apply_start ? fmtDate(D.apply_start) : ''],
+  ['Last date to apply', D.apply_end ? fmtDate(D.apply_end) : ''],
+  ['Application fee', e.fee.length ? e.fee.map((f) => `Rs. ${f.amount_inr}`).join(', ') : ''],
+  ['Age limit', fmtAge()],
+  ['Total vacancies', e.total_vacancies != null ? String(e.total_vacancies) : ''],
+].filter(([, v]) => v) as [string, string][];
+const related = exams
+  .filter((x) => x.id !== e.id && !isClosed(x) && (x.org.short === e.org.short || (e.dept && x.dept === e.dept)))
+  .slice(0, 5)
+  .map((x) => ({ e: x, updates: 1, others: [], updatesText: '' }));
 const ld = examGraph(e);
 ---
 <Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href(`/${hub.slug}/`)}>{hub.label}</a> / {e.org.short}</nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href(`/${hub.slug}/`)}>{hub.label}</a> / {e.displayTitle}</nav>
+  <div class="layout detail">
   <article class={KINDS[kind].cls}>
     <p class="kicker"><span class="kchip" data-pagefind-filter="kind"><KindIcon kind={kind} />{KINDS[kind].singular}</span></p>
-    <h1>{e.title_en}</h1>
+    <h1>{e.displayTitle}</h1>
+    <p class="meta official-title">Official title: {e.officialTitle}</p>
     <p class="meta">
       <span class={`chip ${chip.kind}`}>{chip.text}</span>
       <span class="verified">Last verified: <time datetime={isoDate(e.last_verified)}>{fmtDate(e.last_verified)}</time></span>
@@ -96,13 +112,12 @@ const ld = examGraph(e);
     </p>
     {autoPublished && <p class="notice">Auto-published from the official notice, not yet editor reviewed. Check the official source before you act on it.</p>}
     <p class="meta">Published by <span data-pagefind-meta="org">{e.org.short}</span>, {e.org.name}. Status is calculated when this page is built ({fmtDate(buildDate.toISOString())}); always confirm on the official site.</p>
-    <div class="actions">
-      <a class="btn" href={e.links.notification_pdf ?? e.links.official_page} rel="noopener" target="_blank">{officialLabel}</a>
-      {e.links.apply && <a class="btn secondary" href={e.links.apply} rel="noopener" target="_blank">Apply on official portal</a>}
-      {e.links.official_page && <a class="btn secondary" href={e.links.official_page} rel="noopener" target="_blank">Official page</a>}
-    </div>
-
     <div class="answer"><p>{answer}</p></div>
+    {keyFacts.length > 0 && (
+      <dl class="facts">
+        {keyFacts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    )}
 
     {e.partial && <p class="notice">Details have not been fully extracted yet. See the official notice for the full information.</p>}
 
@@ -241,6 +256,12 @@ const ld = examGraph(e);
         <p>{f.a}</p>
       </div>
     ))}
+    {related.length > 0 && (
+      <>
+        <h2>Related notices</h2>
+        <ul class="feed related">{related.map((row) => <FeedRow row={row} />)}</ul>
+      </>
+    )}
 
     <h2>Corrections</h2>
     {e.corrections.length
@@ -263,4 +284,11 @@ const ld = examGraph(e);
     <p class="meta">Review status: {e.review.status === 'approved' ? 'checked by an editor' : autoPublished ? 'auto-published after automatic checks against the source text; not yet editor reviewed' : 'checked by an automated comparison with the source text; editor review pending'}. Extraction: {e.review.extractor}.</p>
     <p class="meta"><b>Disclaimer:</b> {`SarkariDwar`} is not a government website. Information is summarised from the official notification and can change. Confirm on the official source before applying.</p>
   </article>
+  {(notice || apply) && (
+    <aside class="detail-actions" aria-label="Actions">
+      {apply && <a class="btn" href={apply} rel="noopener" target="_blank">Apply online</a>}
+      {notice && <a class={apply ? 'btn secondary' : 'btn'} href={notice} rel="noopener" target="_blank">{apply ? 'Official notification' : officialLabel}</a>}
+    </aside>
+  )}
+  </div>
 </Base>

@@ -54,7 +54,7 @@ export function jobPostingLd(e: Exam) {
 export const articleLd = (e: Exam) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: e.title_en.length > 110 ? e.title_en.slice(0, 107) + '...' : e.title_en,
+  headline: e.displayTitle.length > 110 ? e.displayTitle.slice(0, 107) + '...' : e.displayTitle,
   description: answerBlock(e),
   datePublished: e.first_published,
   dateModified: e.last_verified,
@@ -79,7 +79,7 @@ export const itemListLd = (name: string, items: { name: string; path: string }[]
 });
 
 export function examGraph(e: Exam) {
-  const crumbs = breadcrumbLd([{ name: 'Home', path: '/' }, { name: hubOf(e).label, path: `/${hubOf(e).slug}/` }, { name: e.title_en, path: `/exams/${e.id}/` }]);
+  const crumbs = breadcrumbLd([{ name: 'Home', path: '/' }, { name: hubOf(e).label, path: `/${hubOf(e).slug}/` }, { name: e.displayTitle, path: `/exams/${e.id}/` }]);
   return [jobPostingLd(e), articleLd(e), crumbs, faqLd(e)].filter(Boolean);
 }
 

@@ -202,3 +202,40 @@ Search stays Pagefind for free text; `/find/` filters use `jobs-index.json`. Hom
 - Hindi rows: DevaFit font face with size-adjust 88 percent.
 - Volume is unchanged: 118 records, 8 of 158 sources enabled. More sources need runner probes (Actions), not done in this step.
 - Run: pytest 106 passed, gate-check ok (118), build ok (167 pages), JSON-LD 0 errors (167 pages, report regenerated), contrast OK, test:filters 12 PASS, screenshots OK (docs/screens, 375/768/1280), Lighthouse mobile perf 99-100, a11y 100, BP 100, CLS 0 (SEO 63 is noindex on github.io).
+
+## UI premium redesign (Direction A)
+
+Run on branch ui-premium-2026, local build, `BUILD_DATE` unset.
+
+| Check | Command | Result |
+|---|---|---|
+| Unit tests | `python -m pytest tests -q` | 106 passed |
+| Build | `npm run build` | exit 0, 169 HTML pages in dist (170 routes per the Astro count including the sitemap index) |
+| Title tests | `npm run test:titles` | passed |
+| JSON-LD | `npm run test:jsonld` | 0 errors |
+| Contrast | `npm run test:contrast` | OK, light and dark (45 text pairs >= 4.5, 20 graphic pairs >= 3) |
+| Filters | `npm run test:filters` | all PASS |
+| Layout | `npm run screenshots` | all PASS (no horizontal scroll at 375, no text under 14px, body 17px, theme checks) |
+| Lighthouse | `npm run lighthouse` against `npm run preview` (base `/sarkaridwar/`) | table below |
+
+Lighthouse 12.8, mobile, default throttling, local preview:
+
+| Page | Perf | A11y | Best practices | LCP | CLS |
+|---|---|---|---|---|---|
+| / | 100 | 100 | 100 | 1506 ms | 0 |
+| /jobs/ | 100 | 100 | 100 | 1504 ms | 0 |
+| /find/ | 100 | 100 | 100 | 1356 ms | 0 |
+| /results/ | 100 | 100 | 100 | 1358 ms | 0 |
+| /archive/ | 100 | 100 | 100 | 1205 ms | 0 |
+| /documents/ | 100 | 100 | 100 | 1205 ms | 0 |
+| /exams/icmr-advertisement-...-f1a4db4c/ | 100 | 100 | 100 | 1205 ms | 0 |
+
+SEO scores read 63 on every page because `config/site.json` sets `noindex` before launch (is-crawlable fails by design). Live SEO scores are in section 8.
+
+Decisions that changed behaviour:
+- Archive route `/archive/` lists closed notices grouped by month; hubs exclude closed items.
+- Display titles: lists and the detail h1 use a shortened `displayTitle`; the full `Official title` stays visible under the h1. Article JSON-LD headline and the breadcrumb name use `displayTitle` so markup matches the visible h1.
+- Grouping: feed lists group by day (today, yesterday, this week, earlier); repeat updates of one notice collapse into one row.
+- Detail page: breadcrumb, answer card, key-facts list, sticky Apply / Official notification column (bottom bar under 1024px, replacing the quick-links bar), up to five related notices from the same org or dept.
+
+Known gaps: Lighthouse was run locally, not against the live URL; SEO is not scored while noindex is on.
