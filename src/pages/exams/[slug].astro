@@ -26,6 +26,19 @@ const evPdf = (p: string) => {
   return ev?.page && ev.source_url.endsWith('.pdf') ? `${ev.source_url}#page=${ev.page}` : null;
 };
 
+const LABELS: Record<string, string> = {
+  'dates.notification': 'Notification date', 'dates.apply_start': 'Applications open', 'dates.apply_end': 'Last date to apply', 'dates.exam': 'Exam date',
+  'dates.admit_card': 'Admit card date', 'dates.result': 'Result date', 'dates.receipt_last': 'Last date for hard copy', total_vacancies: 'Total vacancies',
+  'age.max': 'Maximum age', 'age.as_on': 'Age as on date', 'age.dob_from': 'Born on or after', 'age.dob_to': 'Born on or before', selection_stages: 'Selection stages',
+};
+const evLabel = (k: string) => {
+  if (LABELS[k]) return LABELS[k];
+  let m = k.match(/^posts\.(\d+)\.(\w+)$/);
+  if (m) { const p = e.posts[+m[1]]; const f: Record<string, string> = { vacancies: 'vacancies', eligibility: 'qualification', age_note: 'age' }; return `${p?.name ?? `Post ${+m[1] + 1}`}: ${f[m[2]] ?? m[2]}`; }
+  m = k.match(/^fee\.(\d+)$/); if (m) return e.fee[+m[1]] ? `Fee: ${e.fee[+m[1]].category}` : 'Application fee';
+  m = k.match(/^caveats\.(\d+)$/); if (m) return `Condition ${+m[1] + 1}`;
+  return k.replace(/[._]/g, ' ');
+};
 const D = e.dates;
 const steps: { label: string; date: string | null | undefined; key: string }[] = [
   { label: 'Notification published', date: D.notification, key: 'dates.notification' },
@@ -59,6 +72,7 @@ rows.push({ th: 'Application fee', td: e.fee.length ? e.fee.map((f) => `Rs. ${f.
 rows.push({ th: 'Age limit', td: fmtAge() || 'See posts below or the notification', key: ageKey, note: e.age.relaxation_note });
 rows.push({ th: 'Total vacancies', td: e.total_vacancies != null ? String(e.total_vacancies) : 'Not stated in the notification', key: e.total_vacancies != null ? 'total_vacancies' : null });
 const dateRows = rows.filter((r) => ['Notice number', 'Notification date', 'Applications open', 'Last date to apply', 'Exam date'].includes(r.th)).filter((r) => isJob || !/^Not stated/.test(r.td)).map((r) => (!isJob && r.key === 'dates.exam' ? { ...r, note: null } : r));
+const postAges = e.posts.map((p, i) => ({ p, i })).filter(({ p }) => !!p.age_note);
 const stagesRow = e.selection_stages.length ? e.selection_stages : null;
 const officialLabel = isJob ? 'Official notification (PDF)' : e.links.notification_pdf ? 'Official notice (PDF)' : 'Official notice page';
 const whatToDo: Record<string, string> = {
@@ -134,7 +148,9 @@ const ld = examGraph(e);
       <table class="ct t-age stack">
         <caption>Age limit</caption>
         <tbody>
-          <tr><th scope="row">Age</th><td>{fmtAge() || 'See posts below or the notification'}{ageKey && src(ageKey) && <> <a class="src" href={src(ageKey)!}>source</a></>}{e.age.relaxation_note && <div class="meta">{e.age.relaxation_note}</div>}</td></tr>
+          {(fmtAge() || postAges.length === 0) && <tr><th scope="row">Age</th><td>{fmtAge() || 'Not stated in the notification'}{ageKey && src(ageKey) && <> <a class="src" href={src(ageKey)!}>source</a></>}{e.age.relaxation_note && <div class="meta">{e.age.relaxation_note}</div>}</td></tr>}
+          {!fmtAge() && postAges.slice(0, 8).map(({ p, i }) => <tr><th scope="row">{p.name}</th><td>{p.age_note}{src(`posts.${i}.age_note`) && <> <a class="src" href={src(`posts.${i}.age_note`)!}>source</a></>}</td></tr>)}
+          {!fmtAge() && postAges.length > 8 && <tr><th scope="row">More posts</th><td>{postAges.length - 8} more posts have their own age limit. See the official notification.</td></tr>}
         </tbody>
       </table>
     )}
@@ -220,10 +236,10 @@ const ld = examGraph(e);
 
     <h2>Questions</h2>
     {questions.map((f) => (
-      <details>
-        <summary>{f.q}</summary>
+      <div class="qa">
+        <h3>{f.q}</h3>
         <p>{f.a}</p>
-      </details>
+      </div>
     ))}
 
     <h2>Corrections</h2>
@@ -232,14 +248,17 @@ const ld = examGraph(e);
       : <p>No corrections so far. See our <a href={href('/corrections/')}>corrections policy</a>.</p>}
 
     <h2 id="evidence">Evidence from the notification</h2>
-    <p class="meta">Each value above comes from these exact words in the official source.</p>
-    {Object.entries(e.evidence).map(([k, ev]) => (
-      <div id={evId(k)}>
-        <p class="meta"><b>{k}</b>{ev.page ? `, page ${ev.page}` : ', official web page'}
-          {evPdf(k) && <> (<a href={evPdf(k)!} rel="noopener">open PDF at that page</a>)</>}</p>
-        <blockquote class="ev">{ev.quote}</blockquote>
-      </div>
-    ))}
+    <details class="evidence">
+      <summary>Show the exact words from the official source ({Object.keys(e.evidence).length})</summary>
+      <p class="meta">Each value above comes from these exact words in the official source.</p>
+      {Object.entries(e.evidence).map(([k, ev]) => (
+        <div id={evId(k)}>
+          <p class="meta"><b>{evLabel(k)}</b>{ev.page ? `, page ${ev.page}` : ', official web page'}
+            {evPdf(k) && <> (<a href={evPdf(k)!} rel="noopener">open PDF at that page</a>)</>}</p>
+          <blockquote class="ev">{ev.quote}</blockquote>
+        </div>
+      ))}
+    </details>
 
     <p class="meta">Review status: {e.review.status === 'approved' ? 'checked by an editor' : autoPublished ? 'auto-published after automatic checks against the source text; not yet editor reviewed' : 'checked by an automated comparison with the source text; editor review pending'}. Extraction: {e.review.extractor}.</p>
     <p class="meta"><b>Disclaimer:</b> {`SarkariDwar`} is not a government website. Information is summarised from the official notification and can change. Confirm on the official source before applying.</p>

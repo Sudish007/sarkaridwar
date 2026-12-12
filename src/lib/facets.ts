@@ -60,7 +60,7 @@ const asItem = (e: Exam): BoxItem => ({ title: shortTitle(e.title_en), path: `/e
 const ofKind = (k: Kind) => exams.filter((e) => kindOf(e) === k);
 const moreFor = (slug: string, find: string) => landingPath(slug) ?? `/find/?${find}`;
 
-export const MIN_BOX = 4;
+export const MIN_BOX = 3;
 export function boxes(n = 15): BoxDef[] {
   const J = jobs;
   const defs: { id: string; label: string; cat: string; more: string; list: Exam[] }[] = [
@@ -80,16 +80,17 @@ export function boxes(n = 15): BoxDef[] {
     { id: 'bank', label: 'Bank Jobs', cat: 'results', more: moreFor('bank', 'dept=bank'), list: J.filter((e) => e.dept === 'bank') },
     { id: 'police', label: 'Police and Defence Jobs', cat: 'admit', more: moreFor('police', 'dept=police'), list: J.filter((e) => e.dept === 'police' || e.dept === 'defence') },
     { id: 'teaching', label: 'Teaching Jobs', cat: 'admission', more: moreFor('teaching', 'dept=teaching'), list: J.filter((e) => e.dept === 'teaching') },
+    { id: 'ssc', label: 'SSC Jobs', cat: 'key', more: moreFor('ssc', 'dept=ssc'), list: J.filter((e) => e.dept === 'ssc') },
+    { id: 'state-psc', label: 'State PSC Jobs', cat: 'scholarship', more: moreFor('state-psc', 'dept=state-psc'), list: J.filter((e) => e.dept === 'state-psc') },
+    { id: 'psu', label: 'PSU and Research Jobs', cat: 'olive', more: moreFor('psu', 'dept=psu'), list: J.filter((e) => e.dept === 'psu') },
     { id: 'state', label: 'State-wise Jobs', cat: 'docs', more: '/find/', list: J.filter((e) => !!e.state) },
+    // One box per state that has enough jobs, most jobs first.
+    ...STATES.map((s) => ({ s, list: J.filter((e) => e.state === s.name) })).filter((x) => x.list.length >= MIN_BOX).sort((a, b) => b.list.length - a.list.length).slice(0, 4)
+      .map((x, i) => ({ id: `st-${x.s.slug}`, label: `${x.s.name} Jobs`, cat: ['jobs', 'results', 'admit', 'yojana'][i % 4], more: moreFor(x.s.slug, `state=${x.s.slug}`), list: x.list })),
   ];
-  // Kind boxes (jobs, results, ...) show their own kind. Facet boxes (10th pass, Railway, State-wise ...) skip anything an
-  // earlier box already shows, so one notice appears once on the page.
-  const shown = new Set<string>();
-  const KIND_BOXES = new Set(['jobs', 'results', 'admit', 'keys', 'admission', 'syllabus', 'scholarship', 'yojana']);
+  // A notice may appear in its kind box and in a facet box (like the reference's category and qualification boxes).
   const out: BoxDef[] = defs.map((d) => {
-    const list = KIND_BOXES.has(d.id) ? d.list : d.list.filter((e) => !shown.has(e.id));
-    const picked = list.slice(0, n);
-    picked.forEach((e) => shown.add(e.id));
+    const picked = d.list.slice(0, n);
     return { id: d.id, label: d.label, cat: d.cat, more: d.more, items: picked.map(asItem) };
   });
   if (guides.length) out.push({ id: 'documents', label: 'Documents and Certificates', cat: 'docs', more: '/documents/', items: guides.slice(0, n).map((g) => ({ title: g.title_en, path: `/guides/${g.id}/`, org: 'Guide', badge: null })) });
@@ -99,7 +100,7 @@ export function boxes(n = 15): BoxDef[] {
 
 // ---- hot picks for the tile grid ----
 export type Pick = { e: Exam; cat: string };
-const TILE_CATS = ['jobs', 'results', 'admit', 'key', 'syllabus', 'admission', 'scholarship', 'yojana'];
+const TILE_CATS = ['jobs', 'results', 'admit', 'yojana', 'syllabus', 'admission', 'scholarship', 'indigo'];
 /** Newest open jobs, jobs closing within 7 days and jobs with most posts, interleaved and de-duplicated. Fills with the newest other notices. */
 export function hotPicks(n = 8): Pick[] {
   const open = jobs.filter(isOpen);

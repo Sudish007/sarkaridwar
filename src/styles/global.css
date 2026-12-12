@@ -13,12 +13,12 @@
   --cat-key: #b84e00; --cat-key-bg: #fff0de; --cat-key-ink: #7a3500;
   --cat-syllabus: #00798c; --cat-syllabus-bg: #def4f7; --cat-syllabus-ink: #00515e;
   --cat-admission: #c2276b; --cat-admission-bg: #fde7f0; --cat-admission-ink: #8a124a;
-  --cat-scholarship: #8a5f00; --cat-scholarship-bg: #fdf0cf; --cat-scholarship-ink: #5c3f00;
+  --cat-scholarship: #a62fa6; --cat-scholarship-bg: #f9e8f9; --cat-scholarship-ink: #6e1470;
   --cat-yojana: #bd2d2d; --cat-yojana-bg: #fde8e6; --cat-yojana-ink: #86191a;
   --cat-indigo: #3b4cc0; --cat-indigo-bg: #e8ebfb; --cat-indigo-ink: #232f85;
-  --cat-olive: #5f6f00; --cat-olive-bg: #f0f4d6; --cat-olive-ink: #3d4800;
+  --cat-olive: #00796b; --cat-olive-bg: #dcf5f1; --cat-olive-ink: #00463e;
   --cat-docs: #44606f; --cat-docs-bg: #e4edf1; --cat-docs-ink: #2b404c;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+  --font: "DevaFit", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
   --step-0: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
   --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --step-2: clamp(1.6rem, 1.35rem + 1.2vw, 2.2rem);
@@ -39,10 +39,10 @@
   --cat-key: #ffa04d; --cat-key-bg: #3d2410; --cat-key-ink: #ffcc9a;
   --cat-syllabus: #4cc9dc; --cat-syllabus-bg: #0f3239; --cat-syllabus-ink: #9fe6f1;
   --cat-admission: #f27aa9; --cat-admission-bg: #471a2d; --cat-admission-ink: #fbb6d0;
-  --cat-scholarship: #f0c04a; --cat-scholarship-bg: #3a2a00; --cat-scholarship-ink: #ffe19a;
+  --cat-scholarship: #e58be5; --cat-scholarship-bg: #3d1440; --cat-scholarship-ink: #f6c4f6;
   --cat-yojana: #ff8a85; --cat-yojana-bg: #4a1616; --cat-yojana-ink: #ffc4c1;
   --cat-indigo: #9aa6ff; --cat-indigo-bg: #1c2150; --cat-indigo-ink: #cfd5ff;
-  --cat-olive: #c4d44a; --cat-olive-bg: #2c3300; --cat-olive-ink: #e3ecaa;
+  --cat-olive: #4fd6c4; --cat-olive-bg: #06332d; --cat-olive-ink: #a6f0e6;
   --cat-docs: #9ec0d1; --cat-docs-bg: #1d2d36; --cat-docs-ink: #cfe2ec;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -73,6 +73,9 @@ header.site .wrap.top { display: flex; flex-wrap: wrap; align-items: center; gap
 .searchbar button { min-height: 48px; padding: 0 1.1rem; font: inherit; font-weight: 700; border: 0; border-radius: 10px; background: #ffd54a; color: #1c1b19; cursor: pointer; }
 nav.primary { background: var(--nav-bg); position: sticky; top: 0; z-index: 5; }
 nav.primary .wrap { display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: thin; }
+@media (min-width: 900px) { nav.primary .wrap { flex-wrap: wrap; overflow: visible; } }
+[hidden] { display: none !important; }
+@font-face { font-family: "DevaFit"; src: local("Noto Sans Devanagari"), local("Nirmala UI"), local("Mangal"), local("Kohinoor Devanagari"); unicode-range: U+0900-097F; size-adjust: 88%; }
 nav.primary a { flex: none; min-height: 48px; display: inline-flex; align-items: center; padding: 0 .85rem; color: var(--nav-ink); text-decoration: none; font-weight: 600; border-bottom: 4px solid transparent; }
 nav.primary a:hover { background: rgba(255,255,255,.12); }
 nav.primary a[aria-current="page"] { border-bottom-color: #ffd54a; }
@@ -136,6 +139,8 @@ th { background: var(--closed-bg); width: 34%; }
 .timeline b { display: block; }
 details { margin-bottom: .75rem; max-width: var(--measure); }
 summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.qa h3 { margin: 1rem 0 .25rem; font-size: 1.05rem; }
+.qa p { margin: 0 0 .5rem; }
 blockquote.ev { margin: .25rem 0 1rem; padding: .5rem .9rem; border-left: 4px solid var(--line); background: var(--surface); font-size: 1rem; }
 .filter { display: block; width: min(100%, 28rem); min-height: 48px; padding: 0 .9rem; margin: 0 0 1rem; font: inherit; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .empty { padding: 1.25rem; border: 1px dashed var(--line); border-radius: 10px; max-width: var(--measure); }

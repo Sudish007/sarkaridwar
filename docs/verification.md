@@ -191,3 +191,14 @@ Results after the fixes: pytest 106 passed, gate-check ok (118 records), build o
 
 ## Open-point decisions
 Search stays Pagefind for free text; `/find/` filters use `jobs-index.json`. Homepage boxes hold 15 items. WhatsApp/Telegram buttons come from `config/site.json` `channels` and stay hidden until set.
+
+## Review round 2 (ui-review.json)
+- Homepage boxes now include Police and Defence, PSU and Research, State-wise and Documents beside the kind boxes. Boxes with fewer than 3 items stay hidden: Admissions, Syllabus, Scholarships, Yojana, 10th/12th/Graduate/ITI, Railway, Bank and Teaching have no (or too few) records yet because tags are taken only from stated text and the enabled sources do not publish them. They appear automatically when data arrives. Nav links to empty kinds are hidden the same way.
+- Nav wraps at 900px and above, so nothing is clipped at 1280px.
+- /find/ 'Show more' was visible with 2 rows because a CSS display rule overrode the hidden attribute; a global [hidden] rule fixes it and filter-test asserts it.
+- /jobs/ lists all 72 job-kind notices; /find/ filters the 23 that announce a recruitment or admission. The /jobs/ header now says so.
+- Tiles and rows use shortTitle (strips 'Advertisement No. <code> -'). Tile hues: muddy olive and mustard replaced by teal-green and magenta (contrast checked).
+- Detail page: per-post age notes fill the Age table, FAQ answers are visible, evidence uses readable labels inside a collapsed details element.
+- Hindi rows: DevaFit font face with size-adjust 88 percent.
+- Volume is unchanged: 118 records, 8 of 158 sources enabled. More sources need runner probes (Actions), not done in this step.
+- Run: pytest 106 passed, gate-check ok (118), build ok (167 pages), JSON-LD 0 errors (167 pages, report regenerated), contrast OK, test:filters 12 PASS, screenshots OK (docs/screens, 375/768/1280), Lighthouse mobile perf 99-100, a11y 100, BP 100, CLS 0 (SEO 63 is noindex on github.io).

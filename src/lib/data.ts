@@ -112,6 +112,7 @@ export function shortTitle(title: string, max = 90): string {
     .replace(/\s*Home \/ Careers\.?$/i, '')
     .replace(/\s*\((?:The online application portal|Online application portal)[\s\S]*$/i, '')
     .replace(/^(?:important\s+notice|public\s+notice|press\s+release|notice)\s*[:\-\u2013]\s*/i, '')
+    .replace(/^(?:advertisement|advt\.?)\s*(?:no\.?)?\s*[A-Za-z0-9][\w\/().\-]*\s*[-\u2013:]\s+(?=\S)/i, '')
     .replace(/^regarding\s+/i, '');
   s = s.charAt(0).toUpperCase() + s.slice(1);
   if (s.length <= max) return s;

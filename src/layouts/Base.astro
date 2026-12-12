@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import AdLoader from '../components/AdLoader.astro';
-import { href, abs, SITE, LATEST_VERIFIED, fmtDate, channelUrl } from '../lib/data';
+import { exams, kindOf, href, abs, SITE, LATEST_VERIFIED, fmtDate, channelUrl } from '../lib/data';
 
 interface Props {
   title: string;
@@ -18,7 +18,10 @@ const canonical = abs(path);
 const fullTitle = path === '/' ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 const cur = Astro.url.pathname;
 const NAV = [['/', 'Home'], ['/jobs/', 'Latest Jobs'], ['/admit-cards/', 'Admit Card'], ['/results/', 'Result'], ['/answer-keys/', 'Answer Key'], ['/admissions/', 'Admission'], ['/syllabus/', 'Syllabus'], ['/scholarships/', 'Scholarship'], ['/yojana/', 'Yojana'], ['/documents/', 'Documents'], ['/find/', 'Find Jobs']];
-const nav = NAV.map(([p, label]) => ({ href: p, label, current: p === '/' ? cur === href('/') : cur.startsWith(href(p)) }));
+// Category links that would land on an empty listing stay out of the nav until the pipeline fills them.
+const OPTIONAL: Record<string, string> = { '/admissions/': 'admission', '/syllabus/': 'syllabus', '/scholarships/': 'scholarship', '/yojana/': 'yojana' };
+const nav = NAV.filter(([p]) => !OPTIONAL[p] || exams.some((e) => kindOf(e) === OPTIONAL[p]))
+  .map(([p, label]) => ({ href: p, label, current: p === '/' ? cur === href('/') : cur.startsWith(href(p)) }));
 const wa = channelUrl('whatsapp'), tg = channelUrl('telegram');
 ---
 <!doctype html>

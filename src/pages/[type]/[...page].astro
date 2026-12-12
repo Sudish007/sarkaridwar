@@ -5,7 +5,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import KindIcon from '../../components/KindIcon.astro';
 import { KINDS } from '../../lib/kinds';
 import { href, abs, TYPES, byType, closingSoon, fmtDate, statusChip, isRecruit, shortTitle } from '../../lib/data';
-import { landings, FACETS } from '../../lib/facets';
+import { landings, jobs } from '../../lib/facets';
 import { breadcrumbLd, itemListLd } from '../../lib/jsonld';
 
 export function getStaticPaths({ paginate }: any) {
@@ -31,7 +31,7 @@ const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: t.label, path }])
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / {t.label}</nav>
   <header class={`hub-head ${KINDS[t.kind].cls}`}>
     <h1><KindIcon kind={t.kind} />{title}</h1>
-    <p class="meta">{t.blurb} {total} listed.</p>
+    <p class="meta">{t.blurb} {total} listed.{isJobs && ` ${jobs.length} of them announce a recruitment and are the ones you can filter on Find jobs. The rest are schedules, corrections and candidate notices from the same boards.`}</p>
   </header>
 
   {isJobs && (

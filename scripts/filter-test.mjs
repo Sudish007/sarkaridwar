@@ -32,6 +32,7 @@ try {
   const byState = await total();
   check(byState === states[state] && byState < all, `state=${state} narrows ${all} to ${byState}`);
   check(new URL(page.url()).searchParams.get('state') === state, 'URL query has state');
+  check(byState > 30 || !(await page.isVisible('#more')), `Show more is hidden when all ${byState} rows are shown`);
 
   await page.selectOption('#f-qual', qual);
   const byQual = await total();
