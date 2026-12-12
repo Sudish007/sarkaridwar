@@ -4,15 +4,15 @@
   "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf",
   "title": "पदनाम-कनिष्ठ कैमरामैन/प्रोजक्शनिस्ट/शोध अधिकारी/फोटोग्राफर/कलाकार/मानचित्रकार/विधि सहायक/लाइनमैन/मनोवैज्ञानिक/प्रशिक्षक/पर्यटक अधिकारी के अभिलेख सन्निरीक्षा औपबंधिक श्रेष्ठता सूची",
   "kind": "job",
-  "score": 0.25,
+  "score": 0.4,
   "reasons": [
-    "score: 0.25 is below the threshold 0.60"
+    "score: 0.40 is below the threshold 0.60"
   ],
-  "attempts": 1,
+  "attempts": 2,
   "first_seen": "2026-12-11T23:40:05Z",
-  "last_attempt": "2026-12-11T23:40:05Z",
+  "last_attempt": "2026-12-12T02:29:32Z",
   "page_sha256": "de3d6959ba92574368bd6edf12dc92be3b17071813983fe9f2e675eec6d3d171",
   "transient": false,
   "abandoned": false,
-  "extractor_version": 3
+  "extractor_version": 4
 }
