@@ -25,6 +25,10 @@ eq('capitalised first letter', displayTitle(`regarding ${T.toLowerCase()}`), T.t
 eq('no boilerplate unchanged', displayTitle(T), T);
 eq('whitespace collapsed', displayTitle(`  Junior   Engineer \n posts  in Railways `), 'Junior Engineer posts in Railways');
 eq('short remainder keeps cleaned original', displayTitle('Recruitment to the posts of Director Home / Careers'), 'Recruitment to the posts of Director');
+eq('ALL-CAPS to sentence case, acronyms kept', displayTitle('NOTICE TO THE CANDIDATES FOR PROVISIONAL PHYSICAL MEASUREMENT TEST (PMT) FOR THE POST OF FOREST GUARD'), 'Notice to the candidates for provisional physical measurement test (PMT) for the post of forest guard');
+eq('mixed case untouched', displayTitle('Junior Engineer posts in SSC and Railways'), 'Junior Engineer posts in SSC and Railways');
+eq('Results: lead-in stripped', displayTitle('Results: Written Examination Results for Shortlisting of Candidates'), 'Written Examination Results for Shortlisting of Candidates');
+eq('trailing full stop trimmed', displayTitle('Written Examination for Junior Engineer posts.'), 'Written Examination for Junior Engineer posts');
 const hi = '\u0938\u0939\u093e\u092f\u0915 \u0905\u0927\u093f\u0915\u093e\u0930\u0940 \u092d\u0930\u094d\u0924\u0940 \u0905\u0927\u093f\u0938\u0942\u091a\u0928\u093e 2026';
 eq('Hindi-only unchanged', displayTitle(hi), hi);
 

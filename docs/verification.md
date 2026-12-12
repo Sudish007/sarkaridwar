@@ -1,16 +1,18 @@
 # Verification: v1 build, iteration 1
 
+> Note: sections 1 to 3 describe the first build. The premium UI redesign (branch ui-premium-2026) replaced Box, Tile, Badge and ExamList with FeedList, FeedRow, Strip, TabStrip and Rail, and the site now builds 170 pages (169 plus /archive/). The latest figures are in the redesign sections and docs/evidence/.
+
 Run on 10 to 11 December 2026 (IST) on the build machine (Windows, Node 24.16, Python 3.13 in `.venv-py`, Chrome stable). Nothing was pushed or deployed. Raw outputs are in `docs/evidence/`.
 
 ## 1. What was built
 
 | Area | Where | Notes |
 |---|---|---|
-| Home | `src/pages/index.astro` | "Closing soon" strip, latest feed (20), type chips, qualification/org chips (shown only once a collection has 3 or more records) |
+| Home | `src/pages/index.astro` | Hero, strips (3 or more items), day-grouped feed (`FeedList`, `FeedRow`) with tabs (`TabStrip`) and a side `Rail`. Empty parts are omitted |
 | Category hubs | `src/pages/[type]/index.astro` | `/jobs/`, `/admit-cards/`, `/results/`, `/answer-keys/`, `/syllabus/`, `/admissions/`. Empty hubs say so plainly and are `noindex` |
 | Collections | `src/pages/org/[org].astro`, `src/pages/qualification/[tag].astro` | Built only with 3 or more records (design rule); `/org/upsc/` exists now |
 | Detail template | `src/pages/exams/[slug].astro` | H1, status chip, "Last verified" date, official PDF / apply / official page buttons, answer block, timeline, key facts table, posts and vacancies, who can apply, conditions quoted from the notice, official links, FAQ, corrections, evidence quotes with PDF page links, disclaimer |
-| Search and filter | `src/pages/search.astro` (Pagefind static index), `src/components/ExamList.astro` (client filter on lists, hidden without JS) | |
+| Search and filter | `src/pages/search.astro` (Pagefind static index), `src/pages/find/index.astro` (client filters on `jobs-index.json`) and the "Load more" control in `src/components/FeedList.astro` (hidden rows stay in the HTML, noscript link to `/jobs/`) | |
 | Machine files | `sitemap.xml` (index), `sitemap-pages.xml`, `sitemap-exams.xml`, `news-sitemap.xml` (last 2 days only), `robots.txt`, `llms.txt`, `feed/{type}.xml` | All generated from the same JSON |
 | JSON-LD | `src/lib/jsonld.ts` | Organization, WebSite + SearchAction, BreadcrumbList, ItemList, Article, FAQPage, JobPosting (only while the apply window is open and an apply link exists) |
 | Ads | `src/components/AdSlot.astro`, `AdLoader.astro` | `config/site.json` has `ads.enabled: false`, so slots render nothing and no ad script loads. Slot positions: after timeline, mid-content, hub-mid, home-mid |

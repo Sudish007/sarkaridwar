@@ -16,7 +16,24 @@ const RULES: RegExp[] = [
   /^notice\s+for\s+(?=\S)/i,
   /^regarding\s+(?=\S)/i,
   /\s*[-\u2013,]?\s*\(?\bReg\.?\)?\s*$/i,
+  /^results?\s*:\s*(?=\S)/i,
+  /(?<=\w{3})\.\s*$/,
 ];
+
+// Acronyms kept upper-case when an ALL-CAPS title is converted to sentence case.
+const ACRONYMS = new Set(['PET','PMT','PST','SSC','UPSC','CBT','CEE','NTA','RRB','RRC','IBPS','SBI','UGC','NET','CTET','TET','DV','DME','GD','JE','SI','ASI','AE','AEE','ICMR','DRDO','ISRO','AIIMS','BPSC','UPPSC','MPSC','HSSC','RSMSSB','OSSC','TNPSC','KPSC','APPSC','TSPSC','PSC','NHM','NHAI','BSF','CRPF','CISF','ITBP','SSB','NDA','CDS','AFCAT','CAPF','LDC','UDC','MTS','CHSL','CGL','II','III','IV','VI','VII','VIII','IX','XI','XII']);
+
+function sentenceCase(s: string): string {
+  const letters = s.replace(/[^A-Za-z]/g, '');
+  if (letters.length < 12) return s;
+  const upper = letters.replace(/[^A-Z]/g, '').length;
+  if (upper / letters.length < 0.7) return s;
+  return s.toLowerCase().replace(/\(?[a-z][a-z.]*\)?/g, (w) => {
+    const core = w.replace(/[()]/g, '');
+    if (ACRONYMS.has(core.toUpperCase()) || (w.startsWith('(') && w.endsWith(')') && core.length <= 5 && !core.includes('.'))) return w.toUpperCase();
+    return w;
+  });
+}
 
 export function displayTitle(raw: string, _ctx?: { org?: string; year?: number | null }): string {
   const cleaned = raw.replace(/\s+/g, ' ').trim();
@@ -26,6 +43,7 @@ export function displayTitle(raw: string, _ctx?: { org?: string; year?: number |
     for (const r of RULES) s = s.replace(r, '').trim();
     if (s === before) break;
   }
+  s = sentenceCase(s);
   const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   if (s.length < 12) {
     // Too little left: keep the original, only dropping the crumb and portal text.
