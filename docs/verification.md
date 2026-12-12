@@ -241,3 +241,21 @@ Decisions that changed behaviour:
 - Detail page: breadcrumb, answer card, key-facts list, sticky Apply / Official notification column (bottom bar under 1024px, replacing the quick-links bar), up to five related notices from the same org or dept.
 
 Known gaps: Lighthouse was run locally, not against the live URL; SEO is not scored while noindex is on.
+
+## Live verification of the premium UI (GitHub Pages)
+Deployed from main at `37ad61e` (deploy run 48983070364, success). URL: https://sudish007.github.io/sarkaridwar/. Checked with Playwright (Chrome headless) against the live site.
+
+Pages: home `/`, listing `/jobs/`, find `/find/`, detail `/exams/<richest record>/` (Combined Defence Services Examination (I), 2027).
+Viewports: 375, 768, 1280, 1440 wide.
+
+| Check | Result |
+|---|---|
+| HTTP status of the 4 pages at each width | 200 in all 16 runs |
+| New UI live (feed rows with `row-title`, `pill` status chips, strips) | yes on home |
+| Visible empty boxes (section, aside, list, details, table, chip with no text) | 0 in all 16 runs |
+| Chips or text reading "(0)" | 0 in all 16 runs |
+| Closed posts in the home "Latest" strip (each linked page checked for a Closed chip) | 0 of 4 |
+| Horizontal scroll overflow | none |
+| Page errors in the console | 0 |
+
+Result: 16 of 16 page and width runs passed.
