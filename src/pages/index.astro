@@ -4,11 +4,12 @@ import AdSlot from '../components/AdSlot.astro';
 import Box from '../components/Box.astro';
 import Tile from '../components/Tile.astro';
 import { href, exams } from '../lib/data';
-import { boxes, hotPicks } from '../lib/facets';
+import { boxes, hotPicks, browseChips } from '../lib/facets';
 import { organizationLd, websiteLd, itemListLd } from '../lib/jsonld';
 
 const picks = hotPicks(8);
 const all = boxes(15);
+const chips = browseChips();
 const ld = [organizationLd(), websiteLd(), itemListLd('Hot notifications', picks.map((p) => ({ name: p.e.title_en, path: `/exams/${p.e.id}/` })))];
 ---
 <Base title="Government job notifications" description="Government job, result, admit card and answer key notices checked against the official notice, each with a last-verified date and a link to the source." path="/" jsonld={ld}>
@@ -25,6 +26,10 @@ const ld = [organizationLd(), websiteLd(), itemListLd('Hot notifications', picks
       </ul>
     </section>
   )}
+
+  <nav aria-labelledby="browse"><h2 class="sec-title" id="browse">Browse by qualification, department or type</h2>
+    <ul class="chips">{chips.map((c) => <li><a href={href(c.path)}>{c.label} ({c.count})</a></li>)}</ul>
+  </nav>
 
   {all.length === 0 && <p class="empty">No notifications are published yet.</p>}
   <div class="boxes">

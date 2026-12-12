@@ -130,7 +130,29 @@ export const isRecruit = (e: Exam): boolean => {
 };
 export const examBySlug = (id: string) => exams.find((e) => e.id === id);
 /** Records of the kind a hub slug stands for. Unknown slugs give an empty list. */
-export const byType = (slug: string) => { const k = KIND_BY_SLUG[slug]; return k ? exams.filter((e) => kindOf(e) === k) : []; };
+export const byType = (slug: string) => { const k = KIND_BY_SLUG[slug]; return k ? dedupe(exams.filter((e) => kindOf(e) === k)) : []; };
+/** Keeps the first record for each short title and organisation (listings only; every record keeps its own page). */
+export function dedupe(list: Exam[]): Exam[] {
+  const seen = new Set<string>();
+  return list.filter((e) => { const key = shortTitle(e.title_en, 200).toLowerCase() + '|' + e.org.short.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; });
+}
+/** True when most letters are Devanagari (Hindi-only title). */
+export const isHindi = (s: string): boolean => { const dev = (s.match(/[\u0900-\u097f]/g) ?? []).length; const lat = (s.match(/[A-Za-z]/g) ?? []).length; return dev > lat; };
+/** Open and closing-soon first, undated next, closed last. Stable. */
+export function openFirst(list: Exam[]): Exam[] {
+  const rank = (e: Exam) => { const n = e.dates.apply_end && (kindOf(e) === 'job' || kindOf(e) === 'admission') ? daysUntil(e.dates.apply_end) : null; return n === null ? 1 : n < 0 ? 2 : 0; };
+  return list.map((e, i) => ({ e, i })).sort((a, b) => rank(a.e) - rank(b.e) || a.i - b.i).map((x) => x.e);
+}
+/** Label for lists: a record filed as a job that is really a schedule, admit card or result notice shows what it is. */
+export function displayKind(e: Exam): { kind: Kind; label: string } {
+  const k = kindOf(e);
+  if (k !== 'job' || isRecruit(e)) return { kind: k, label: '' };
+  const t = e.title_en;
+  if (/admit|e-?admit|city of exam|call letter/i.test(t)) return { kind: 'admit-card', label: '' };
+  if (/answer key/i.test(t)) return { kind: 'answer-key', label: '' };
+  if (/result|shortlist|merit list|\bPET\b|\bPST\b|\bDET\b|document verification/i.test(t)) return { kind: 'result', label: 'Update' };
+  return { kind: 'job', label: 'Notice' };
+}
 
 export function closingSoon(limit = 5): Exam[] {
   return exams.filter(isOpen).sort((a, b) => a.dates.apply_end!.localeCompare(b.dates.apply_end!)).slice(0, limit);

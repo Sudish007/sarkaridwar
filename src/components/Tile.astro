@@ -9,6 +9,6 @@ const k = kindOf(e);
   <b>{shortTitle(e.title_en)}</b>
   <small>
     {e.total_vacancies != null ? `${e.total_vacancies} posts` : KINDS[k].singular}
-    {e.dates.apply_end ? ` · Last date ${fmtDate(e.dates.apply_end)}` : ` · ${e.org.short}`}
+    {e.dates.apply_end ? ` · Last date ${fmtDate(e.dates.apply_end)}` : ` · ${e.org.short} · Verified ${fmtDate(e.last_verified)}`}
   </small>
 </a>

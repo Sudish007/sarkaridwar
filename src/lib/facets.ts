@@ -1,5 +1,5 @@
-﻿// Facets (qualification, department, state), homepage boxes, hot picks and badges. All derived from data/exams and data/guides.
-import { exams, guides, kindOf, isOpen, isRecruit, shortTitle, daysUntil, buildDate, DAY, closingSoon, type Exam, type Kind } from './data';
+// Facets (qualification, department, state), homepage boxes, hot picks and badges. All derived from data/exams and data/guides.
+import { exams, guides, kindOf, isOpen, isRecruit, shortTitle, daysUntil, buildDate, DAY, closingSoon, openFirst, dedupe, isHindi, type Exam, type Kind } from './data';
 
 export const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -57,12 +57,12 @@ export function badge(e: Exam): BadgeInfo | null {
 export type BoxItem = { title: string; path: string; org: string; badge: BadgeInfo | null };
 export type BoxDef = { id: string; label: string; cat: string; more: string; items: BoxItem[] };
 const asItem = (e: Exam): BoxItem => ({ title: shortTitle(e.title_en), path: `/exams/${e.id}/`, org: e.org.short, badge: badge(e) });
-const ofKind = (k: Kind) => exams.filter((e) => kindOf(e) === k);
+const ofKind = (k: Kind) => dedupe(exams.filter((e) => kindOf(e) === k && !isHindi(e.title_en)));
 const moreFor = (slug: string, find: string) => landingPath(slug) ?? `/find/?${find}`;
 
 export const MIN_BOX = 3;
 export function boxes(n = 15): BoxDef[] {
-  const J = jobs;
+  const J = dedupe(openFirst(jobs.filter((e) => !isHindi(e.title_en))));
   const defs: { id: string; label: string; cat: string; more: string; list: Exam[] }[] = [
     { id: 'jobs', label: 'Latest Jobs', cat: 'jobs', more: '/jobs/', list: J },
     { id: 'results', label: 'Results', cat: 'results', more: '/results/', list: ofKind('result') },
@@ -95,7 +95,8 @@ export function boxes(n = 15): BoxDef[] {
   });
   if (guides.length) out.push({ id: 'documents', label: 'Documents and Certificates', cat: 'docs', more: '/documents/', items: guides.slice(0, n).map((g) => ({ title: g.title_en, path: `/guides/${g.id}/`, org: 'Guide', badge: null })) });
   // A box with fewer than MIN_BOX items would leave an empty column, so it stays hidden until the pipeline fills it.
-  return out.filter((b) => b.items.length >= MIN_BOX);
+  const KEEP_EMPTY = new Set(['admission', 'syllabus', 'scholarship', 'yojana']);
+  return out.filter((b) => b.items.length >= MIN_BOX || KEEP_EMPTY.has(b.id));
 }
 
 // ---- hot picks for the tile grid ----
@@ -103,7 +104,7 @@ export type Pick = { e: Exam; cat: string };
 const TILE_CATS = ['jobs', 'results', 'admit', 'yojana', 'syllabus', 'admission', 'scholarship', 'indigo'];
 /** Newest open jobs, jobs closing within 7 days and jobs with most posts, interleaved and de-duplicated. Fills with the newest other notices. */
 export function hotPicks(n = 8): Pick[] {
-  const open = jobs.filter(isOpen);
+  const open = jobs.filter((e) => isOpen(e) && !isHindi(e.title_en));
   const lists = [
     open,
     closingSoon(50).filter((e) => daysUntil(e.dates.apply_end!) <= 7),
@@ -114,7 +115,18 @@ export function hotPicks(n = 8): Pick[] {
     for (const l of lists) { const e = l[Math.floor(i / 1)] ; if (e && !seen.has(e.id) && picked.length < n) { seen.add(e.id); picked.push(e); } }
     if (lists.every((l) => i >= l.length)) break;
   }
-  const rest = [...jobs, ...exams].filter((e) => !seen.has(e.id) && kindOf(e) !== 'syllabus');
+  const rest = openFirst([...jobs, ...exams].filter((e) => !seen.has(e.id) && kindOf(e) !== 'syllabus' && !isHindi(e.title_en) && (e.total_vacancies != null || !!e.dates.apply_end)));
   for (const e of rest) { if (picked.length >= n) break; if (!seen.has(e.id)) { seen.add(e.id); picked.push(e); } }
   return picked.map((e, i) => ({ e, cat: TILE_CATS[i % TILE_CATS.length] }));
+}
+
+// ---- browse chips (always shown, link to landing pages or the filter page with a count) ----
+export type Chip = { label: string; path: string; count: number };
+export function browseChips(): Chip[] {
+  const f = findable;
+  const q = QUALS.map((x) => ({ label: x.label, path: moreFor(x.slug, `qual=`), count: f.filter((e) => qualsOf(e).includes(x.key)).length }));
+  const d = DEPTS.map((x) => ({ label: x.label, path: moreFor(x.key, `dept=`), count: f.filter((e) => e.dept === x.key).length }));
+  const k = ([['Admissions', '/admissions/', 'admission'], ['Syllabus', '/syllabus/', 'syllabus'], ['Scholarships', '/scholarships/', 'scholarship'], ['Yojana', '/yojana/', 'yojana']] as const)
+    .map(([label, path, kind]) => ({ label, path, count: exams.filter((e) => kindOf(e) === kind).length }));
+  return [...q, ...d, ...k];
 }

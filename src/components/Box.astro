@@ -6,6 +6,8 @@ const { box } = Astro.props;
 ---
 <section class={`box cat-${box.cat}`} aria-labelledby={`box-${box.id}`}>
   <h2 id={`box-${box.id}`}>{box.label}</h2>
+  {box.items.length === 0 && <p class="box-empty">None published yet. Entries appear here when a notice passes our checks.</p>}
+  
   <ul>
     {box.items.map((it) => (
       <li>

@@ -194,7 +194,7 @@ const ld = examGraph(e);
           </tbody>
         </table>
 
-        <h2>Who can apply</h2>
+        {e.posts.some((p) => p.eligibility || p.age_note) && <><h2>Who can apply</h2>
         <p class="meta">Copied from the notification. Read the full eligibility conditions in the official PDF before applying.</p>
         {e.posts.map((p, i) => (p.eligibility || p.age_note) && (
           <details open={e.posts.length <= 2}>
@@ -202,7 +202,7 @@ const ld = examGraph(e);
             {p.eligibility && <p><b>Qualification:</b> {p.eligibility} {src(`posts.${i}.eligibility`) && <a class="src" href={src(`posts.${i}.eligibility`)!}>source</a>}</p>}
             {p.age_note && <p><b>Age:</b> {p.age_note} {src(`posts.${i}.age_note`) && <a class="src" href={src(`posts.${i}.age_note`)!}>source</a>}</p>}
           </details>
-        ))}
+        ))}</>}
       </>
     )}
 

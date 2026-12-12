@@ -191,7 +191,7 @@ article.cat h2 { border-left: 6px solid var(--c); padding-left: .6rem; }
 .tiles li { display: block; min-width: 0; }
 .tile b, .tile small { overflow-wrap: anywhere; }
 /* Category boxes */
-.boxes { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 1.5rem; }
+.boxes { display: grid; align-items: start; gap: 1rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 1.5rem; }
 @media (min-width: 640px) { .boxes { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .boxes { grid-template-columns: repeat(3, 1fr); } }
 .box { background: var(--surface); border: 2px solid var(--c); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
@@ -250,3 +250,6 @@ table.ct tr:nth-child(even) td { background: color-mix(in srgb, var(--c-bg) 35%,
 .guide-list a:hover { text-decoration: underline; }
 
 table.ct.stack caption { display: block; width: 100%; }
+
+.box-empty { margin: 0; padding: .7rem .9rem; color: var(--muted); font-size: .9375rem; }
+.box ul { flex: 0 1 auto; }
