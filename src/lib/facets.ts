@@ -1,5 +1,6 @@
 // Facets (qualification, department, state), homepage boxes, hot picks and badges. All derived from data/exams and data/guides.
-import { exams, guides, kindOf, isOpen, isRecruit, shortTitle, daysUntil, buildDate, DAY, closingSoon, openFirst, dedupe, isHindi, type Exam, type Kind } from './data';
+import { exams, guides, kindOf, isOpen, isClosed, isRecruit, shortTitle, daysUntil, buildDate, istDay, DAY, TYPES, closingSoon, openFirst, dedupe, isHindi, type Exam, type Kind } from './data';
+import { titleKey } from './title';
 
 export const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
@@ -130,3 +131,66 @@ export function browseChips(): Chip[] {
     .map(([label, path, kind]) => ({ label, path, count: exams.filter((e) => kindOf(e) === kind).length }));
   return [...q, ...d, ...k];
 }
+// ---- feed view-model (home page and hubs) ----
+/** A home-page section with fewer items than this is hidden. */
+export const MIN_SECTION = 3;
+
+export type StatusInfo = { cls: 'new' | 'soon' | 'today' | 'closed' | 'open' | 'none'; text: string };
+export function status(e: Exam): StatusInfo {
+  const b = badge(e);
+  if (b) return b;
+  const k = kindOf(e), end = e.dates.apply_end;
+  if (end && (k === 'job' || k === 'admission') && daysUntil(end) > 7) return { cls: 'open', text: 'Open' };
+  return { cls: 'none', text: '' };
+}
+
+export type FeedRow = { e: Exam; updates: number; others: Exam[]; updatesText: string };
+/** Newest first; near-duplicates (same organisation, kind and normalised title) collapse into the newest record. */
+export function feedRows(list: Exam[]): FeedRow[] {
+  const sorted = [...list].sort((a, b) => b.first_published.localeCompare(a.first_published) || a.id.localeCompare(b.id));
+  const rows = new Map<string, FeedRow>();
+  for (const e of sorted) {
+    const key = [e.org.short.toLowerCase(), kindOf(e), titleKey(e.title_en, e.org.short)].join('|');
+    const row = rows.get(key);
+    if (row) { row.others.push(e); row.updates++; row.updatesText = `${row.updates} updates`; }
+    else rows.set(key, { e, updates: 1, others: [], updatesText: '' });
+  }
+  return [...rows.values()];
+}
+
+export type DayGroup = { key: 'today' | 'yesterday' | 'week' | 'earlier'; label: string; rows: FeedRow[] };
+/** Groups rows (already newest first) by IST calendar day: Today, Yesterday, This week (previous 2 to 6 days), Earlier. Empty groups are dropped. */
+export function groupByDay(rows: FeedRow[]): DayGroup[] {
+  const today = istDay(buildDate);
+  const groups: DayGroup[] = [
+    { key: 'today', label: 'Today', rows: [] }, { key: 'yesterday', label: 'Yesterday', rows: [] },
+    { key: 'week', label: 'This week', rows: [] }, { key: 'earlier', label: 'Earlier', rows: [] },
+  ];
+  for (const r of rows) {
+    const n = Math.round((today - istDay(new Date(r.e.first_published))) / DAY);
+    groups[n <= 0 ? 0 : n === 1 ? 1 : n < 7 ? 2 : 3].rows.push(r);
+  }
+  return groups.filter((g) => g.rows.length);
+}
+
+export const latestRows = (): FeedRow[] => feedRows(exams.filter((e) => !isClosed(e) && !isHindi(e.title_en)));
+export const archiveRows = (): FeedRow[] => feedRows(exams.filter(isClosed));
+
+export type Tab = { key: string; label: string; count: number; path: string };
+/** All plus only the types that have at least one current row. */
+export function tabs(): Tab[] {
+  const rows = latestRows();
+  const out: Tab[] = [{ key: 'all', label: 'All', count: rows.length, path: '/' }];
+  for (const t of TYPES) {
+    const count = rows.filter((r) => kindOf(r.e) === t.kind).length;
+    if (count >= 1) out.push({ key: t.slug, label: t.label, count, path: `/${t.slug}/` });
+  }
+  return out;
+}
+
+/** Open jobs and admissions that close soonest. Empty when none qualify. */
+export const closingSoonStrip = (n = 3): Exam[] => closingSoon(200).filter((e) => !isHindi(e.title_en)).slice(0, n);
+/** Newest current notices, one per near-duplicate group. Empty when none qualify. */
+export const latestStrip = (n = 4): Exam[] => latestRows().slice(0, n).map((r) => r.e);
+/** Browse chips with at least one record. Paths already point to a landing page where one exists. */
+export const railChips = (): Chip[] => browseChips().filter((c) => c.count >= 1);

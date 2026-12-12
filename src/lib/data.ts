@@ -1,4 +1,5 @@
 import site from '../../config/site.json';
+import { displayTitle as cleanTitle, titleKey } from './title';
 
 export interface Evidence { quote: string; page?: number | null; source_url: string }
 export type Kind = 'job' | 'result' | 'admit-card' | 'answer-key' | 'syllabus' | 'admission' | 'scholarship' | 'yojana';
@@ -77,7 +78,7 @@ export const buildDate: Date = process.env.BUILD_DATE ? new Date(process.env.BUI
 
 export const DAY = 86400000;
 /** Calendar day in India (IST) as a UTC-midnight timestamp, for day differences. */
-function istDay(d: Date): number {
+export function istDay(d: Date): number {
   const ist = new Date(d.getTime() + 5.5 * 3600000);
   return Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate());
 }
@@ -100,25 +101,16 @@ export function statusChip(e: Exam): Chip {
   if (e.dates.notification) return { kind: 'released', text: 'Released' };
   return { kind: 'unknown', text: 'Details pending' };
 }
+/** A job or admission whose apply window has ended. */
+export const isClosed = (e: Exam) => !!e.dates.apply_end && (kindOf(e) === 'job' || kindOf(e) === 'admission') && daysUntil(e.dates.apply_end) < 0;
 export const isOpen = (e: Exam) => !!e.dates.apply_end && daysUntil(e.dates.apply_end) >= 0 && (kindOf(e) === 'job' || kindOf(e) === 'admission');
 
 export const exams: Exam[] = Object.entries(raw)
-  .map(([f, e]) => { check(e, f); return e; })
+  .map(([f, e]) => { check(e, f); e.officialTitle = e.title_en; e.displayTitle = cleanTitle(e.title_en); return e; })
   .sort((a, b) => b.first_published.localeCompare(a.first_published) || a.id.localeCompare(b.id));
 
-/** Short display title: drops "Important Notice:" style lead-ins, "Home / Careers" crumbs and trailing portal text, then caps the length at a word boundary. */
-export function shortTitle(title: string, max = 90): string {
-  let s = title.replace(/\s+/g, ' ').trim()
-    .replace(/\s*Home \/ Careers\.?$/i, '')
-    .replace(/\s*\((?:The online application portal|Online application portal)[\s\S]*$/i, '')
-    .replace(/^(?:important\s+notice|public\s+notice|press\s+release|notice)\s*[:\-\u2013]\s*/i, '')
-    .replace(/^(?:advertisement|advt\.?)\s*(?:no\.?)?\s*[A-Za-z0-9][\w\/().\-]*\s*[-\u2013:]\s+(?=\S)/i, '')
-    .replace(/^regarding\s+/i, '');
-  s = s.charAt(0).toUpperCase() + s.slice(1);
-  if (s.length <= max) return s;
-  const cut = s.slice(0, max - 1);
-  return cut.slice(0, Math.max(cut.lastIndexOf(' '), 40)).replace(/[\s,;:(\-\u2013&]+$/, '') + '\u2026';
-}
+/** Display title for lists. Delegates to the title normaliser; max is ignored (titles are never truncated) and kept so existing callers compile. */
+export function shortTitle(title: string, _max?: number): string { return cleanTitle(title); }
 const NOT_RECRUIT = /press release|correction|important notice|information (?:for|regarding)|e-?mail|\u0938\u0902\u0935\u093e\u0926|\u0938\u0942\u091a\u0940|\u0905\u092d\u094d\u092f\u0930\u094d\u0925\u0928|re-?schedul|corrigendum|addendum|extension of|schedule of|tentative schedule|scribe|self-slot|slot selection|city of exam|physical (?:efficiency|standard|screening)|driving efficiency|document verification|invalid application|absentee|notice to the candidates|written examination|e-?admit|\bPST\b|\bPET\b|\bDET\b|answer key|\u0909\u0924\u094d\u0924\u0930|\u0924\u093f\u0925\u093f|\u0914\u092a\u092c\u0902\u0927\u093f\u0915|\u0938\u0902\u0936\u094b\u0927\u0928|\u092a\u0930\u093f\u0923\u093e\u092e/i;
 const IS_RECRUIT = /recruitment|vacanc|advt|advertisement|apply|application|engagement|apprentice|selection of|walk-?in|invit|posts? of|\bphase\b|selection posts|combined .*examination|examination,? 20\d\d|\u0935\u093f\u091c\u094d\u091e\u093e\u092a\u0928|\u0930\u093f\u0915\u094d\u0924/i;
 /** A job record that announces a recruitment, as opposed to a schedule, extension, shortlist or candidate-level notice filed under jobs. */
@@ -134,7 +126,7 @@ export const byType = (slug: string) => { const k = KIND_BY_SLUG[slug]; return k
 /** Keeps the first record for each short title and organisation (listings only; every record keeps its own page). */
 export function dedupe(list: Exam[]): Exam[] {
   const seen = new Set<string>();
-  return list.filter((e) => { const key = shortTitle(e.title_en, 200).toLowerCase() + '|' + e.org.short.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; });
+  return list.filter((e) => { const key = titleKey(e.title_en, e.org.short) + '|' + e.org.short.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; });
 }
 /** True when most letters are Devanagari (Hindi-only title). */
 export const isHindi = (s: string): boolean => { const dev = (s.match(/[\u0900-\u097f]/g) ?? []).length; const lat = (s.match(/[A-Za-z]/g) ?? []).length; return dev > lat; };
