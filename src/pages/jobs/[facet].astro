@@ -1,9 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ExamList from '../../components/ExamList.astro';
+import FeedList from '../../components/FeedList.astro';
 import KindIcon from '../../components/KindIcon.astro';
 import { href, fmtDate, isOpen } from '../../lib/data';
-import { landings } from '../../lib/facets';
+import { landings, feedRows } from '../../lib/facets';
 import { breadcrumbLd, itemListLd } from '../../lib/jsonld';
 
 export function getStaticPaths() {
@@ -18,14 +18,14 @@ const answer = open.length
   : `${list.length} notifications are listed for ${l.label}. None is open for applications on the date this page was built; the newest was published ${fmtDate(list[0].first_published)}.`;
 const description = `${l.title}: ${answer}`.slice(0, 300);
 const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Jobs', path: '/jobs/' }, { name: l.label, path }]),
-  itemListLd(l.title, list.map((e: any) => ({ name: e.title_en, path: `/exams/${e.id}/` })))];
+  itemListLd(l.title, list.map((e: any) => ({ name: e.displayTitle, path: `/exams/${e.id}/` })))];
 ---
 <Base title={l.title} description={description} path={path} jsonld={ld}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href('/jobs/')}>Jobs</a> / {l.label}</nav>
-  <header class="hub-head cat-jobs">
+  <header class="page-head k-job">
     <h1><KindIcon kind="job" />{l.title}</h1>
     <p class="meta">{answer}</p>
   </header>
   <p><a class="btn" href={href(`/find/?${l.find}`)}>Refine this filter on Find Jobs</a></p>
-  <ExamList items={list} filterable />
+  <FeedList rows={feedRows(list)} filterable />
 </Base>

@@ -18,21 +18,18 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const cats = ['jobs', 'results', 'admit', 'key', 'syllabus', 'admission', 'scholarship', 'yojana', 'indigo', 'olive', 'docs'];
+const cats = ['job', 'result', 'admit', 'key', 'admission', 'other'];
 const text = [ // [foreground, background]
-  ['ink', 'paper'], ['ink', 'surface'], ['muted', 'paper'], ['muted', 'surface'], ['muted', 'closed-bg'], ['ink', 'closed-bg'],
-  ['accent', 'paper'], ['accent', 'surface'], ['accent-ink', 'accent'],
-  ['verified', 'verified-bg'], ['verified', 'ok-bg'], ['warn', 'warn-bg'], ['ink', 'warn-bg'], ['closed', 'closed-bg'],
-  ['ink', 'hero-bg'], ['ink', 'hero-bg2'], ['danger', 'danger-bg'], ['banner-ink', 'banner-bg'], ['nav-ink', 'nav-bg'], ['wa-ink', 'wa-bg'],
-  ['muted', 'cat-docs-bg'],
-  ...cats.flatMap((c) => [['on-cat', `cat-${c}`], ['ink', `cat-${c}-bg`], [`cat-${c}-ink`, `cat-${c}-bg`], [`cat-${c}-ink`, 'paper'], [`cat-${c}-ink`, 'surface']]),
+  ['ink', 'paper'], ['ink', 'surface'], ['muted', 'paper'], ['muted', 'surface'], ['muted', 'off-bg'], ['ink', 'off-bg'],
+  ['accent', 'paper'], ['accent', 'surface'], ['accent', 'accent-tint'], ['accent-ink', 'accent'], ['ink', 'accent-tint'],
+  ['ok', 'ok-bg'], ['warn', 'warn-bg'], ['off', 'off-bg'], ['ink', 'warn-bg'], ['danger', 'danger-bg'],
+  ['ok', 'paper'], ['ok', 'surface'], ['danger', 'surface'], ['warn', 'surface'], ['off', 'surface'],
+  ...cats.flatMap((c) => [['ink', `k-${c}-bg`], [`k-${c}-ink`, `k-${c}-bg`], [`k-${c}-ink`, 'paper'], [`k-${c}-ink`, 'surface']]),
 ];
-const graphic = [ // accent used for borders and icons
-  ['focus', 'paper'], // hero-line is a decorative border, not required to meet 3:1
-  ...cats.flatMap((c) => [[`cat-${c}`, 'paper'], [`cat-${c}`, 'surface'], [`cat-${c}`, `cat-${c}-bg`]]),
-];
-// Six categories must be distinct.
-let failed = 0;
+const graphic = [ // dots, rules and focus rings
+  ['focus', 'paper'], ['focus', 'surface'],
+  ...cats.flatMap((c) => [[`k-${c}`, 'paper'], [`k-${c}`, 'surface'], [`k-${c}`, `k-${c}-bg`]]),
+];let failed = 0;
 for (const [name, t] of [['light', light], ['dark', dark]]) {
   for (const [list, min] of [[text, 4.5], [graphic, 3]]) {
     for (const [fg, bg] of list) {
@@ -41,8 +38,8 @@ for (const [name, t] of [['light', light], ['dark', dark]]) {
       if (r < min) { console.log(`FAIL ${name}: ${fg} ${t[fg]} on ${bg} ${t[bg]} = ${r.toFixed(2)} (need ${min})`); failed++; }
     }
   }
-  const accents = cats.map((c) => t[`cat-${c}`]);
-  if (new Set(accents).size !== cats.length) { console.log(`FAIL ${name}: category accents are not distinct`); failed++; }
+  const accents = cats.map((c) => t[`k-${c}`]);
+  if (new Set(accents).size !== cats.length) { console.log(`FAIL ${name}: kind markers are not distinct`); failed++; }
   console.log(`${name}: checked ${text.length} text pairs (>= 4.5) and ${graphic.length} graphic pairs (>= 3)`);
 }
 if (failed) { console.log(`CONTRAST FAILED (${failed})`); process.exit(1); }

@@ -1,0 +1,29 @@
+﻿---
+import { href, fmtDate, isoDate, displayKind } from '../lib/data';
+import { KINDS } from '../lib/kinds';
+import { status, type FeedRow } from '../lib/facets';
+interface Props { row: FeedRow; hidden?: boolean }
+const { row, hidden = false } = Astro.props;
+const e = row.e;
+const dk = displayKind(e);
+const st = status(e);
+const date = isoDate(e.first_published);
+---
+<li class={`row ${KINDS[dk.kind].cls}`} data-kind={e.kind ?? 'job'} data-text={`${e.displayTitle} ${e.org.name} ${e.org.short}`.toLowerCase()} hidden={hidden}>
+  <span class="row-date"><time datetime={date}>{fmtDate(date)}</time></span>
+  <div class="row-main">
+    <a class="row-title" href={href(`/exams/${e.id}/`)}>{e.displayTitle}</a>
+    <div class="row-meta">
+      <span class="row-date m"><time datetime={date}>{fmtDate(date)}</time></span>
+      <span class="kind"><i class="dot" aria-hidden="true"></i>{dk.label || KINDS[dk.kind].singular}</span>
+      <span>{e.org.short}</span>
+    </div>
+    {row.updates > 1 && (
+      <details class="updates">
+        <summary>{row.updatesText}</summary>
+        <ul>{row.others.map((o) => <li><a href={href(`/exams/${o.id}/`)}>{o.displayTitle}</a> <span class="meta">{fmtDate(o.first_published)}</span></li>)}</ul>
+      </details>
+    )}
+  </div>
+  {st.text && <span class={`pill ${st.cls}`}>{st.text}</span>}
+</li>

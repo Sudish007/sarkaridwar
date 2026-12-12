@@ -1,0 +1,30 @@
+﻿---
+import { href } from '../lib/data';
+import { fmtDate, daysUntil } from '../lib/data';
+import { closingSoonStrip, railChips } from '../lib/facets';
+interface Props { closing?: boolean }
+const { closing = true } = Astro.props;
+const soon = closing ? closingSoonStrip(5) : [];
+const chips = railChips();
+---
+{(soon.length > 0 || chips.length > 0) && (
+  <aside class="rail" aria-label="Quick links">
+    {soon.length > 0 && (
+      <div class="block">
+        <h2>Closing soon</h2>
+        <ul class="list">
+          {soon.map((e) => {
+            const n = daysUntil(e.dates.apply_end!);
+            return <li><a href={href(`/exams/${e.id}/`)}>{e.displayTitle}</a><small class="soon">{n === 0 ? 'Last date today' : `Closing in ${n} day${n === 1 ? '' : 's'}`} <span>({fmtDate(e.dates.apply_end)})</span></small></li>;
+          })}
+        </ul>
+      </div>
+    )}
+    {chips.length > 0 && (
+      <div class="block">
+        <h2>Browse</h2>
+        <ul class="chips">{chips.map((c) => <li><a href={href(c.path)}>{c.label}<small>{c.count}</small></a></li>)}</ul>
+      </div>
+    )}
+  </aside>
+)}

@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ExamList from '../../components/ExamList.astro';
+import FeedList from '../../components/FeedList.astro';
 import { href, collections } from '../../lib/data';
+import { feedRows } from '../../lib/facets';
 import { breadcrumbLd } from '../../lib/jsonld';
 
 export function getStaticPaths() {
@@ -15,5 +16,5 @@ const path = `/qualification/${tag}/`;
   jsonld={[breadcrumbLd([{ name: 'Home', path: '/' }, { name: tag, path }])]}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / {tag}</nav>
   <h1>Notifications for {tag}</h1>
-  <ExamList items={list} filterable />
+  <FeedList rows={feedRows(list)} filterable />
 </Base>

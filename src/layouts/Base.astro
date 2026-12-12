@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import AdLoader from '../components/AdLoader.astro';
+import interUrl from '../assets/fonts/inter.woff2?url';
 import { exams, kindOf, href, abs, SITE, LATEST_VERIFIED, fmtDate, channelUrl } from '../lib/data';
 
 interface Props {
@@ -22,6 +23,7 @@ const NAV = [['/', 'Home'], ['/jobs/', 'Latest Jobs'], ['/admit-cards/', 'Admit 
 const OPTIONAL: Record<string, string> = { '/admissions/': 'admission', '/syllabus/': 'syllabus', '/scholarships/': 'scholarship', '/yojana/': 'yojana' };
 const nav = NAV.filter(([p]) => !OPTIONAL[p] || exams.some((e) => kindOf(e) === OPTIONAL[p]))
   .map(([p, label]) => ({ href: p, label, current: p === '/' ? cur === href('/') : cur.startsWith(href(p)) }));
+const isHome = path === '/';
 const wa = channelUrl('whatsapp'), tg = channelUrl('telegram');
 ---
 <!doctype html>
@@ -43,28 +45,34 @@ const wa = channelUrl('whatsapp'), tg = channelUrl('telegram');
     <meta name="twitter:card" content="summary" />
     {modified && <meta property="article:modified_time" content={modified} />}
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} jobs feed`} href={href('/feed/jobs.xml')} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       (function () { try { var t = localStorage.getItem('theme'); if (t === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {} })();
     </script>
+    <slot name="head" />
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
-      <div class="wrap top">
+      <div class="wrap bar">
         <a class="brand" href={href('/')} aria-label={`${SITE.name} home`}>Sarkari<span>Dwar</span></a>
-        <p class="tagline">{SITE.tagline}</p>
         <div class="top-actions">
-          {wa && <a class="btn-chan" href={wa} rel="noopener" target="_blank">Join WhatsApp channel</a>}
-          {tg && <a class="btn-chan" href={tg} rel="noopener" target="_blank">Join Telegram channel</a>}
-          <button class="btn-ghost" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+          {!isHome && (
+            <form class="searchbar" action={href('/search/')} method="get" role="search">
+              <label class="sr-only" for="q">Search notifications</label>
+              <input id="q" name="q" type="search" placeholder="Search notices" autocomplete="off" />
+              <button type="submit">Search</button>
+            </form>
+          )}
+          {wa && <a class="btn-chan" href={wa} rel="noopener" target="_blank">WhatsApp</a>}
+          {tg && <a class="btn-chan" href={tg} rel="noopener" target="_blank">Telegram</a>}
+          <button class="icon-btn" type="button" id="theme-toggle" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            <span class="sr-only">Dark mode</span>
+          </button>
         </div>
-        <form class="searchbar" action={href('/search/')} method="get" role="search">
-          <label class="sr-only" for="q">Search notifications</label>
-          <input id="q" name="q" type="search" placeholder="Search jobs, results, admit cards" autocomplete="off" />
-          <button type="submit">Search</button>
-        </form>
       </div>
       <nav class="primary" aria-label="Main">
         <div class="wrap">
@@ -83,6 +91,7 @@ const wa = channelUrl('whatsapp'), tg = channelUrl('telegram');
           <li><a href={href('/contact/')}>Contact</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
           <li><a href={href('/disclaimer/')}>Disclaimer</a></li>
+          <li><a href={href('/archive/')}>Closed notices</a></li>
           <li><a href={href('/feed/jobs.xml')}>RSS</a></li>
         </ul>
         <p>{SITE.name} is an independent site. It is not a government website and is not affiliated with any government body. Always apply through the official link given on each page.</p>
@@ -104,6 +113,7 @@ const wa = channelUrl('whatsapp'), tg = channelUrl('telegram');
     </script>
     <nav class="bottom-bar" aria-label="Quick links">
       <a href={href('/jobs/')}>Jobs</a><a href={href('/results/')}>Results</a><a href={href('/admit-cards/')}>Admit</a><a href={href('/search/')}>Search</a>
-    </nav>        <AdLoader />
+    </nav>
+    <AdLoader />
   </body>
 </html>

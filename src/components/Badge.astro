@@ -1,7 +1,0 @@
----
-import { badge } from '../lib/facets';
-import type { Exam } from '../lib/data';
-interface Props { e: Exam }
-const b = badge(Astro.props.e);
----
-{b && <span class={`badge ${b.cls}`}>{b.text}</span>}

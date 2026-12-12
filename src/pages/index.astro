@@ -1,44 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
-import AdSlot from '../components/AdSlot.astro';
-import Box from '../components/Box.astro';
-import Tile from '../components/Tile.astro';
-import { href, exams } from '../lib/data';
-import { boxes, hotPicks, browseChips } from '../lib/facets';
+import FeedList from '../components/FeedList.astro';
+import TabStrip from '../components/TabStrip.astro';
+import Rail from '../components/Rail.astro';
+import Strip from '../components/Strip.astro';
+import { href } from '../lib/data';
+import { latestRows, tabs, closingSoonStrip, latestStrip, railChips, MIN_SECTION } from '../lib/facets';
 import { organizationLd, websiteLd, itemListLd } from '../lib/jsonld';
-
-const picks = hotPicks(8);
-const all = boxes(15);
-const chips = browseChips();
-const ld = [organizationLd(), websiteLd(), itemListLd('Hot notifications', picks.map((p) => ({ name: p.e.title_en, path: `/exams/${p.e.id}/` })))];
+const PAGE = 30;
+const rows = latestRows();
+const tabList = tabs();
+const closing = closingSoonStrip(3);
+const latest = latestStrip(4);
+const showLatest = latest.length >= MIN_SECTION;
+const chips = railChips().slice(0, 8);
+const ld = [organizationLd(), websiteLd(), itemListLd('Latest notifications', rows.slice(0, 8).map((r) => ({ name: r.e.displayTitle, path: `/exams/${r.e.id}/` })))];
 ---
 <Base title="Government job notifications" description="Government job, result, admit card and answer key notices checked against the official notice, each with a last-verified date and a link to the source." path="/" jsonld={ld}>
-  <section class="home-hero">
-    <h1>Government jobs, results and admit cards in one place</h1>
-    <p>{exams.length} notices from official sources, each with its last-verified date. Filter by state, qualification or department on <a href={href('/find/')}>Find Jobs</a>. Details a notice does not state are shown as "Not stated".</p>
+  <section class="hero" aria-labelledby="hero-h">
+    <h1 id="hero-h">Government jobs, results and admit cards in one place</h1>
+    <p>{rows.length} current notices from official sources, newest first. Each one shows its last-verified date and links to the official notice. Details a notice does not state are shown as "Not stated".</p>
+    <form class="hero-search" action={href('/search/')} method="get" role="search">
+      <label class="sr-only" for="q">Search notifications</label>
+      <input id="q" name="q" type="search" placeholder="Search jobs, results, admit cards" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    {chips.length > 0 && <ul class="chips" aria-label="Quick filters">{chips.map((c) => <li><a href={href(c.path)}>{c.label}<small>{c.count}</small></a></li>)}</ul>}
   </section>
-
-  {picks.length > 0 && (
-    <section aria-labelledby="hot">
-      <h2 class="sec-title" id="hot">Hot posts</h2>
-      <ul class="tiles">
-        {picks.map((p) => <li><Tile e={p.e} cat={p.cat} /></li>)}
-      </ul>
-    </section>
+  {(closing.length > 0 || showLatest) && (
+    <div class={`strips ${closing.length > 0 && showLatest ? 'two' : ''}`}>
+      <Strip id="strip-closing" title="Closing soon" items={closing} soon />
+      {showLatest && <Strip id="strip-latest" title="Latest" items={latest} />}
+    </div>
   )}
-
-  <nav aria-labelledby="browse"><h2 class="sec-title" id="browse">Browse by qualification, department or type</h2>
-    <ul class="chips">{chips.map((c) => <li><a href={href(c.path)}>{c.label} ({c.count})</a></li>)}</ul>
-  </nav>
-
-  {all.length === 0 && <p class="empty">No notifications are published yet.</p>}
-  <div class="boxes">
-    {all.slice(0, 6).map((b) => <Box box={b} />)}
+  <div class="layout">
+    <div class="main-col">
+      <TabStrip tabs={tabList} current="all" inplace />
+      <FeedList rows={rows} id="feed" limit={PAGE} adAfter={10} adId="home-mid" />
+      {rows.length > PAGE && (
+        <p class="more-wrap">
+          <button type="button" class="link-quiet" id="load-more" hidden>Load more</button>
+          <noscript><a class="link-quiet" href={href('/jobs/')}>View all jobs</a></noscript>
+        </p>
+      )}
+    </div>
+    <Rail closing={false} />
   </div>
-
-  <AdSlot id="home-mid" />
-
-  <div class="boxes">
-    {all.slice(6).map((b) => <Box box={b} />)}
-  </div>
+  <script is:inline define:vars={{ PAGE }}>
+    (function () {
+      var feed = document.getElementById('feed'), tabs = document.getElementById('tabs'), more = document.getElementById('load-more');
+      if (!feed || !tabs) return;
+      var rows = [].slice.call(feed.querySelectorAll('li.row')), groups = [].slice.call(feed.querySelectorAll('.day-group'));
+      var kind = 'all', limit = PAGE;
+      feed.style.minHeight = Math.min(feed.offsetHeight, window.innerHeight * 0.8) + 'px';
+      function render() {
+        var n = 0;
+        rows.forEach(function (r) { var m = kind === 'all' || r.dataset.kind === kind; if (m) n++; r.hidden = !(m && n <= limit); });
+        groups.forEach(function (g) { g.hidden = !g.querySelector('li.row:not([hidden])'); });
+        if (more) more.hidden = n <= limit;
+      }
+      if (more) { more.addEventListener('click', function () { limit += PAGE; render(); }); more.hidden = rows.length <= limit; }
+      tabs.addEventListener('click', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('a') : null;
+        if (!a || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        kind = a.dataset.kind; limit = PAGE;
+        [].forEach.call(tabs.querySelectorAll('a'), function (t) { if (t === a) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+        render();
+      });
+    })();
+  </script>
 </Base>

@@ -1,0 +1,45 @@
+---
+import FeedRow from './FeedRow.astro';
+import AdSlot from './AdSlot.astro';
+import { SITE } from '../lib/data';
+import { groupByDay, type FeedRow as Row } from '../lib/facets';
+interface Props { rows: Row[]; id?: string; limit?: number; filterable?: boolean; adAfter?: number; adId?: 'home-mid' | 'hub-mid' }
+const { rows, id = 'exam-list', limit = Infinity, filterable = false, adAfter = 0, adId = 'home-mid' } = Astro.props;
+const cfg = SITE.ads as { enabled: boolean; client: string; slots: Record<string, string> };
+const adOn = adAfter > 0 && cfg.enabled && !!cfg.client && !!cfg.slots[adId];
+let n = 0;
+const groups = groupByDay(rows).map((g) => ({ ...g, items: g.rows.map((r) => ({ r, n: ++n, hide: n > limit })) }));
+---
+{filterable && rows.length > 3 && (
+  <>
+    <label for="list-filter" class="sr-only">Filter this list</label>
+    <input class="filter" id="list-filter" type="search" placeholder="Filter this list (title or organisation)" autocomplete="off" hidden />
+  </>
+)}
+<div id={id}>
+  {groups.map((g) => (
+    <section class="day-group" hidden={g.items.every((x) => x.hide)}>
+      <h2 class="day">{g.label}</h2>
+      <ul class="feed">{g.items.map((x, i) => <>
+        <FeedRow row={x.r} hidden={x.hide} />
+        {adOn && x.n === adAfter && <li class="ad-li"><AdSlot id={adId} /></li>}
+      </>)}</ul>
+    </section>
+  ))}
+</div>
+{filterable && rows.length > 3 && (
+  <script is:inline define:vars={{ listId: id }}>
+    (function () {
+      var i = document.getElementById('list-filter'); if (!i) return;
+      i.hidden = false;
+      i.addEventListener('input', function () {
+        var q = i.value.trim().toLowerCase();
+        document.querySelectorAll('#' + listId + ' .day-group').forEach(function (g) {
+          var any = false;
+          g.querySelectorAll('li.row').forEach(function (li) { var h = !!q && li.dataset.text.indexOf(q) < 0; li.hidden = h; if (!h) any = true; });
+          g.hidden = !any;
+        });
+      });
+    })();
+  </script>
+)}

@@ -1,5 +1,5 @@
 import { abs, TYPES, byType, collections, exams, buildDate, kindOf, guides } from './data';
-import { landings } from './facets';
+import { landings, hubItems, archiveRows } from './facets';
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -9,13 +9,14 @@ export function pageUrls(): { loc: string; lastmod?: string }[] {
   const latest = exams.reduce((m, e) => (e.last_verified > m ? e.last_verified : m), '');
   const out: { loc: string; lastmod?: string }[] = [{ loc: abs('/'), lastmod: latest || undefined }];
   for (const t of TYPES) {
-    const list = byType(t.slug);
+    const list = hubItems(t.slug);
     if (list.length) out.push({ loc: abs(`/${t.slug}/`), lastmod: list.reduce((m, e) => (newest(e) > m ? newest(e) : m), '') });
   }
   out.push({ loc: abs('/find/') });
+  if (archiveRows().length) out.push({ loc: abs('/archive/') });
   for (const l of landings) out.push({ loc: abs(`/jobs/${l.slug}/`) });
   for (const t of TYPES) {
-    const last = Math.ceil(byType(t.slug).length / 30);
+    const last = Math.ceil(hubItems(t.slug).length / 30);
     for (let i = 2; i <= last; i++) out.push({ loc: abs(`/${t.slug}/${i}/`) });
   }
   if (guides.length) {

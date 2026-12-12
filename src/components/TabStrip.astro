@@ -1,0 +1,10 @@
+﻿---
+import { href } from '../lib/data';
+import { KIND_BY_SLUG } from '../lib/data';
+import type { Tab } from '../lib/facets';
+interface Props { tabs: Tab[]; current: string; inplace?: boolean }
+const { tabs, current, inplace = false } = Astro.props;
+---
+<nav class="tabs" aria-label="Notice types" id={inplace ? 'tabs' : undefined}>
+  {tabs.map((t) => <a href={href(t.path)} data-kind={KIND_BY_SLUG[t.key] ?? 'all'} aria-current={t.key === current ? 'page' : undefined}>{t.label} <span>{t.count}</span></a>)}
+</nav>

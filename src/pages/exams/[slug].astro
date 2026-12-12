@@ -86,7 +86,7 @@ const ld = examGraph(e);
 ---
 <Base title={e.title_en} description={answer.slice(0, 300)} path={path} jsonld={ld} ogType="article" modified={e.last_verified}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href(`/${hub.slug}/`)}>{hub.label}</a> / {e.org.short}</nav>
-  <article class={`cat ${KINDS[kind].cls}`}>
+  <article class={KINDS[kind].cls}>
     <p class="kicker"><span class="kchip" data-pagefind-filter="kind"><KindIcon kind={kind} />{KINDS[kind].singular}</span></p>
     <h1>{e.title_en}</h1>
     <p class="meta">

@@ -12,7 +12,7 @@ const path = `/guides/${g.id}/`;
 ---
 <Base title={g.title_en} description={g.summary_en.slice(0, 300)} path={path} jsonld={guideGraph(g)} ogType="article" modified={g.last_verified}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / <a href={href('/documents/')}>Documents</a> / {g.title_en}</nav>
-  <article class="cat cat-docs">
+  <article class="k-other">
     <h1>{g.title_en}</h1>
     <p class="meta"><span class="verified">Last verified: <time datetime={isoDate(g.last_verified)}>{fmtDate(g.last_verified)}</time></span></p>
     <div class="answer"><p>{g.summary_en}</p></div>

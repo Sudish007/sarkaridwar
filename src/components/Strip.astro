@@ -1,0 +1,19 @@
+﻿---
+import { href, fmtDate } from '../lib/data';
+import type { Exam } from '../lib/data';
+interface Props { title: string; items: Exam[]; id: string; soon?: boolean }
+const { title, items, id, soon = false } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="strip" aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    <ul>
+      {items.map((e) => (
+        <li>
+          <a class="t" href={href(`/exams/${e.id}/`)}>{e.displayTitle}</a>
+          <small class={soon ? 'soon' : undefined}>{e.org.short} · {soon ? `Last date ${fmtDate(e.dates.apply_end)}` : fmtDate(e.first_published)}</small>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

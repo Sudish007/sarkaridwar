@@ -8,11 +8,11 @@ const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Documents', path
 ---
 <Base title="Documents and certificates" description="Plain step-by-step guides for common documents and certificates needed for government jobs and schemes, each linked to the official portal." path={path} jsonld={ld} noindex={guides.length === 0}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / Documents</nav>
-  <header class="hub-head cat-docs">
+  <header class="page-head">
     <h1>Documents and certificates</h1>
     <p class="meta">Original how-to guides with the steps, documents needed and the official portal. Rules differ by state, so check your state's page.</p>
   </header>
-  <ul class="guide-list cat-docs">
+  <ul class="guide-list k-other">
     {guides.map((g) => <li><a href={href(`/guides/${g.id}/`)}>{g.title_en}</a></li>)}
   </ul>
 </Base>

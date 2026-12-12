@@ -1,0 +1,30 @@
+﻿---
+import Base from '../../layouts/Base.astro';
+import FeedRow from '../../components/FeedRow.astro';
+import { href } from '../../lib/data';
+import { archiveRows, groupByMonth } from '../../lib/facets';
+import { breadcrumbLd, itemListLd } from '../../lib/jsonld';
+const path = '/archive/';
+const rows = archiveRows();
+const groups = groupByMonth(rows);
+const ld = [breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Closed notices', path }]),
+  ...(rows.length ? [itemListLd('Closed notices', rows.slice(0, 50).map((r) => ({ name: r.e.displayTitle, path: `/exams/${r.e.id}/` })))] : [])];
+---
+<Base title="Closed notices" description="Job and admission notices whose last date to apply has passed, kept for reference with a link to the official notice." path={path} jsonld={ld} noindex={rows.length === 0}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={href('/')}>Home</a> / Closed notices</nav>
+  <header class="page-head">
+    <h1>Closed notices</h1>
+    <p class="meta">Job and admission notices whose last date to apply has passed. They stay here for reference. Check the official notice before you rely on any date. Open notices are on the <a href={href('/jobs/')}>jobs list</a>.</p>
+  </header>
+  {rows.length ? groups.map((g) => (
+    <section class="day-group" aria-labelledby={`m-${g.key}`}>
+      <h2 class="day" id={`m-${g.key}`}>{g.label}</h2>
+      <ul class="feed">{g.rows.map((r) => <FeedRow row={r} />)}</ul>
+    </section>
+  )) : (
+    <div class="empty">
+      <p><strong>No closed notices yet.</strong></p>
+      <p>A notice moves here after its last date to apply has passed. See the <a href={href('/jobs/')}>jobs list</a> for open ones.</p>
+    </div>
+  )}
+</Base>
