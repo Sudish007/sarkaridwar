@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-12T13:21:22.024Z",
+  "ranAt": "2026-12-12T13:28:55.467Z",
   "base": "http://127.0.0.1:4321/sarkaridwar",
   "formFactor": "mobile",
   "budget": {
@@ -16,10 +16,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1506,
+      "LCP_ms": 1507,
       "CLS": 0,
-      "TBT_ms": 10,
-      "FCP_ms": 1056,
+      "TBT_ms": 0,
+      "FCP_ms": 1057,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing",
         "forced-reflow-insight: Forced reflow",
@@ -33,18 +33,33 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1504,
+      "LCP_ms": 1506,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 1054,
+      "FCP_ms": 1056,
       "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay",
         "is-crawlable: Page is blocked from indexing",
         "network-dependency-tree-insight: Network dependency tree"
       ]
     },
     {
       "page": "/find/",
+      "noindexByDesign": true,
+      "performance": 100,
+      "accessibility": 100,
+      "seo": 63,
+      "bestPractices": 100,
+      "LCP_ms": 1505,
+      "CLS": 0,
+      "TBT_ms": 0,
+      "FCP_ms": 1055,
+      "failingAudits": [
+        "is-crawlable: Page is blocked from indexing",
+        "network-dependency-tree-insight: Network dependency tree"
+      ]
+    },
+    {
+      "page": "/results/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
@@ -60,33 +75,16 @@
       ]
     },
     {
-      "page": "/results/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1358,
-      "CLS": 0,
-      "TBT_ms": 18,
-      "FCP_ms": 1058,
-      "failingAudits": [
-        "max-potential-fid: Max Potential First Input Delay",
-        "is-crawlable: Page is blocked from indexing",
-        "network-dependency-tree-insight: Network dependency tree"
-      ]
-    },
-    {
       "page": "/archive/",
       "noindexByDesign": true,
       "performance": 100,
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1205,
+      "LCP_ms": 1056,
       "CLS": 0,
-      "TBT_ms": 33,
-      "FCP_ms": 686,
+      "TBT_ms": 0,
+      "FCP_ms": 674,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
@@ -98,10 +96,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1205,
+      "LCP_ms": 1055,
       "CLS": 0,
-      "TBT_ms": 7,
-      "FCP_ms": 660,
+      "TBT_ms": 0,
+      "FCP_ms": 667,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
@@ -113,10 +111,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1205,
+      "LCP_ms": 1206,
       "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 696,
+      "TBT_ms": 35,
+      "FCP_ms": 689,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]
