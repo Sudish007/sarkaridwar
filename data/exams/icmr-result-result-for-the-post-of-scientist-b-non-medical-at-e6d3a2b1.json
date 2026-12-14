@@ -1,0 +1,49 @@
+{
+  "id": "icmr-result-result-for-the-post-of-scientist-b-non-medical-at-e6d3a2b1",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Result for the post of Scientist-B (Non-Medical) at CRMCH, New Chandrapur under ICMR-NIIH, Mumbai (Adv. No. ICMR/Rectt/CRMCH/01/2026-RPCell dated 03.06.2026)",
+  "kind": "result",
+  "level": "central",
+  "dept": "health",
+  "summary_en": "Indian Council of Medical Research has published a result notice: Result for the post of Scientist-B (Non-Medical) at CRMCH, New Chandrapur under ICMR-NIIH, Mumbai (Adv. No. ICMR/Rectt/CRMCH/01/2026-RPCell dated 03.06.2026).",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-06-03"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Results/1797248846_result_scientist-bnm_crmch_new_chandrapur.pdf",
+    "official_page": "https://www.icmr.gov.in/post/result-for-the-post-of-scientist-b-non-medical-at-crmch-new-chandrapur-under-icmr-niih-mumbai-adv-no-icmr-rectt-crmch-01-2026-rpcell-dated-03-06-2026",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "03.06.2026",
+      "page": 1,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Results/1797248846_result_scientist-bnm_crmch_new_chandrapur.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-14T14:22:57Z",
+  "last_verified": "2026-12-14T14:22:12Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-14T14:22:12Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "4a6d923edd982934f1ebf0be3148be9413dadb05ffe2039bff93ad0efad54d06"
+  }
+}

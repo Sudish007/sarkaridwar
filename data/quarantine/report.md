@@ -1,6 +1,6 @@
 # Quarantine report
 
-43 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+44 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@
 | `hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e` | hssc | 0.50 | 3 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T06:47:45Z |
 | `icmr-e665e08cac` | icmr | 0.35 | 2 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T09:33:51Z |
 | `icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe` | icmr | 0.50 | 2 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
+| `icmr-interview-notice-for-assessment-promotion-of-icmr-techni-6048cc67` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-14T14:22:12Z |
 | `icmr-public-notice-for-inviting-suggestions-on-rct-on-stem-ce-975a3644` | icmr | 0.50 | 2 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
 | `icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32` | icmr | 0.25 | 2 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
 | `jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3` | jpsc | 0.65 | 3 | no | date: dates.notification 2023-11-29 is outside 2025..2029; date: list date 2023-11-29 is older than 2025 | 2026-12-11T06:47:45Z |
@@ -65,6 +66,7 @@
 - `hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e`: https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice
 - `icmr-e665e08cac`: https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa
 - `icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe`: https://www.icmr.gov.in/post/extension-of-last-date-for-submission-of-interim-reports-by-sts-2024-1st-and-2nd-year-batch-students
+- `icmr-interview-notice-for-assessment-promotion-of-icmr-techni-6048cc67`: https://www.icmr.gov.in/post/interview-notice-for-assessment-promotion-of-icmr-technical-cadre-for-the-year-2026-reg
 - `icmr-public-notice-for-inviting-suggestions-on-rct-on-stem-ce-975a3644`: https://www.icmr.gov.in/post/public-notice-for-inviting-suggestions-on-rct-on-stem-cell-therapy-for-autism-spectrum-disorders
 - `icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32`: https://www.icmr.gov.in/post/the-indian-council-of-medical-research-department-of-health-research-icmr-dhr-has-initiated-a-visionary-project-unnati-upgrading-norms-for-growth-and-development-assessment-of-indian-children
 - `jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3`: https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf
