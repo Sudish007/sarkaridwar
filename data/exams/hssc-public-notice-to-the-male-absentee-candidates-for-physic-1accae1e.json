@@ -1,0 +1,50 @@
+{
+  "id": "hssc-public-notice-to-the-male-absentee-candidates-for-physic-1accae1e",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "PUBLIC NOTICE TO THE MALE ABSENTEE CANDIDATES FOR PHYSICAL MEASUREMENT TEST (PMT) FOR THE POST OF FOREST GUARD OF FOREST DEPARTMENT AGAINST ADVT. NO. 04/2026",
+  "kind": "job",
+  "level": "state",
+  "state": "Haryana",
+  "dept": "state-psc",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: PUBLIC NOTICE TO THE MALE ABSENTEE CANDIDATES FOR PHYSICAL MEASUREMENT TEST (PMT) FOR THE POST OF FOREST GUARD OF FOREST DEPARTMENT AGAINST ADVT. NO. 04/2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-15"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7997e56a002c/publicNotice",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7997e56a002c/publicNotice",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 15.12.2026",
+      "page": 1,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7997e56a002c/publicNotice"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-16T05:59:51Z",
+  "last_verified": "2026-12-16T05:59:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-16T05:59:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "94caf66d8fc36aebf08e66a936d4e5f9e6d2b34d9ce1abd58e531e8988b3dbd8"
+  }
+}

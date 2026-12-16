@@ -1,0 +1,50 @@
+{
+  "id": "hssc-notice-to-the-candidates-for-physical-measurement-test-p-c12957e5",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "NOTICE TO THE CANDIDATES FOR PHYSICAL MEASUREMENT TEST (PMT) FOR VARIOUS POSTS AGAINST ADVERTISEMENT NO. 01/2026, CATEGORY NO. 01, 02 AND 03 OF POLICE DEPARTMENT, HARYANA",
+  "kind": "job",
+  "level": "state",
+  "state": "Haryana",
+  "dept": "state-psc",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: NOTICE TO THE CANDIDATES FOR PHYSICAL MEASUREMENT TEST (PMT) FOR VARIOUS POSTS AGAINST ADVERTISEMENT NO. 01/2026, CATEGORY NO. 01, 02 AND 03 OF POLICE DEPARTMENT, HARYANA.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-15"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7a0502250030/result",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7a0502250030/result",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 15.12.2026",
+      "page": 169,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-7a0502250030/result"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-16T06:01:11Z",
+  "last_verified": "2026-12-16T05:59:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-16T05:59:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "a3656e9385e6052b954ec4e7c26407e5f380eb8c9500a19f6b2c4f4f1d0d2360"
+  }
+}
