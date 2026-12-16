@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-advt-no-84",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम-सचिवालय रक्षक(Advt No.-84) के रिक्त पदों के संशोधित विज्ञप्ति",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: पदनाम-सचिवालय रक्षक(Advt No.-84) के रिक्त पदों के संशोधित विज्ञप्ति.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-16"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612161817547785.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612161817547785.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "16 Dec, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612161817547785.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-16T17:22:02Z",
+  "last_verified": "2026-12-16T17:20:51Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-16T17:20:51Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "5ef738666f006ac7d0117d32f2baf0a685b5c62e3678d86975322cbcfab6504c"
+  }
+}
