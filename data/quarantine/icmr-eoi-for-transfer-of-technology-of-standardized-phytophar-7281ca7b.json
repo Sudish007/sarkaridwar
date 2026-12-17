@@ -1,0 +1,18 @@
+{
+  "id": "icmr-eoi-for-transfer-of-technology-of-standardized-phytophar-7281ca7b",
+  "source": "icmr",
+  "url": "https://www.icmr.gov.in/post/eoi-for-transfer-of-technology-of-standardized-phytopharmaceutical-formulation-oftrigonella-foenum-graecum-seeds-for-prevention-or-delay-in-development-of-type-2-diabetes-in-subjects-with-pre-diabetes-last-date-jan-10-2027",
+  "title": "EoI For Transfer of Technology of standardized phytopharmaceutical formulation ofTrigonella foenum-graecum seeds for prevention or delay in development of type-2 diabetes in subjects with pre-diabetes Last Date: Jan 10, 2027",
+  "kind": "job",
+  "score": 0.65,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-17T13:18:27Z",
+  "last_attempt": "2026-12-17T13:18:27Z",
+  "page_sha256": "0bc6776dfa133e6359710555a9d42f7e36fb81fede623140e41bba28ebad67a0",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

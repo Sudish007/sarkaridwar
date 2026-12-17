@@ -1,6 +1,6 @@
 # Quarantine report
 
-45 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+47 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -18,6 +18,7 @@
 | `csbc-bihar-important-notice-regarding-submission-of-original-daf5cbc2` | csbc-bihar | 0.40 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T11:56:16Z |
 | `hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e` | hssc | 0.50 | 3 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T06:47:45Z |
 | `icmr-e665e08cac` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T09:33:51Z |
+| `icmr-eoi-for-transfer-of-technology-of-standardized-phytophar-7281ca7b` | icmr | 0.65 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-17T13:18:27Z |
 | `icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
 | `icmr-interview-notice-for-assessment-promotion-of-icmr-techni-6048cc67` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-14T14:22:12Z |
 | `icmr-opening-of-online-portal-for-submission-of-interim-repor-26988db6` | icmr | 0.40 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-17T05:59:54Z |
@@ -48,6 +49,7 @@
 | `uksssc-0892fc02a5` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T23:40:05Z |
 | `uksssc-0f841ec720` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-31e86b9d90` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
+| `uksssc-e109d0b46f` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-17T13:18:27Z |
 | `uksssc-e5cf1d69a4` | uksssc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 
 ## Links
@@ -66,6 +68,7 @@
 - `csbc-bihar-important-notice-regarding-submission-of-original-daf5cbc2`: https://csbc.bihar.gov.in/Advt/Notice-01-2025-25-04-2026.pdf
 - `hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e`: https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice
 - `icmr-e665e08cac`: https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa
+- `icmr-eoi-for-transfer-of-technology-of-standardized-phytophar-7281ca7b`: https://www.icmr.gov.in/post/eoi-for-transfer-of-technology-of-standardized-phytopharmaceutical-formulation-oftrigonella-foenum-graecum-seeds-for-prevention-or-delay-in-development-of-type-2-diabetes-in-subjects-with-pre-diabetes-last-date-jan-10-2027
 - `icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe`: https://www.icmr.gov.in/post/extension-of-last-date-for-submission-of-interim-reports-by-sts-2024-1st-and-2nd-year-batch-students
 - `icmr-interview-notice-for-assessment-promotion-of-icmr-techni-6048cc67`: https://www.icmr.gov.in/post/interview-notice-for-assessment-promotion-of-icmr-technical-cadre-for-the-year-2026-reg
 - `icmr-opening-of-online-portal-for-submission-of-interim-repor-26988db6`: https://www.icmr.gov.in/post/opening-of-online-portal-for-submission-of-interim-reports-under-sts-2024-1st-and-2nd-year-batch-last-date-december-30-2026
@@ -96,4 +99,5 @@
 - `uksssc-0892fc02a5`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf
 - `uksssc-0f841ec720`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf
 - `uksssc-31e86b9d90`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf
+- `uksssc-e109d0b46f`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf
 - `uksssc-e5cf1d69a4`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf

@@ -1,5 +1,5 @@
 {
-  "count": 45,
+  "count": 47,
   "items": [
     {
       "id": "csbc-bihar-important-notice-regarding-address-of-the-newly-de-b572955d",
@@ -254,6 +254,24 @@
       "extractor_version": 4
     },
     {
+      "id": "icmr-eoi-for-transfer-of-technology-of-standardized-phytophar-7281ca7b",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/eoi-for-transfer-of-technology-of-standardized-phytopharmaceutical-formulation-oftrigonella-foenum-graecum-seeds-for-prevention-or-delay-in-development-of-type-2-diabetes-in-subjects-with-pre-diabetes-last-date-jan-10-2027",
+      "title": "EoI For Transfer of Technology of standardized phytopharmaceutical formulation ofTrigonella foenum-graecum seeds for prevention or delay in development of type-2 diabetes in subjects with pre-diabetes Last Date: Jan 10, 2027",
+      "kind": "job",
+      "score": 0.65,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-17T13:18:27Z",
+      "last_attempt": "2026-12-17T13:18:27Z",
+      "page_sha256": "0bc6776dfa133e6359710555a9d42f7e36fb81fede623140e41bba28ebad67a0",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 4
+    },
+    {
       "id": "icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe",
       "source": "icmr",
       "url": "https://www.icmr.gov.in/post/extension-of-last-date-for-submission-of-interim-reports-by-sts-2024-1st-and-2nd-year-batch-students",
@@ -283,8 +301,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-14T14:22:12Z",
-      "last_attempt": "2026-12-17T05:59:54Z",
-      "page_sha256": "50cff11d0beba836c256bc6e97c62a2a8dd8fad334caaed9798c37179cad4cb0",
+      "last_attempt": "2026-12-17T13:18:27Z",
+      "page_sha256": "cd4932a2a7aa1f9a8854a20292b2fe66510d7a0a60f92e441a4ca9fc2bfab87e",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -790,6 +808,24 @@
       "first_seen": "2026-12-11T09:33:51Z",
       "last_attempt": "2026-12-11T11:56:16Z",
       "page_sha256": "9e9fe55f0cf4ed8dd58e6af782e59be51b01970b5d1f40f7f5aa472066df66dc",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 4
+    },
+    {
+      "id": "uksssc-e109d0b46f",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf",
+      "title": "पदनाम-कनिष्ठ कैमरामैन/प्रोजक्शनिस्ट/शोध अधिकारी/फोटोग्राफर/कलाकार/मानचित्रकार/विधि सहायक/लाइनमैन/मनोवैज्ञानिक/प्रशिक्षक/पर्यटक अधिकारी के अभिलेख सन्निरीक्षा की तिथि",
+      "kind": "job",
+      "score": 0.4,
+      "reasons": [
+        "score: 0.40 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-17T13:18:27Z",
+      "last_attempt": "2026-12-17T13:18:27Z",
+      "page_sha256": "b361b72450cef13ae38f19dbdc3a833e94ba5e5225ce31a72ebf45d4d0b64ec6",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
