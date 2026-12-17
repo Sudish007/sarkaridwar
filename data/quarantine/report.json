@@ -1,5 +1,5 @@
 {
-  "count": 44,
+  "count": 45,
   "items": [
     {
       "id": "csbc-bihar-important-notice-regarding-address-of-the-newly-de-b572955d",
@@ -241,14 +241,14 @@
       "url": "https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa",
       "title": "आईसीएमआर राजभाषा संदर्शिका",
       "kind": "job",
-      "score": 0.35,
+      "score": 0.5,
       "reasons": [
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
-      "attempts": 2,
+      "attempts": 1,
       "first_seen": "2026-12-11T09:33:51Z",
-      "last_attempt": "2026-12-11T11:56:16Z",
-      "page_sha256": "65f4f0c09292c5e0cf803de2fbdff2d936aa8a37f4d43d477693543b9059f21a",
+      "last_attempt": "2026-12-17T05:59:54Z",
+      "page_sha256": "74baca42f5f202d5bb44e12215a50c50efcec29c58bd00085ca59515c7e85d2a",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -263,10 +263,10 @@
       "reasons": [
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
-      "attempts": 2,
+      "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T11:56:16Z",
-      "page_sha256": "7becd5edc6cd1abe612d5689e6ce3cdebd520f15b065cc7d46a4bd05c87800e4",
+      "last_attempt": "2026-12-17T05:59:54Z",
+      "page_sha256": "55cc317a1cfdeb3931f3b96e4c304f7385b021ea5b8d10ff293d55ec0a17a18b",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -283,8 +283,26 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-14T14:22:12Z",
-      "last_attempt": "2026-12-15T12:03:19Z",
-      "page_sha256": "0f1b374ac17395e48084a91ef385ac9034832e3d0abb860d452e0c52d26cb81d",
+      "last_attempt": "2026-12-17T05:59:54Z",
+      "page_sha256": "50cff11d0beba836c256bc6e97c62a2a8dd8fad334caaed9798c37179cad4cb0",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 4
+    },
+    {
+      "id": "icmr-opening-of-online-portal-for-submission-of-interim-repor-26988db6",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/opening-of-online-portal-for-submission-of-interim-reports-under-sts-2024-1st-and-2nd-year-batch-last-date-december-30-2026",
+      "title": "Opening of online portal for submission of Interim Reports under STS 2024 (1st and 2nd Year Batch) Last Date: December 30, 2026",
+      "kind": "job",
+      "score": 0.4,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-17T05:59:54Z",
+      "last_attempt": "2026-12-17T05:59:54Z",
+      "page_sha256": "7c24d827fa6e7c512bbce0fa20feb64bce6c425079414ff418c8888a0541c805",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -299,10 +317,10 @@
       "reasons": [
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
-      "attempts": 2,
+      "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T11:56:16Z",
-      "page_sha256": "18dcf12cb86674ff796682db73228d495cf6b67c30183b237f025c3920800980",
+      "last_attempt": "2026-12-17T05:59:54Z",
+      "page_sha256": "0bdb18991fc1e2359e1ca1e98992fa11a9afc7c3cd70d8abc49cff05c04feda0",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -313,14 +331,14 @@
       "url": "https://www.icmr.gov.in/post/the-indian-council-of-medical-research-department-of-health-research-icmr-dhr-has-initiated-a-visionary-project-unnati-upgrading-norms-for-growth-and-development-assessment-of-indian-children",
       "title": "The Indian Council of Medical Research- Department of Health Research (ICMR-DHR) has initiated a visionary project \"UNNATI\" (Upgrading Norms for Growth and Development Assessment of Indian Children).",
       "kind": "job",
-      "score": 0.25,
+      "score": 0.4,
       "reasons": [
         "kind: unknown, no keyword matched the title and the source has no default kind"
       ],
-      "attempts": 2,
+      "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-11T11:56:16Z",
-      "page_sha256": "6f7011bcd69996f7baacbd198272253dad62be35d9ac719b46d6673e1fe2106c",
+      "last_attempt": "2026-12-17T05:59:54Z",
+      "page_sha256": "570fa6d340e7fa0f0cdc9681d5be5250c2ea7875e029300d66cdbca1da90341f",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
