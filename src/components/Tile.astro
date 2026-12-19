@@ -1,0 +1,13 @@
+﻿---
+import KindIcon from './KindIcon.astro';
+import type { Tile } from '../lib/home';
+interface Props { tile: Tile }
+const { tile } = Astro.props;
+---
+<li class={`tile ${tile.cls}`}>
+  <a href={tile.href}>
+    <span class="tile-top"><KindIcon kind={tile.kind} /><span class={`pill ${tile.pill.cls}`}>{tile.pill.text}</span></span>
+    <span class="tile-title">{tile.title}</span>
+    <span class="tile-fact">{tile.fact}</span>
+  </a>
+</li>

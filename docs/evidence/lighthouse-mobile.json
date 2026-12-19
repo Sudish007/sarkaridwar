@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-12T13:28:55.467Z",
+  "ranAt": "2026-12-19T09:52:15.301Z",
   "base": "http://127.0.0.1:4321/sarkaridwar",
   "formFactor": "mobile",
   "budget": {
@@ -16,105 +16,10 @@
       "accessibility": 100,
       "seo": 63,
       "bestPractices": 100,
-      "LCP_ms": 1507,
+      "LCP_ms": 1209,
       "CLS": 0,
       "TBT_ms": 0,
-      "FCP_ms": 1057,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing",
-        "forced-reflow-insight: Forced reflow",
-        "network-dependency-tree-insight: Network dependency tree"
-      ]
-    },
-    {
-      "page": "/jobs/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1506,
-      "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 1056,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing",
-        "network-dependency-tree-insight: Network dependency tree"
-      ]
-    },
-    {
-      "page": "/find/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1505,
-      "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 1055,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing",
-        "network-dependency-tree-insight: Network dependency tree"
-      ]
-    },
-    {
-      "page": "/results/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1356,
-      "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 1056,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing",
-        "network-dependency-tree-insight: Network dependency tree"
-      ]
-    },
-    {
-      "page": "/archive/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1056,
-      "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 674,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing"
-      ]
-    },
-    {
-      "page": "/documents/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1055,
-      "CLS": 0,
-      "TBT_ms": 0,
-      "FCP_ms": 667,
-      "failingAudits": [
-        "is-crawlable: Page is blocked from indexing"
-      ]
-    },
-    {
-      "page": "/exams/icmr-advertisement-adv-no-icmr-rectt-champ-01-2026-rpcell-for-f1a4db4c/",
-      "noindexByDesign": true,
-      "performance": 100,
-      "accessibility": 100,
-      "seo": 63,
-      "bestPractices": 100,
-      "LCP_ms": 1206,
-      "CLS": 0,
-      "TBT_ms": 35,
-      "FCP_ms": 689,
+      "FCP_ms": 734,
       "failingAudits": [
         "is-crawlable: Page is blocked from indexing"
       ]

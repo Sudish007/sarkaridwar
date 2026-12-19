@@ -276,3 +276,13 @@ Acceptance of v1 (for the build phase): the five templates render from sample da
 - D14 WhatsApp/Telegram: config/site.json channels.whatsapp / channels.telegram; the button renders only for a non-empty https URL. Default: hidden.
 - D15 Homepage box size 15; listings 30 per page; per-facet landing pages /jobs/<facet>/ only when 3 or more jobs match.
 - Deviation: the nav has no 'More' dropdown; all items sit in one scrollable bar plus a mobile bottom bar (no JS, no clipped menu).
+
+## Home tiles and section boxes (feat/home-tiles)
+Reference: sarkariresult.com.cm (tiles on top, then 3-column boxes). Ours keeps the arrangement with the indigo theme and far fewer words.
+- Layout order: header and category nav, title, search, one scrolling quick-filter row (no counts), up to 8 hot tiles, a short "Closing soon" strip (only when 2 or more items not already tiled), section boxes, footer. The old feed, tabs, rail, chip wall and "Load more" are gone from the home. `/jobs/`, `/results/` etc. still hold the full lists.
+- Tiles (`src/components/Tile.astro`, `src/lib/home.ts hotTiles`): one per organisation, scored by recency, vacancies and closing-soon, at most 4 per kind. Headline is "Org + post or exam + year", at most 48 characters, cut at a word boundary. Fact line: "N posts · Last date 12 Jan" or "Result out · 11 Dec". Pill: status (New, Open, Closing in N days) or the kind. Card has a 3px top rule in the kind hue.
+- Open point, tiles per row: 2 on mobile, 4 on tablet and desktop. When 6 qualify, 3 per row (2 rows). Counts are trimmed to 8, 6, 4 or 2 so rows are always full; fewer than 8 qualifying items means fewer tiles, never filler.
+- Open point, rows per box: 8 (6 on mobile). Boxes in one grid row show the same number of rows (the smallest count in that row, minimum 4), and rows share the box height, so no gaps.
+- Open point, section order and packing: sections are ranked by item count (capped at 8), then by newest item. Candidates: Latest jobs, Results, Admit cards, Answer keys, Admissions, Syllabus, Scholarships, Yojana, one box per department (jobs not already in Latest jobs), Documents. A section needs 4 or more current items. At most 9 boxes (6 on mobile). A short last row stretches its boxes (2 left: halves, 1 left: full width) so no cell is empty. Closed items never appear in boxes.
+- Item text: title cut at a word boundary (64 characters), two-line clamp, one quiet line with organisation and date.
+- Category landing "Top picks" row: not changed. The tile would add clutter there.

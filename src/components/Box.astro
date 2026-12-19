@@ -1,0 +1,21 @@
+﻿---
+import { href } from '../lib/data';
+import type { Box } from '../lib/home';
+interface Props { box: Box }
+const { box } = Astro.props;
+const id = `box-${box.key}`;
+---
+<section class={`box ${box.cls}${box.hideM ? ' m-hide' : ''}`} aria-labelledby={id} data-d={box.dSpan} data-t={box.tSpan}>
+  <header>
+    <h2 id={id}><i class="dot" aria-hidden="true"></i>{box.label} <small>{box.count}</small></h2>
+    <a class="all" href={href(box.all)}>View all <span aria-hidden="true">&rarr;</span><span class="sr-only"> {box.label}</span></a>
+  </header>
+  <ul>
+    {box.items.map((it, i) => (
+      <li class={`${i >= box.d3 ? 'x3 ' : ''}${i >= box.d2 ? 'x2 ' : ''}${i >= 6 ? 'xm' : ''}`.trim() || undefined}>
+        <a href={it.href}>{it.title}</a>
+        <small>{it.meta}</small>
+      </li>
+    ))}
+  </ul>
+</section>
