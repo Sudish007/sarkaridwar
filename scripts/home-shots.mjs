@@ -16,7 +16,7 @@ try {
   for (const w of [375, 768, 1280, 1440]) {
     const page = await (await browser.newContext({ viewport: { width: w, height: 900 } })).newPage();
     await page.goto(BASE + '/', { waitUntil: 'load' });
-    await page.screenshot({ path: `docs/screens/${prefix}-${w}.png`, fullPage: true });
+    try { await page.screenshot({ path: `docs/screens/${prefix}-${w}.png`, fullPage: true }); } catch (e) { if (e.code !== 'EBUSY') throw e; await page.screenshot({ path: `docs/screens/${prefix}-${w}-new.png`, fullPage: true }); console.log(`WARN ${prefix}-${w}.png locked, wrote -new`); }
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     console.log(`${prefix} ${w}: page height ${h}px`);
     if (prefix !== 'after') continue;

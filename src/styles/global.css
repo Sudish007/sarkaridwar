@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    SarkariDwar design system (Direction A, "feed"): calm paper background, one indigo accent,
    kind colours used only for 8px dots, 3px rules and tinted chips. Every colour lives in the
    :root block below (light) and the dark block; components reference tokens only.
@@ -287,7 +287,8 @@ dl.facts dd { margin: 0; font-weight: 600; }
 .hero h1 { font-size: var(--text-2xl); }
 .hero-search { margin-bottom: var(--s-3); }
 ul.quick { display: flex; gap: var(--s-2); list-style: none; padding: 0 0 var(--s-1); margin: 0; overflow-x: auto; scrollbar-width: none; }
-ul.quick a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3); border: var(--border); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--text-sm); font-weight: 500; }
+ul.quick li { flex: none; }
+ul.quick a { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-3); border: var(--border); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); text-decoration: none; font-size: var(--text-sm); font-weight: 500; }
 ul.quick a:hover { border-color: var(--accent); color: var(--accent); }
 .tiles { list-style: none; margin: var(--s-4) 0 var(--s-5); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
 .tiles[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
