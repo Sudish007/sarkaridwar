@@ -64,3 +64,11 @@ export function titleKey(raw: string, org?: string): string {
   }
   return s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
+
+/** Removes Devanagari from bilingual titles (whole parenthesised groups first), collapses a repeated year and tidies leftovers. */
+export function stripDeva(s: string): string {
+  s = s.replace(/\([^)]*[\u0900-\u097f][^)]*\)/g, ' ');
+  s = s.replace(/[\u0900-\u097f][\u0900-\u097f\s,.:;()\u2013\-'"]*/g, ' ');
+  s = s.replace(/(\b20\d\d\b)((?:(?!\b20\d\d\b)[^])*?)\s+\1\b/, '$1$2');
+  return s.replace(/\s+/g, ' ').replace(/\(\s*\)/g, '').replace(/[\s,:;(\-\u2013|/]+$/, '').replace(/^[\s,:;)\-\u2013|/]+/, '').trim();
+}

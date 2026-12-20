@@ -2,7 +2,8 @@
 import { kindOf, displayKind, isRecruit, isHindi, daysUntil, buildDate, istDay, DAY, guides, href, isClosed, type Exam, type Kind } from './data';
 import { latestRows, status, DEPTS } from './facets';
 import { KINDS } from './kinds';
-import { displayTitle } from './title';
+import { displayTitle, stripDeva } from './title';
+export { stripDeva };
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 /** "12 Jan", with the year only when it is not the build year. */
@@ -21,10 +22,6 @@ export function clip(s: string, max: number): string {
   words.pop(); // the last word may be partial
   while (words.length > 1 && TAIL_WORDS.test(words[words.length - 1].replace(/[,:;]+$/, ''))) words.pop();
   return words.join(' ').replace(/[\s,:;(\-\u2013]+$/, '') + '\u2026';
-}
-/** Removes Devanagari runs from bilingual titles and tidies the punctuation left behind. */
-export function stripDeva(s: string): string {
-  return s.replace(/[\u0900-\u097f][\u0900-\u097f\s,.:;()\u2013\-'"]*/g, ' ').replace(/\s+/g, ' ').replace(/\(\s*\)/g, '').replace(/[\s,:;(\-\u2013|/]+$/, '').replace(/^[\s,:;)\-\u2013|/]+/, '').trim();
 }
 const LEAD = /^(?:important\s+notice|notice|information\s+regarding|regarding|results?|(?:notice\s+)?regarding\s+recruitment\s+of|recruitment\s+of|for\s+selection\s+(?:of|to)(?:\s+the\s+post\s+of)?|release\s+of\s+admit\s+card\s+for|(?:the\s+)?city\s+of\s+examination(?:\s*,?\s*(?:and\s+)?admission\s+certificate)?(?:\s+for)?(?:\s+the\s+candidates\s+of)?|written examination results? for shortlisting of candidates for)\s*[:\-\u2013]?\s*/i;
 /** "Org + post or exam + year", at most 48 characters, never cut inside a word. */

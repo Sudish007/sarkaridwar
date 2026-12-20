@@ -1,7 +1,7 @@
 // Unit checks for src/lib/title.ts (node runs .ts with type stripping). Exit 1 on failure.
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { displayTitle, titleKey } from '../src/lib/title.ts';
+import { displayTitle, titleKey, stripDeva } from '../src/lib/title.ts';
 
 let fails = 0;
 const eq = (name, got, want) => { if (got !== want) { fails++; console.error(`FAIL ${name}\n  got:  ${got}\n  want: ${want}`); } else console.log(`ok   ${name}`); };
@@ -36,6 +36,7 @@ const long = 'Recruitment to the posts of ' + 'Technical Assistant and Senior Re
 const lr = displayTitle(long);
 ok('long title not truncated', lr.length > 200 && !/\u2026|\.\.\.$/.test(lr) && long.endsWith(lr.slice(-20)));
 
+eq('bilingual group and repeated year', stripDeva('Combined Graduate Level Examination, 2025 (Tier-I) 2025 (\u0938\u0902\u092f\u0941\u0915\u094d\u0924 \u0938\u094d\u0928\u093e\u0924\u0915 \u0938\u094d\u0924\u0930 \u092a\u0930\u0940\u0915\u094d\u0937\u093e-I)'), 'Combined Graduate Level Examination, 2025 (Tier-I)');
 const dir = fileURLToPath(new URL('../data/exams/', import.meta.url));
 const titles = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(dir + f, 'utf8')).title_en);
 for (const t of titles) {
