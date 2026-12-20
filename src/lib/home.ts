@@ -99,7 +99,12 @@ export function boxTitle(e: Exam): string {
   s = s.charAt(0).toUpperCase() + s.slice(1);
   if (s.length <= 64) return s;
   const m = s.match(/^(.*?)\s+for\s+(?:the\s+)?posts?\s+of\s+([^,(:.;]+)/i);
-  if (m && m[1].length >= 6) return clip(`${m[2].trim()}: ${m[1].trim()}`, 64);
+  if (m && m[1].length >= 6) {
+    // Keep the first parenthesised qualifier after the post name, e.g. "(Operator)", so sibling notices stay distinguishable.
+    const q = s.slice(m[0].length).match(/^\s*(\([^)]{1,40}\))/);
+    const qual = q ? ` ${q[1]}` : '';
+    return clip(`${m[2].trim()}: ${m[1].trim()}`, 64 - qual.length) + qual;
+  }
   return clip(s, 64);
 }
 const clipTitle = boxTitle;
@@ -112,7 +117,9 @@ export function sectionBoxes(): Box[] {
   const byKind = (k: Kind) => rows.filter((e) => { const d = kindOfRow(e); return d.kind === k && !(k === 'job' && !isRecruit(e)); });
   const drafts: Draft[] = [];
   const add = (key: string, label: string, kind: Kind | null, cls: string, all: string, list: Exam[]) => {
-    const items = list.filter((e) => !isClosed(e));
+    // Skip notices whose visible title equals one already listed in this box.
+    const seen = new Set<string>();
+    const items = list.filter((e) => !isClosed(e)).filter((e) => { const k = clipTitle(e).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
     if (items.length >= MIN_ROWS) drafts.push({ key, label, kind, cls, all, list: items.slice(0, MAX_ROWS * 2).map(toItem), latest: items[0].first_published, total: items.length });
   };
   const jobs = byKind('job');

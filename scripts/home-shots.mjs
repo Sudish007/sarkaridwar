@@ -22,7 +22,7 @@ try {
     if (prefix !== 'after') continue;
     const r = await page.evaluate(() => {
       const tiles = [...document.querySelectorAll('.tile')].map((t) => t.getBoundingClientRect());
-      const boxes = [...document.querySelectorAll('.box')].map((b) => ({ r: b.getBoundingClientRect(), n: b.querySelectorAll('li').length, closed: [...b.querySelectorAll('.pill')].some((p) => /closed/i.test(p.textContent)) }));
+      const boxes = [...document.querySelectorAll('.box')].map((b) => ({ dup: (() => { const ts = [...b.querySelectorAll('li > a')].map((a) => a.textContent.trim().toLowerCase()); return ts.length !== new Set(ts).size; })(), r: b.getBoundingClientRect(), n: b.querySelectorAll('li').length, closed: [...b.querySelectorAll('.pill')].some((p) => /closed/i.test(p.textContent)) }));
       const top = (a) => Math.round(a.top);
       const rowsOf = (list) => { const m = {}; list.forEach((x) => { (m[top(x.r || x)] ??= []).push(x.r || x); }); return Object.values(m); };
       const rowsB = rowsOf(boxes);
@@ -32,11 +32,11 @@ try {
         boxes: boxes.length, minItems: Math.min(...boxes.map((b) => b.n)), anyClosed: boxes.some((b) => b.closed),
         boxRowSizes: rowsB.map((r) => r.length), equalH: rowsB.every((r) => new Set(r.map((x) => Math.round(x.height))).size === 1),
         zeroChip: /\(0\)/.test(document.body.innerText), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        emptyBox: boxes.some((b) => b.n === 0), none: /None published/i.test(document.body.innerText),
+        emptyBox: boxes.some((b) => b.n === 0), dupTitle: boxes.some((b) => b.dup), none: /None published/i.test(document.body.innerText),
       };
     });
     console.log(JSON.stringify(r));
-    check(r.tiles >= 1 && r.minItems >= 4 && !r.emptyBox && !r.none && !r.zeroChip && !r.anyClosed && r.equalH && r.overflow <= 0, `home layout at ${w}`);
+    check(r.tiles >= 1 && r.minItems >= 4 && !r.emptyBox && !r.none && !r.zeroChip && !r.anyClosed && !r.dupTitle && r.equalH && r.overflow <= 0, `home layout at ${w}`);
   }
 } finally { await browser.close(); server.kill(); }
 process.exit(failed ? 1 : 0);
