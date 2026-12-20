@@ -259,3 +259,14 @@ Viewports: 375, 768, 1280, 1440 wide.
 | Page errors in the console | 0 |
 
 Result: 16 of 16 page and width runs passed.
+
+## Live verification of the tile homepage (GitHub Pages)
+Deployed from main at `b696e76` (deploy run 50586693252, success). URL: https://sudish007.github.io/sarkaridwar/. Checked with Playwright (Chrome headless, cache-busting query) against the live home page. Screenshots: `docs/screens/live-375.png`, `live-768.png`, `live-1280.png`, `live-1440.png`.
+| Width | Tiles (above boxes) | Boxes per row (expected) | Empty boxes | "(0)" chips | Closed items in boxes | Equal row heights / max slack under last item | X overflow | Console errors | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| 375 | 6, yes | 1,1,1,1,1 (1) | 0 | 0 | 0 | yes / 1px | 0 | 0 | pass |
+| 768 | 6, yes | 2,2,1 (2) | 0 | 0 | 0 | yes / 1px | 0 | 0 | pass |
+| 1280 | 6, yes | 3,2 (3) | 0 | 0 | 0 | yes / 1px | 0 | 0 | pass |
+| 1440 | 6, yes | 3,2 (3) | 0 | 0 | 0 | yes / 1px | 0 | 0 | pass |
+Dead whitespace: every box row fills the full width (desktop second row is two half-width boxes; tablet last box spans full width), and no box has more than 1px of empty space below its last item. Page height: 4398 / 3023 / 2212 / 2212 px.
+Result: 4 of 4 widths passed.
