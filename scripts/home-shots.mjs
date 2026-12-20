@@ -1,4 +1,4 @@
-﻿// Home screenshots at 4 widths plus layout checks. Usage: node scripts/home-shots.mjs before|after. Run `npm run build` first.
+// Home screenshots at 4 widths plus layout checks. Usage: node scripts/home-shots.mjs before|after. Run `npm run build` first.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -32,11 +32,12 @@ try {
         boxes: boxes.length, minItems: Math.min(...boxes.map((b) => b.n)), anyClosed: boxes.some((b) => b.closed),
         boxRowSizes: rowsB.map((r) => r.length), equalH: rowsB.every((r) => new Set(r.map((x) => Math.round(x.height))).size === 1),
         zeroChip: /\(0\)/.test(document.body.innerText), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        emptyBox: boxes.some((b) => b.n === 0), dupTitle: boxes.some((b) => b.dup), none: /None published/i.test(document.body.innerText),
+        emptyBox: boxes.some((b) => b.n === 0), dupTitle: boxes.some((b) => b.dup), none: /None published/i.test(document.body.innerText), deva: [...document.querySelectorAll('.box li a, .tile-title')].some((a) => /[\u0900-\u097f]/.test(a.textContent)),
       };
     });
     console.log(JSON.stringify(r));
-    check(r.tiles >= 1 && r.minItems >= 4 && !r.emptyBox && !r.none && !r.zeroChip && !r.anyClosed && !r.dupTitle && r.equalH && r.overflow <= 0, `home layout at ${w}`);
+    check(r.tiles >= 1 && r.minItems >= 4 && !r.emptyBox && !r.none && !r.zeroChip && !r.anyClosed && !r.dupTitle && !r.deva && r.equalH && r.overflow <= 0, `home layout at ${w}`);
   }
 } finally { await browser.close(); server.kill(); }
 process.exit(failed ? 1 : 0);
+

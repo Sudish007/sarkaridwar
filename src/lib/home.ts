@@ -22,10 +22,14 @@ export function clip(s: string, max: number): string {
   while (words.length > 1 && TAIL_WORDS.test(words[words.length - 1].replace(/[,:;]+$/, ''))) words.pop();
   return words.join(' ').replace(/[\s,:;(\-\u2013]+$/, '') + '\u2026';
 }
+/** Removes Devanagari runs from bilingual titles and tidies the punctuation left behind. */
+export function stripDeva(s: string): string {
+  return s.replace(/[\u0900-\u097f][\u0900-\u097f\s,.:;()\u2013\-'"]*/g, ' ').replace(/\s+/g, ' ').replace(/\(\s*\)/g, '').replace(/[\s,:;(\-\u2013|/]+$/, '').replace(/^[\s,:;)\-\u2013|/]+/, '').trim();
+}
 const LEAD = /^(?:important\s+notice|notice|information\s+regarding|regarding|results?|(?:notice\s+)?regarding\s+recruitment\s+of|recruitment\s+of|for\s+selection\s+(?:of|to)(?:\s+the\s+post\s+of)?|release\s+of\s+admit\s+card\s+for|(?:the\s+)?city\s+of\s+examination(?:\s*,?\s*(?:and\s+)?admission\s+certificate)?(?:\s+for)?(?:\s+the\s+candidates\s+of)?|written examination results? for shortlisting of candidates for)\s*[:\-\u2013]?\s*/i;
 /** "Org + post or exam + year", at most 48 characters, never cut inside a word. */
 export function tileTitle(e: Exam): string {
-  let s = displayTitle(e.title_en);
+  let s = stripDeva(displayTitle(e.title_en)) || displayTitle(e.title_en);
   for (let i = 0; i < 3; i++) s = s.replace(LEAD, '');
   const post = s.match(/posts?\s+of\s+([^,(:.;]+)/i) ?? s.match(/selection\s+(?:of|to)\s+(?:the\s+)?(?:posts?\s+of\s+)?([^,(:.;]+)/i);
   let body = (post ? post[1] : s).replace(/\s*\(.*$/, '').replace(/\s+in\s+.*$/, '').trim() || s;
@@ -94,7 +98,7 @@ export type Box = { key: string; label: string; kind: Kind | null; cls: string; 
 export const MAX_ROWS = 8, MIN_ROWS = 4, MAX_BOXES = 9, MOBILE_ROWS = 6, MOBILE_BOXES = 6;
 /** Box headline: the generic wording first, but when it has to be cut the post name is kept ("Constable: Written exam admit card"). */
 export function boxTitle(e: Exam): string {
-  let s = displayTitle(e.title_en);
+  let s = stripDeva(displayTitle(e.title_en)) || displayTitle(e.title_en);
   for (let i = 0; i < 3; i++) s = s.replace(LEAD, '');
   s = s.charAt(0).toUpperCase() + s.slice(1);
   if (s.length <= 64) return s;
