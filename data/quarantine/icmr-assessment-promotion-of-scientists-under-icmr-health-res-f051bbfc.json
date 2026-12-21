@@ -1,0 +1,18 @@
+{
+  "id": "icmr-assessment-promotion-of-scientists-under-icmr-health-res-f051bbfc",
+  "source": "icmr",
+  "url": "https://www.icmr.gov.in/post/assessment-promotion-of-scientists-under-icmr-health-research-scientist-cadre-hrsc-rules-2025-for-january-2027-assessment-cycle-no-icmr-rfcs-2025-r-p-cell-sci-b-to-f",
+  "title": "Assessment promotion of Scientists under ICMR Health Research Scientist Cadre (HRSC) Rules, 2025 for January 2027 Assessment Cycle (No. ICMR/RFCS/2025-R&P Cell (Sci-B to F))",
+  "kind": "job",
+  "score": 0.5,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-21T10:45:10Z",
+  "last_attempt": "2026-12-21T10:45:10Z",
+  "page_sha256": "8d1f6476a2d5560bb9a16ed0fdc73a9951d604ab242b435cb6cdc6813aff03ba",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

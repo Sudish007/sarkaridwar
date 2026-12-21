@@ -1,6 +1,6 @@
 # Quarantine report
 
-47 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+48 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@
 | `csbc-bihar-important-notice-regarding-submission-of-original-a173b477` | csbc-bihar | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T11:56:16Z |
 | `csbc-bihar-important-notice-regarding-submission-of-original-daf5cbc2` | csbc-bihar | 0.40 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T11:56:16Z |
 | `hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e` | hssc | 0.50 | 3 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T06:47:45Z |
+| `icmr-assessment-promotion-of-scientists-under-icmr-health-res-f051bbfc` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-21T10:45:10Z |
 | `icmr-e665e08cac` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T09:33:51Z |
 | `icmr-eoi-for-transfer-of-technology-of-standardized-phytophar-7281ca7b` | icmr | 0.65 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-17T13:18:27Z |
 | `icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
@@ -67,6 +68,7 @@
 - `csbc-bihar-important-notice-regarding-submission-of-original-a173b477`: https://csbc.bihar.gov.in/Advt/Notice-02-2025-06-10-2026.pdf
 - `csbc-bihar-important-notice-regarding-submission-of-original-daf5cbc2`: https://csbc.bihar.gov.in/Advt/Notice-01-2025-25-04-2026.pdf
 - `hssc-regarding-exemption-in-physical-screening-test-pst-on-me-1fa82d5e`: https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a1-f8f2b862000b/publicNotice
+- `icmr-assessment-promotion-of-scientists-under-icmr-health-res-f051bbfc`: https://www.icmr.gov.in/post/assessment-promotion-of-scientists-under-icmr-health-research-scientist-cadre-hrsc-rules-2025-for-january-2027-assessment-cycle-no-icmr-rfcs-2025-r-p-cell-sci-b-to-f
 - `icmr-e665e08cac`: https://www.icmr.gov.in/post/aaiisiiemaar-raajbhaassaa-sndrshikaa
 - `icmr-eoi-for-transfer-of-technology-of-standardized-phytophar-7281ca7b`: https://www.icmr.gov.in/post/eoi-for-transfer-of-technology-of-standardized-phytopharmaceutical-formulation-oftrigonella-foenum-graecum-seeds-for-prevention-or-delay-in-development-of-type-2-diabetes-in-subjects-with-pre-diabetes-last-date-jan-10-2027
 - `icmr-extension-of-last-date-for-submission-of-interim-reports-7506edbe`: https://www.icmr.gov.in/post/extension-of-last-date-for-submission-of-interim-reports-by-sts-2024-1st-and-2nd-year-batch-students
