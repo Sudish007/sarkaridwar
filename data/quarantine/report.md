@@ -1,6 +1,6 @@
 # Quarantine report
 
-48 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+49 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | `icmr-interview-notice-for-assessment-promotion-of-icmr-techni-6048cc67` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-14T14:22:12Z |
 | `icmr-opening-of-online-portal-for-submission-of-interim-repor-26988db6` | icmr | 0.40 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-17T05:59:54Z |
 | `icmr-public-notice-for-inviting-suggestions-on-rct-on-stem-ce-975a3644` | icmr | 0.50 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
+| `icmr-public-notice-regarding-last-date-for-submission-of-view-868bf4ec` | icmr | 0.40 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-21T21:07:54Z |
 | `icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32` | icmr | 0.40 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T08:00:47Z |
 | `jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3` | jpsc | 0.65 | 3 | no | date: dates.notification 2023-11-29 is outside 2025..2029; date: list date 2023-11-29 is older than 2025 | 2026-12-11T06:47:45Z |
 | `nta-ugc-net-admit-card-release-of-admit-card-for-ugc-net-june-2025-reg` | nta-ugcnet | 0.50 | 1 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T11:56:16Z |
@@ -75,6 +76,7 @@
 - `icmr-interview-notice-for-assessment-promotion-of-icmr-techni-6048cc67`: https://www.icmr.gov.in/post/interview-notice-for-assessment-promotion-of-icmr-technical-cadre-for-the-year-2026-reg
 - `icmr-opening-of-online-portal-for-submission-of-interim-repor-26988db6`: https://www.icmr.gov.in/post/opening-of-online-portal-for-submission-of-interim-reports-under-sts-2024-1st-and-2nd-year-batch-last-date-december-30-2026
 - `icmr-public-notice-for-inviting-suggestions-on-rct-on-stem-ce-975a3644`: https://www.icmr.gov.in/post/public-notice-for-inviting-suggestions-on-rct-on-stem-cell-therapy-for-autism-spectrum-disorders
+- `icmr-public-notice-regarding-last-date-for-submission-of-view-868bf4ec`: https://www.icmr.gov.in/post/public-notice-regarding-last-date-for-submission-of-views-and-suggestions-regarding-the-rct-on-stem-cell-therapy-for-autism-spectrum-disorder-asd
 - `icmr-the-indian-council-of-medical-research-department-of-hea-67c0fd32`: https://www.icmr.gov.in/post/the-indian-council-of-medical-research-department-of-health-research-icmr-dhr-has-initiated-a-visionary-project-unnati-upgrading-norms-for-growth-and-development-assessment-of-indian-children
 - `jpsc-the-jharkhand-examination-measures-control-and-preventio-26574aa3`: https://www.jpsc.gov.in/data/jharkhand%20gazette_29_11_2023.pdf
 - `nta-ugc-net-admit-card-release-of-admit-card-for-ugc-net-june-2025-reg`: https://ugcnet.nta.ac.in/images/public-notice-for-admit-card-of-ugc-net-june-202527-june-2025.pdf

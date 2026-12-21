@@ -1,0 +1,18 @@
+{
+  "id": "icmr-public-notice-regarding-last-date-for-submission-of-view-868bf4ec",
+  "source": "icmr",
+  "url": "https://www.icmr.gov.in/post/public-notice-regarding-last-date-for-submission-of-views-and-suggestions-regarding-the-rct-on-stem-cell-therapy-for-autism-spectrum-disorder-asd",
+  "title": "Public Notice regarding last date for submission of views and suggestions regarding the RCT on stem cell therapy for Autism Spectrum Disorder (ASD)",
+  "kind": "job",
+  "score": 0.4,
+  "reasons": [
+    "kind: unknown, no keyword matched the title and the source has no default kind"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-21T21:07:54Z",
+  "last_attempt": "2026-12-21T21:07:54Z",
+  "page_sha256": "2080f64cfeab0aec2c018c494fb291bc8be8c5195d7ea54568fb5aa3ffeb749b",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}

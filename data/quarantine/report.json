@@ -1,5 +1,5 @@
 {
-  "count": 48,
+  "count": 49,
   "items": [
     {
       "id": "csbc-bihar-important-notice-regarding-address-of-the-newly-de-b572955d",
@@ -247,8 +247,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-21T10:45:10Z",
-      "last_attempt": "2026-12-21T10:45:10Z",
-      "page_sha256": "8d1f6476a2d5560bb9a16ed0fdc73a9951d604ab242b435cb6cdc6813aff03ba",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "ae50a733109d887752a17536d04c21119443084d1073a6f1e70077023fa29c55",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -265,8 +265,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T09:33:51Z",
-      "last_attempt": "2026-12-17T05:59:54Z",
-      "page_sha256": "74baca42f5f202d5bb44e12215a50c50efcec29c58bd00085ca59515c7e85d2a",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "3cd13c73fddfea5aec5d7b52c1780b643008b061b9f8490ac2c5807f944e41cc",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -283,8 +283,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-17T13:18:27Z",
-      "last_attempt": "2026-12-17T13:18:27Z",
-      "page_sha256": "0bc6776dfa133e6359710555a9d42f7e36fb81fede623140e41bba28ebad67a0",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "70ee53f606a5add8c36bdebc2d2e4a32d184abd29b9e0b9dc439fe9fa4d86237",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -301,8 +301,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-17T05:59:54Z",
-      "page_sha256": "55cc317a1cfdeb3931f3b96e4c304f7385b021ea5b8d10ff293d55ec0a17a18b",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "ebf1c61fe4ec00cc923c171bcdf9a69374e9f685fc3255378554d754cc72a1aa",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -319,8 +319,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-14T14:22:12Z",
-      "last_attempt": "2026-12-17T13:18:27Z",
-      "page_sha256": "cd4932a2a7aa1f9a8854a20292b2fe66510d7a0a60f92e441a4ca9fc2bfab87e",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "51b42650eae5ead2eece8f4e418f6e7ec769dc1855b9f975b0c6e8ad51220a24",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -337,8 +337,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-17T05:59:54Z",
-      "last_attempt": "2026-12-17T05:59:54Z",
-      "page_sha256": "7c24d827fa6e7c512bbce0fa20feb64bce6c425079414ff418c8888a0541c805",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "fca9e52eda87ac4f6a68c4ccb85c2e6c7ed13f104e2a1fb27f8cf8acb5fbb0aa",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -355,8 +355,26 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-17T05:59:54Z",
-      "page_sha256": "0bdb18991fc1e2359e1ca1e98992fa11a9afc7c3cd70d8abc49cff05c04feda0",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "343331f782ac712aee9e540d35a2eed678805fd4e06b64d92d0bb8e3311702fa",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 4
+    },
+    {
+      "id": "icmr-public-notice-regarding-last-date-for-submission-of-view-868bf4ec",
+      "source": "icmr",
+      "url": "https://www.icmr.gov.in/post/public-notice-regarding-last-date-for-submission-of-views-and-suggestions-regarding-the-rct-on-stem-cell-therapy-for-autism-spectrum-disorder-asd",
+      "title": "Public Notice regarding last date for submission of views and suggestions regarding the RCT on stem cell therapy for Autism Spectrum Disorder (ASD)",
+      "kind": "job",
+      "score": 0.4,
+      "reasons": [
+        "kind: unknown, no keyword matched the title and the source has no default kind"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-21T21:07:54Z",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "2080f64cfeab0aec2c018c494fb291bc8be8c5195d7ea54568fb5aa3ffeb749b",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
@@ -373,8 +391,8 @@
       ],
       "attempts": 1,
       "first_seen": "2026-12-11T08:00:47Z",
-      "last_attempt": "2026-12-17T05:59:54Z",
-      "page_sha256": "570fa6d340e7fa0f0cdc9681d5be5250c2ea7875e029300d66cdbca1da90341f",
+      "last_attempt": "2026-12-21T21:07:54Z",
+      "page_sha256": "0f69bfdf641aa5759029069641448442041b596e8f9bdb60070f219cda015bc7",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
