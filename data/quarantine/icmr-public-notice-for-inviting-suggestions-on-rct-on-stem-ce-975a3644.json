@@ -10,8 +10,8 @@
   ],
   "attempts": 1,
   "first_seen": "2026-12-11T08:00:47Z",
-  "last_attempt": "2026-12-21T21:07:54Z",
-  "page_sha256": "343331f782ac712aee9e540d35a2eed678805fd4e06b64d92d0bb8e3311702fa",
+  "last_attempt": "2026-12-22T10:23:37Z",
+  "page_sha256": "8cfd5b28225ffc399a8b2efdc572452b3c6d65af093e9d2b49c21137bd052e16",
   "transient": false,
   "abandoned": false,
   "extractor_version": 4
