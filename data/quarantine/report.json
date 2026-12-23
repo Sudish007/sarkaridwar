@@ -1,5 +1,5 @@
 {
-  "count": 49,
+  "count": 50,
   "items": [
     {
       "id": "csbc-bihar-important-notice-regarding-address-of-the-newly-de-b572955d",
@@ -826,6 +826,24 @@
       "first_seen": "2026-12-11T09:33:51Z",
       "last_attempt": "2026-12-11T11:56:16Z",
       "page_sha256": "d3ec81dd181c6532d07a38af6739692f075383ad744edc363485a41d7c5247fb",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 4
+    },
+    {
+      "id": "uksssc-1-3-3-26245087e0",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261223167081369.pdf",
+      "title": "पदनाम-सहायक कृषि अधिकारी वर्ग-1/सहायक कृषि अधिकारी वर्ग-3/चारा सहायक ग्रुप-3 के अभिलेख सन्निरीक्षा की औपबंधिक श्रेष्ठता सूची",
+      "kind": "job",
+      "score": 0.4,
+      "reasons": [
+        "score: 0.40 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-23T19:04:41Z",
+      "last_attempt": "2026-12-23T19:04:41Z",
+      "page_sha256": "2721df9a1b85b5d8a8ccaa545a46af59a963b041544b5a21035a97eab30f842f",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4

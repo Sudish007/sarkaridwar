@@ -1,6 +1,6 @@
 # Quarantine report
 
-49 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+50 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -50,6 +50,7 @@
 | `ssc-warning-against-discussion-analysis-of-question-papers-of-20392c35` | ssc-er | 0.35 | 1 | no | kind: unknown, no keyword matched the title and the source has no default kind | 2026-12-11T11:56:16Z |
 | `uksssc-0892fc02a5` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T23:40:05Z |
 | `uksssc-0f841ec720` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
+| `uksssc-1-3-3-26245087e0` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-23T19:04:41Z |
 | `uksssc-31e86b9d90` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 | `uksssc-e109d0b46f` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-17T13:18:27Z |
 | `uksssc-e5cf1d69a4` | uksssc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
@@ -102,6 +103,7 @@
 - `ssc-warning-against-discussion-analysis-of-question-papers-of-20392c35`: https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_08092025_1.pdf
 - `uksssc-0892fc02a5`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612112040994247.pdf
 - `uksssc-0f841ec720`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261120461876224.pdf
+- `uksssc-1-3-3-26245087e0`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261223167081369.pdf
 - `uksssc-31e86b9d90`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf
 - `uksssc-e109d0b46f`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf
 - `uksssc-e5cf1d69a4`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf
