@@ -1,0 +1,48 @@
+{
+  "id": "icmr-result-declaration-of-result-in-respect-to-call-for-onli-8e5fa46d",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Declaration of Result in respect to call for online applications received against advertisement dated 22.04.2026 under Long Term Fellowships Abroad and Short Term Fellowships Abroad during the year 2026-27",
+  "kind": "result",
+  "level": "central",
+  "dept": "health",
+  "summary_en": "Indian Council of Medical Research has published a result notice: Declaration of Result in respect to call for online applications received against advertisement dated 22.04.2026 under Long Term Fellowships Abroad and Short Term Fellowships Abroad during the year 2026-27.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-04-22"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Results/1798116381_long_shorttermresult2026-27.pdf",
+    "official_page": "https://www.icmr.gov.in/post/declaration-of-result-in-respect-to-call-for-online-applications-received-against-advertisement-dated-22-04-2026-under-long-term-fellowships-abroad-and-short-term-fellowships-abroad-during-the-year-2026-27",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "22.04.2026",
+      "source_url": "https://www.icmr.gov.in/post/declaration-of-result-in-respect-to-call-for-online-applications-received-against-advertisement-dated-22-04-2026-under-long-term-fellowships-abroad-and-short-term-fellowships-abroad-during-the-year-2026-27"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-24T18:52:51Z",
+  "last_verified": "2026-12-24T18:51:32Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-24T18:51:32Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "efdf6bb35f40a8c67cf740d12d48a8eb96d238b170a46f2a51619c84bddac230"
+  }
+}
