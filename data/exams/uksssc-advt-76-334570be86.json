@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-advt-76-334570be86",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम-पशुधन प्रसार अधिकारी(Advt-76) के अभिलेख सन्निरीक्षा की तिथि",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: पदनाम-पशुधन प्रसार अधिकारी(Advt-76) के अभिलेख सन्निरीक्षा की तिथि.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-29"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261229410051751.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261229410051751.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "29 Dec, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261229410051751.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-29T17:22:54Z",
+  "last_verified": "2026-12-29T17:21:16Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-29T17:21:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "b583d2be296a2cb75b2b19ed635676f27a6414d379f4aebf0c29ce0496bc8f1f"
+  }
+}

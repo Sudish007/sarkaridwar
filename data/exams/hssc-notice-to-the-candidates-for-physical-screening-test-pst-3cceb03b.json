@@ -1,0 +1,50 @@
+{
+  "id": "hssc-notice-to-the-candidates-for-physical-screening-test-pst-3cceb03b",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "NOTICE TO THE CANDIDATES FOR PHYSICAL SCREENING TEST (PST) FOR THE POSTS OF MALE CONSTABLE (GD) AND MALE CONSTABLE (GOVERNMENT RAILWAY POLICE) AGAINST ADVERTISEMENT NO. 01/2026, CATEGORY NO. 01 AND 03 OF POLICE DEPARTMENT, HARYANA.",
+  "kind": "job",
+  "level": "state",
+  "state": "Haryana",
+  "dept": "state-psc",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: NOTICE TO THE CANDIDATES FOR PHYSICAL SCREENING TEST (PST) FOR THE POSTS OF MALE CONSTABLE (GD) AND MALE CONSTABLE (GOVERNMENT RAILWAY POLICE) AGAINST ADVERTISEMENT NO. 01/2026, CATEGORY NO. 01 AND 03 OF POLICE DEPARTMENT, HARYANA..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-29"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c259a107003b/publicNotice",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c259a107003b/publicNotice",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 29.12.2026",
+      "page": 36,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c259a107003b/publicNotice"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-29T17:22:00Z",
+  "last_verified": "2026-12-29T17:21:16Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-29T17:21:16Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "97405318c498443233cc6c6d145053c8c5e95027e394a89e339bf397f425f52d"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "uksssc-1-3-3-06c966660a",
+  "source": "uksssc",
+  "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261229528417158.pdf",
+  "title": "पदनाम-सहायक कृषि अधिकारी वर्ग-1/सहायक कृषि अधिकारी वर्ग-3/चारा सहायक ग्रुप-3 के अभिलेख सन्निरीक्षा की तिथि",
+  "kind": "job",
+  "score": 0.4,
+  "reasons": [
+    "score: 0.40 is below the threshold 0.60"
+  ],
+  "attempts": 1,
+  "first_seen": "2026-12-29T17:21:16Z",
+  "last_attempt": "2026-12-29T17:21:16Z",
+  "page_sha256": "ac9f0c4171673911ecdd0dfca7f1fc7b9d949df722b29504036f22d000597591",
+  "transient": false,
+  "abandoned": false,
+  "extractor_version": 4
+}
