@@ -1,0 +1,50 @@
+{
+  "id": "hssc-notice-to-the-candidates-for-physical-measurement-test-p-e137e970",
+  "org": {
+    "name": "Haryana Staff Selection Commission",
+    "short": "HSSC",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "title_en": "NOTICE TO THE CANDIDATES FOR PHYSICAL MEASUREMENT TEST (PMT) FOR MALE CONSTABLE (GD) AND MALE CONSTABLE (GOVERNMENT RAILWAY POLICE) AGAINST ADVERTISEMENT NO. 01/2026, CATEGORY NO. 01 AND 03 OF POLICE DEPARTMENT, HARYANA.",
+  "kind": "job",
+  "level": "state",
+  "state": "Haryana",
+  "dept": "state-psc",
+  "summary_en": "Haryana Staff Selection Commission has published a recruitment notice: NOTICE TO THE CANDIDATES FOR PHYSICAL MEASUREMENT TEST (PMT) FOR MALE CONSTABLE (GD) AND MALE CONSTABLE (GOVERNMENT RAILWAY POLICE) AGAINST ADVERTISEMENT NO. 01/2026, CATEGORY NO. 01 AND 03 OF POLICE DEPARTMENT, HARYANA..",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-30"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c6c316cd003e/publicNotice",
+    "official_page": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c6c316cd003e/publicNotice",
+    "official_site": "https://www.hssc.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "Dated: 30.12.2026",
+      "page": 1,
+      "source_url": "https://www.hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c6c316cd003e/publicNotice"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-30T17:05:45Z",
+  "last_verified": "2026-12-30T17:05:09Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-30T17:05:09Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "e4e4be6c9487046755a51334ce5c0a88263c93045a599f41719d7cdc4ed4f2e2"
+  }
+}

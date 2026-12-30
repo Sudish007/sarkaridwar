@@ -1,0 +1,50 @@
+{
+  "id": "icmr-advertisement-adv-no-icmr-rectt-bmhrc-faculty-01-2026-rp-12ecc6bd",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Advertisement (Adv.No. ICMR/Rectt/BMHRC/Faculty/01/2026-RPCell) for the post of Faculty (Medical), ICMR-BMHRC, Bhopal (Last Date extended to July 29, 2026)",
+  "kind": "job",
+  "level": "central",
+  "dept": "health",
+  "summary_en": "Indian Council of Medical Research has published a recruitment notice: Advertisement (Adv.No. ICMR/Rectt/BMHRC/Faculty/01/2026-RPCell) for the post of Faculty (Medical), ICMR-BMHRC, Bhopal (Last Date extended to July 29, 2026).",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-06-15"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1784091375_noticedated14072026.pdf",
+    "notification_pdf_hi": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1781764370_advertisementinhindiforthepostoffacultymedicalaticmr-bmhrcbhopal1.pdf",
+    "official_page": "https://www.icmr.gov.in/post/advertisement-adv-no-icmr-rectt-bmhrc-faculty-01-2026-rpcell-for-the-post-of-faculty-medical-icmr-bmhrc-bhopal-last-date-extended-to-july-29-2026",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "15.06.2026",
+      "page": 1,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Recruitment/1784091375_noticedated14072026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-30T17:05:56Z",
+  "last_verified": "2026-12-30T17:05:09Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-30T17:05:09Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "d751c288b804dc4dad4b02e18fc8b0f23981565413056841577af8e90f183aa2"
+  }
+}

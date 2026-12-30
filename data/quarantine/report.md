@@ -1,6 +1,6 @@
 # Quarantine report
 
-51 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
+52 item(s) failed the publish gates and are not on the site. Items with a transient reason are retried; `abandoned` ones are kept here for review.
 
 | id | source | score | attempts | abandoned | reasons | first seen |
 |---|---|---|---|---|---|---|
@@ -53,6 +53,7 @@
 | `uksssc-1-3-3-06c966660a` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-29T17:21:16Z |
 | `uksssc-1-3-3-26245087e0` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-23T19:04:41Z |
 | `uksssc-31e86b9d90` | uksssc | 0.40 | 2 | no | score: 0.40 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
+| `uksssc-d8f6ea0310` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-30T17:05:09Z |
 | `uksssc-e109d0b46f` | uksssc | 0.40 | 1 | no | score: 0.40 is below the threshold 0.60 | 2026-12-17T13:18:27Z |
 | `uksssc-e5cf1d69a4` | uksssc | 0.50 | 2 | no | score: 0.50 is below the threshold 0.60 | 2026-12-11T09:33:51Z |
 
@@ -107,5 +108,6 @@
 - `uksssc-1-3-3-06c966660a`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261229528417158.pdf
 - `uksssc-1-3-3-26245087e0`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261223167081369.pdf
 - `uksssc-31e86b9d90`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612011682249489.pdf
+- `uksssc-d8f6ea0310`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612301427566926.pdf
 - `uksssc-e109d0b46f`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612171372033686.pdf
 - `uksssc-e5cf1d69a4`: https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/09/202609151072597881.pdf

@@ -1,5 +1,5 @@
 {
-  "count": 51,
+  "count": 52,
   "items": [
     {
       "id": "csbc-bihar-important-notice-regarding-address-of-the-newly-de-b572955d",
@@ -880,6 +880,24 @@
       "first_seen": "2026-12-11T09:33:51Z",
       "last_attempt": "2026-12-11T11:56:16Z",
       "page_sha256": "9e9fe55f0cf4ed8dd58e6af782e59be51b01970b5d1f40f7f5aa472066df66dc",
+      "transient": false,
+      "abandoned": false,
+      "extractor_version": 4
+    },
+    {
+      "id": "uksssc-d8f6ea0310",
+      "source": "uksssc",
+      "url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612301427566926.pdf",
+      "title": "पदनाम-सर्वेक्षक के अभिलेख सन्निरीक्षा की औपबंधिक श्रेष्ठता सूची",
+      "kind": "job",
+      "score": 0.4,
+      "reasons": [
+        "score: 0.40 is below the threshold 0.60"
+      ],
+      "attempts": 1,
+      "first_seen": "2026-12-30T17:05:09Z",
+      "last_attempt": "2026-12-30T17:05:09Z",
+      "page_sha256": "fdabfa6c93f7da12f3306d68158720a4268c748b02bd5ae43b6fe4fed4992c4d",
       "transient": false,
       "abandoned": false,
       "extractor_version": 4
