@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-312550d6dc",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "आयोग द्वारा सीधी भर्ती के माध्यम से प्रशिक्षण एवं सेवायोजन निदेशालय, उत्तराखण्ड के अंतर्गत राजकीय औद्योगिक प्रशिक्षण संस्थानों में अनुदेशक संवर्ग (समूह ‘ग’) के रिक्त पदों पर चयन हेतु विज्ञापन",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: आयोग द्वारा सीधी भर्ती के माध्यम से प्रशिक्षण एवं सेवायोजन निदेशालय, उत्तराखण्ड के अंतर्गत राजकीय औद्योगिक प्रशिक्षण संस्थानों में अनुदेशक संवर्ग (समूह ‘ग’) के रिक्त पदों पर चयन हेतु विज्ञापन.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-31"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261231556416573.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261231556416573.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "31 Dec, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/20261231556416573.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-31T17:17:37Z",
+  "last_verified": "2026-12-31T17:16:57Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-31T17:16:57Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "076fa75d9f94c876afdf9679c70a7335e93fd69ce3dacc0254ab3e9e5f51862e"
+  }
+}

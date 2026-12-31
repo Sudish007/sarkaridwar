@@ -1,0 +1,49 @@
+{
+  "id": "uksssc-advt-79-495db48366",
+  "org": {
+    "name": "Uttarakhand Subordinate Service Selection Commission",
+    "short": "UKSSSC",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "title_en": "पदनाम-लेखाकार/सहायक लेखाकार/कार्यालय सहायक तृतीय(लेखा)/कैशियर कम सहायक लेखाकार(Advt-79) के विज्ञापित पदों से सम्बंधित संशोधन",
+  "kind": "job",
+  "level": "state",
+  "state": "Uttarakhand",
+  "dept": "state-psc",
+  "summary_en": "Uttarakhand Subordinate Service Selection Commission has published a recruitment notice: पदनाम-लेखाकार/सहायक लेखाकार/कार्यालय सहायक तृतीय(लेखा)/कैशियर कम सहायक लेखाकार(Advt-79) के विज्ञापित पदों से सम्बंधित संशोधन.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-12-31"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612311133965333.pdf",
+    "official_page": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612311133965333.pdf",
+    "official_site": "https://sssc.uk.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "31 Dec, 2026",
+      "source_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/12/202612311133965333.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-31T17:18:37Z",
+  "last_verified": "2026-12-31T17:16:57Z",
+  "confidence": 0.65,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-31T17:16:57Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "313df0b62475935c9d8810a37260d1aa4108e6100356e403f4ae90c4d0a1e29b"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "icmr-lists-of-eligible-and-ineligible-candidates-for-the-post-ecb39311",
+  "org": {
+    "name": "Indian Council of Medical Research",
+    "short": "ICMR",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "title_en": "Lists of eligible and ineligible candidates, for the posts of Director at ICMR-NITM, Belagavi; ICMR-NIHR South; ICMR-NIHR North; ICMR-RMNIHR, Patna and ICMR-NIMR, New Delhi against Advt. No. ICMR/DIR/02/2026-R&PCell dated 02.11.2026",
+  "kind": "job",
+  "level": "central",
+  "state": "Delhi",
+  "dept": "health",
+  "summary_en": "Indian Council of Medical Research has published a recruitment notice: Lists of eligible and ineligible candidates, for the posts of Director at ICMR-NITM, Belagavi; ICMR-NIHR South; ICMR-NIHR North; ICMR-RMNIHR, Patna and ICMR-NIMR, New Delhi against Advt. No. ICMR/DIR/02/2026-R&PCell dated 02.11.2026.",
+  "qualification_tags": [],
+  "posts": [],
+  "dates": {
+    "notification": "2026-11-02"
+  },
+  "fee": [],
+  "caveats": [],
+  "age": {},
+  "selection_stages": [],
+  "links": {
+    "notification_pdf": "https://www.icmr.gov.in/icmrobject/uploads/Results/1798715867_signednoticelistofeligilble-ineligible05directors2026.pdf",
+    "official_page": "https://www.icmr.gov.in/post/lists-of-eligible-and-ineligible-candidates-for-the-posts-of-director-at-icmr-nitm-belagavi-icmr-nihr-south-icmr-nihr-north-icmr-rmnihr-patna-and-icmr-nimr-new-delhi-against-advt-no-icmr-dir-02-2026-r-pcell-dated-02-11-2026",
+    "official_site": "https://www.icmr.gov.in"
+  },
+  "evidence": {
+    "dates.notification": {
+      "quote": "02.11.2026",
+      "page": 1,
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/Results/1798715867_signednoticelistofeligilble-ineligible05directors2026.pdf"
+    }
+  },
+  "status": "upcoming",
+  "first_published": "2026-12-31T17:17:43Z",
+  "last_verified": "2026-12-31T17:16:57Z",
+  "confidence": 0.75,
+  "updates": [],
+  "corrections": [],
+  "partial": true,
+  "editorial_notes": [],
+  "review": {
+    "reviewer": "auto",
+    "status": "auto-published",
+    "reviewed_at": "2026-12-31T17:16:57Z",
+    "extractor": "rules-fallback",
+    "source_sha256": "58b006e1e9221eaf7713b8ba09e7f77786ca53432f990ef602da00d4f41b096f"
+  }
+}
